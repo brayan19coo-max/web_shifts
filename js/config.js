@@ -59,7 +59,7 @@ export const DROP = {
   subtitle: '',
   // Línea extra debajo del subtítulo (con un punto rojo de "grabando"). En '' no sale.
   tagline: 'THE SYSTEM IS WATCHING.',
-  releaseDate: '2026-11-30T19:00:00-05:00',
+  releaseDate: '2026-12-15T19:00:00-05:00',
   // Compra anticipada: quien ponga la clave puede comprar desde esta fecha
   // (antes de releaseDate). Si la clave se pone antes, ve las prendas pero
   // el precio sigue pixelado hasta aquí. En null = la clave solo deja ver.
@@ -259,7 +259,7 @@ export const SWAGGY = {
       idle: ['Estos lentes ven a través de todo 😎', 'Psst… algo se está escaneando en el drop.', 'The system is watching… y yo también 👀'],
       tap: ['¡Alto ahí! Era broma 🚨', 'Manos arriba… para el selfie 📸'],
       dropWrong: ['Acceso denegado 🚨', 'El escáner dice que no.'],
-      secret: ['Pista: X-Cops sale el 30 a las 7 de la noche ⏰'],
+      secret: ['Pista: X-Cops sale el 15 de diciembre a las 7 de la noche ⏰'],
     },
   },
 
