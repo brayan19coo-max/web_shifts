@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" class="is-loading">
+<html lang="es" class="is-loading xmas">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,15 +13,16 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Shift's">
   <meta property="og:title" content="Shift's — Rompiendo esquemas">
-  <meta property="og:description" content="Xmas Pack · X-Cops Division. 30 de noviembre, 7:00 p. m. The system is watching.">
+  <meta property="og:description" content="Xmas Pack Bonnie &amp; Clyde: las dos camisetas por $119.900 hasta el 18 de diciembre. Una para ti, otra para tu cómplice.">
+  <meta name="twitter:description" content="Xmas Pack Bonnie &amp; Clyde: las dos camisetas por $119.900 hasta el 18 de diciembre. Una para ti, otra para tu cómplice.">
   <meta property="og:url" content="https://brayan19coo-max.github.io/web_shifts/">
-  <meta property="og:image" content="https://brayan19coo-max.github.io/web_shifts/assets/images/compartir-drop03.jpg?v=1">
+  <meta property="og:image" content="https://brayan19coo-max.github.io/web_shifts/assets/images/compartir-xmas.jpg?v=1">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="es_CO">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Shift's — Rompiendo esquemas">
-  <meta name="twitter:image" content="https://brayan19coo-max.github.io/web_shifts/assets/images/compartir-drop03.jpg?v=1">
+  <meta name="twitter:image" content="https://brayan19coo-max.github.io/web_shifts/assets/images/compartir-xmas.jpg?v=1">
   <link rel="icon" href="assets/images/shifts-4x.svg" type="image/svg+xml">
   
   <link rel="apple-touch-icon" href="assets/images/shifts-4x.svg">
@@ -31,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Ops+One&family=Permanent+Marker&family=Share+Tech+Mono&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/base.css?v=6a145053">
+  <link rel="stylesheet" href="css/base.css?v=d6955114">
   <link rel="stylesheet" href="css/layout.css?v=6f7146b4">
   <link rel="stylesheet" href="css/components.css?v=a92227e3">
   <link rel="stylesheet" href="css/sections.css?v=65b5e4e5">
@@ -71,7 +72,7 @@
     "imports": {
       "./js/audio/sound-manager.js": "./js/audio/sound-manager.js?v=1b984c6b",
       "./js/audio/synth.js": "./js/audio/synth.js?v=79dafbf0",
-      "./js/components/cart.js": "./js/components/cart.js?v=6e458101",
+      "./js/components/cart.js": "./js/components/cart.js?v=0dc920c2",
       "./js/components/crew.js": "./js/components/crew.js?v=964c9a34",
       "./js/components/cursor.js": "./js/components/cursor.js?v=d15bbcf9",
       "./js/components/drop-lock.js": "./js/components/drop-lock.js?v=5812ef43",
@@ -85,6 +86,9 @@
       "./js/components/magnetic.js": "./js/components/magnetic.js?v=f62cf8eb",
       "./js/components/manifesto.js": "./js/components/manifesto.js?v=b0ba1172",
       "./js/components/marquee.js": "./js/components/marquee.js?v=5ca6294c",
+      "./js/components/modal.js": "./js/components/modal.js?v=14301e5c",
+      "./js/components/pack-builder.js": "./js/components/pack-builder.js?v=76a973a5",
+      "./js/components/pack-hero.js": "./js/components/pack-hero.js?v=66940cc7",
       "./js/components/price-tag.js": "./js/components/price-tag.js?v=7a386fa3",
       "./js/components/product-art.js": "./js/components/product-art.js?v=f1c7eda1",
       "./js/components/product-card.js": "./js/components/product-card.js?v=414b79b2",
@@ -111,20 +115,23 @@
       "./js/components/swaggy/moves.js": "./js/components/swaggy/moves.js?v=a8622f8e",
       "./js/components/swaggy/phrases.js": "./js/components/swaggy/phrases.js?v=59de8cb3",
       "./js/components/swaggy/roam.js": "./js/components/swaggy/roam.js?v=f6ce9772",
-      "./js/components/swaggy/spot.js": "./js/components/swaggy/spot.js?v=edefa628",
+      "./js/components/swaggy/spot.js": "./js/components/swaggy/spot.js?v=413ad859",
       "./js/components/swaggy/sw3d.js": "./js/components/swaggy/sw3d.js?v=f1fce1e8",
       "./js/components/toast.js": "./js/components/toast.js?v=f55399e9",
       "./js/components/vault.js": "./js/components/vault.js?v=6025be6c",
+      "./js/components/xmas.js": "./js/components/xmas.js?v=29883549",
       "./js/components/xray.js": "./js/components/xray.js?v=ec514a82",
-      "./js/config.js": "./js/config.js?v=9bc628eb",
+      "./js/config.js": "./js/config.js?v=b2072acd",
       "./js/core/bus.js": "./js/core/bus.js?v=5e70cdf0",
-      "./js/core/cart-store.js": "./js/core/cart-store.js?v=00db101a",
+      "./js/core/cart-store.js": "./js/core/cart-store.js?v=2856b6bd",
       "./js/core/drop-state.js": "./js/core/drop-state.js?v=7890fa81",
+      "./js/core/season.js": "./js/core/season.js?v=3a1356bf",
       "./js/core/store.js": "./js/core/store.js?v=3f80d2ec",
       "./js/data/lookbook.js": "./js/data/lookbook.js?v=6f599063",
+      "./js/data/packs.js": "./js/data/packs.js?v=ba986aa8",
       "./js/data/products.js": "./js/data/products.js?v=15e4f152",
       "./js/data/xray-items.js": "./js/data/xray-items.js?v=8337c572",
-      "./js/main.js": "./js/main.js?v=2fc79bb2",
+      "./js/main.js": "./js/main.js?v=5c8aca76",
       "./js/utils/dom.js": "./js/utils/dom.js?v=9f430828",
       "./js/utils/format.js": "./js/utils/format.js?v=1576479a",
       "./js/utils/perf.js": "./js/utils/perf.js?v=e38c985e",
@@ -134,69 +141,16 @@
   }
   </script>
   <!-- importmap:end -->
-  <script type="module" src="js/main.js?v=2fc79bb2"></script>
-<link rel="stylesheet" href="css/xmas-wall.css?v=525c43">
-<style>
-html:root{--bg:#390410;--bg-2:#510716;--bg-3:#701122;--accent:#fff1d1;--accent-ink:#480416}
-body,main{background:#650819}
-.header.is-scrolled{background:#400411eb}
-.header [data-xmas]{color:#ffdf95}
-main .noel{padding-bottom:calc(60px + 2vw);margin-bottom:calc(-52px - 2vw)}
-main .marquee{position:relative;z-index:2;margin:0;box-shadow:0 5px 18px #33000c55}
-.marquee i{color:#b30722}
-main .shop{padding-top:calc(90px + 3vw)}
-main .section,.lookbook__sticky,.footer{position:relative;isolation:isolate;background:radial-gradient(ellipse at 80% 25%,#850d20,transparent 65%),linear-gradient(#650819,#420310)}
-main .lookbook__sticky{position:sticky;overflow:hidden}
-main .shop,.footer{background:linear-gradient(#650819,#450410)}
-main .crew__inner{background:linear-gradient(125deg,#7e1021,#380312);border-color:#ffdd9470}
-main .section,.footer{overflow:clip}
-main .section .xwall,.footer .xwall,.lookbook__sticky .xwall{opacity:.12;transform:rotate(-5deg);inset:-9% -24%}
-main .section .xwall{inset:-30px -40px;transform:none}
-main .section .xwall span{rotate:-12deg}
-main .section .xwall .pine{rotate:2deg}
-.xwall span{display:block}
-@media(max-width:760px){main .noel{padding-bottom:77px;margin-bottom:-37px}}
-</style><style>
-#loader{isolation:isolate;overflow:hidden auto;background:radial-gradient(ellipse at 50% 40%,#ba1429,#7c061a 58%,#36000c)}
-#loader .xwall{opacity:.53;inset:-24% -26%}
-#loader .loader__inner{position:relative;isolation:isolate;align-self:safe center}
-#loader .loader__inner:before{content:"";position:absolute;inset:-16%;background:radial-gradient(ellipse,#56000df5 12%,#600012ba 48%,transparent 71%);z-index:-1;pointer-events:none}
-#loader .loader__logo{width:min(350px,68vw,45svh);filter:drop-shadow(0 10px 8px #35000a77)}
-#loader .loader__hint,#loader .loader__count{color:#fff6df;text-shadow:0 1px 4px #480212}
-#loader .loader__bar{background:#ffffff33;height:4px}
-#loader .loader__bar span{background:repeating-linear-gradient(-45deg,#fff6df 0 9px,#ff3d43 9px 18px)}
-#loader .loader__count:before,#loader .loader__count:after{content:"✦";display:inline-block;color:#ffd884;margin:0 14px}
-@media(prefers-reduced-motion:no-preference){#loader .loader__count:before,#loader .loader__count:after{animation:glintX 1.5s ease-in-out infinite alternate}}
-.header .header__logo img{height:clamp(45px,5vw,57px)}
-.manifesto__sign img{height:auto}
-@media(max-width:760px){#loader .xwall{inset:-22% -38%;opacity:.4}#loader .xtrim b:last-child{left:91%;height:16%}}
-@media(max-height:540px){#loader .loader__inner{gap:6px}#loader .loader__logo{width:26svh}#loader .loader__actions{margin:0;gap:5px}}
-</style><link rel="stylesheet" href="css/shift-garland.css?v=4008a8">
-<style>
-#loader .shift-garland,main .noel .shift-garland{
- --size:min(11.35vw,10.6svh,96px);
- width:min(96vw,104svh,940px);height:calc(var(--size)*1.9);aspect-ratio:auto;
- background-size:0 0;display:flex;justify-content:space-between;animation:none;align-items:flex-start}
-.shift-garland i{width:var(--size);flex:none;aspect-ratio:360/682;background-image:inherit;background-size:568.888889% 100%;background-position:var(--pos) top;background-repeat:no-repeat;transform-origin:50% 0;
-clip-path:polygon(23% 0,77% 0,77% 50%,99% 76%,99% 100%,1% 100%,1% 76%,23% 50%)}
-.shift-garland i:nth-child(even){clip-path:polygon(1% 0,99% 0,99% 47%,78% 73%,78% 78%,22% 78%,22% 73%,1% 47%)}
-#loader{padding-top:calc(min(21.6vw,20.2svh,183px) + 10px)}
-main .noel .shift-garland{--size:min(8.2vw,7.5svh,72px);width:94%;justify-content:start;gap:clamp(8px,2.4vw,52px);top:var(--header-h,72px)}
-main .noel .shift-garland i:nth-child(4){margin-left:auto}
-main .noel .shift-garland i:nth-child(3n){scale:.88;transform-origin:top}
-main .noel .shift-garland i:nth-child(2){scale:1.1}
-main .noel{padding-top:calc(var(--header-h,72px) + min(15.6vw,14.3svh,137px) + 10px)}
-@media(prefers-reduced-motion:no-preference){
-.shift-garland i{animation:shiftRock var(--speed) ease-in-out var(--delay) infinite alternate}
-@keyframes shiftRock{from{transform:rotate(-2.3deg)}to{transform:rotate(2.3deg)}}}
-@media(max-width:760px){main .noel .shift-garland{--size:9.6vw;gap:2vw;width:95%}main .noel{padding-top:calc(var(--header-h,72px) + 19vw + 8px)}}
-</style></head>
+  <script type="module" src="js/main.js?v=5c8aca76"></script>
+  <link rel="stylesheet" href="css/pack.css?v=dc50298c">
+  <link rel="stylesheet" href="css/xmas.css?v=b1f9d75e">
+</head>
 <body>
   <a class="skip-link" href="#tienda">Saltar a la tienda</a>
 
   <!-- ============ LOADER / ENTRADA ============ -->
   <div class="loader" id="loader" role="dialog" aria-modal="true" aria-label="Bienvenida">
-    <div class="shift-garland" role="img" aria-label="SHIFT’S y Swaggy en bolas de Navidad"><i style="--pos:-0.7109004739336493%;--speed:3.1s;--delay:-0s"></i><i style="--pos:16.054502369668246%;--speed:4.1s;--delay:-1.35s"></i><i style="--pos:33.175355450236964%;--speed:3.6s;--delay:-2.7s"></i><i style="--pos:49.763033175355446%;--speed:4.5s;--delay:-4.050000000000001s"></i><i style="--pos:65.93601895734598%;--speed:3.3s;--delay:-5.4s"></i><i style="--pos:83.11611374407583%;--speed:3.8s;--delay:-6.75s"></i><i style="--pos:100.53317535545023%;--speed:4.3s;--delay:-8.100000000000001s"></i></div>
+    <div class="shift-garland" data-garland role="img" aria-label="SHIFT’S y Swaggy en bolas de Navidad"></div>
     <div class="loader__inner">
       <img class="loader__logo" src="assets/images/shifts-4x.svg" alt="Shift's">
       <p class="loader__count"><span data-loader-count>000</span>%</p>
@@ -251,88 +205,32 @@ main .noel{padding-top:calc(var(--header-h,72px) + min(15.6vw,14.3svh,137px) + 1
 
   <main>
     <!-- ============ HERO ============ -->
-<section id="inicio" class="noel">
-<style>
-.noel{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 74% 45%,#cf3941,#8a081a 45%,#400310 95%);color:#fff6e6;display:grid;grid-template-columns:44% 56%;align-items:center;padding:clamp(105px,15vh,165px) 6vw 60px;min-height:92svh;font-family:Arial,sans-serif}
-.noel h1{font:400 clamp(64px,8.3vw,160px)/1 Anton,Impact,sans-serif;letter-spacing:-.035em;margin:18px 0;text-transform:uppercase;color:inherit}
-.noel h1 em{font-family:Georgia;font-size:.8em}
-.noel small{font:bold 13px monospace;letter-spacing:.16em}
-.noel p{font:500 clamp(17px,1.5vw,26px)/1.35 Arial;margin:0}
-.noel .price-x{display:flex;align-items:center;gap:14px;margin:22px 0;font-size:clamp(31px,3.6vw,65px);font-weight:900;letter-spacing:-.05em}
-.price-x s{font-size:.46em;opacity:.8;letter-spacing:0}
-.price-x b{font: bold 14px Arial;background:#ffdf96;color:#5e0614;padding:6px;transform:rotate(-5deg)}
-.noel a{display:inline-block;background:#fff5df;color:#4b0011;padding:17px 25px;border-radius:40px;font:bold 16px Arial;text-decoration:none}
-.noel a:hover{background:#ffdf96}
-.noel .terms-x{font:14px/1.5 Arial;max-width:400px;margin-top:14px}
-.gifts{position:relative;aspect-ratio:1.15;width:100%}
-.gifts img{position:absolute;width:69%;filter:drop-shadow(0 19px 13px #26000a77);transform:rotate(-12deg);top:6%;left:-3%}
-.gifts img+img{left:35%;top:29%;transform:rotate(12deg)}
-.gifts i{position:absolute;top:-12%;right:10%;font:clamp(65px,9vw,150px) Georgia;color:#ffe2a4;text-shadow:0 0 26px #ffbf5b}
-.gifts i:before{content:"";position:absolute;bottom:89%;height:60vh;width:1px;background:currentColor;left:50%}
-.gifts i:last-child{top:71%;left:10%;font-size:5vw}
-.gifts i:last-child:before{display:none}
-@media(max-width:760px){
-.noel{display:flex;flex-direction:column;text-align:center;justify-content:center;padding:100px 4vw 38px;background:radial-gradient(ellipse at center,#c92c37,#700415 70%,#400310)}
-.noel article{display:contents}
-.noel h1{font-size:10.8vw;margin:12px 0}
-.noel h1 br{display:none}
-.gifts{order:1;width:min(85vw,390px);margin:12px auto 0}
-.gifts i{top:-4%;font-size:14vw;right:4%}
-.gifts i:before{height:23px}
-.noel .price-x{order:2;margin:12px auto;font-size:39px}
-.noel a{order:3}.noel .terms-x{order:4;font-size:13px}
-}
-</style>
-<div class="shift-garland" role="img" aria-label="SHIFT’S y Swaggy en bolas de Navidad"><i style="--pos:-0.7109004739336493%;--speed:3.1s;--delay:-0s"></i><i style="--pos:16.054502369668246%;--speed:4.1s;--delay:-1.35s"></i><i style="--pos:33.175355450236964%;--speed:3.6s;--delay:-2.7s"></i><i style="--pos:49.763033175355446%;--speed:4.5s;--delay:-4.050000000000001s"></i><i style="--pos:65.93601895734598%;--speed:3.3s;--delay:-5.4s"></i><i style="--pos:83.11611374407583%;--speed:3.8s;--delay:-6.75s"></i><i style="--pos:100.53317535545023%;--speed:4.3s;--delay:-8.100000000000001s"></i></div>
-<article>
-<small>✦ &nbsp; XMAS PACK &nbsp; ✦</small>
-<h1>Bonnie <br><em>&amp;</em> Clyde</h1>
-<p>Una para ti. Otra para tu cómplice.</p>
-<div class="price-x">$119.900 <s>$150.000</s> <b>20% OFF</b></div>
-<a id="order-x" target="_blank" rel="noopener" href="https://wa.me/573242887471?text=%C2%A1Hola%2C%20SHIFT%E2%80%99S!%20Quiero%20el%20XMAS%20PACK%20Bonnie%20%26%20Clyde%20de%20%24119.900.%20%C2%BFMe%20confirman%20tallas%2C%20colores%20y%20entrega%20antes%20de%20Navidad%3F%20Mi%20ciudad%20es%20">Pedir el pack por WhatsApp ↗</a>
-<p class="terms-x">Hasta el 18 de diciembre · Envío aparte<br>Pide hoy y confirma si llega antes de Navidad según tu ciudad.</p>
-</article>
-<div class="gifts"><i aria-hidden="true">✴</i><img fetchpriority="high" src="assets/images/productos/bonnie-clyde/clyde-negra-roja-frente.webp" alt="Camiseta Clyde negra y roja"><img fetchpriority="high" src="assets/images/productos/bonnie-clyde/bonnie-blanca-rosa-frente.webp" alt="Camiseta Bonnie blanca y rosa"><i aria-hidden="true">✦</i></div>
-<div hidden style="display:none"><span data-hero-title></span><img data-hero-logo alt=""><span data-hero-tagline></span></div></section>
-<script>
-if(Date.now()>=Date.parse('2026-12-19T00:00:00-05:00')){
- const hero=document.querySelector('.noel');
- hero.querySelector('small').textContent='✦ SHIFT’S ✦';
- hero.querySelector('.price-x').remove();
- hero.querySelector('.terms-x').remove();
- const link=hero.querySelector('a');
- link.href='#tienda';link.removeAttribute('target');link.textContent='Ver colección ↓';
- document.querySelectorAll('[data-xmas]').forEach(a=>a.textContent='Bonnie & Clyde');
-}
-</script>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    <section id="inicio" class="noel" data-pack-hero>
+      <div class="shift-garland" data-garland role="img" aria-label="SHIFT’S y Swaggy en bolas de Navidad"></div>
+      <article>
+        <small data-pack-eyebrow>✦ &nbsp; XMAS PACK &nbsp; ✦</small>
+        <h1>Bonnie <br><em>&amp;</em> Clyde</h1>
+        <p>Una para ti. Otra para tu cómplice.</p>
+        <div class="price-x" data-pack-price></div>
+        <p class="pack-clock" data-pack-clock aria-label="Tiempo para que se acabe el pack" hidden></p>
+        <a href="#tienda" data-pack-cta data-sfx="click" data-sfx-hover="hover">Ver colección ↓</a>
+        <p class="terms-x" data-pack-terms><span data-pack-ends></span><br>Pide hoy y confirma si llega antes de Navidad según tu ciudad.</p>
+      </article>
+      <div class="gifts">
+        <i aria-hidden="true">✴</i>
+        <img fetchpriority="high" src="assets/images/productos/bonnie-clyde/clyde-negra-roja-frente.webp" alt="Camiseta Clyde negra y roja">
+        <img fetchpriority="high" src="assets/images/productos/bonnie-clyde/bonnie-blanca-rosa-frente.webp" alt="Camiseta Bonnie blanca y rosa">
+        <i aria-hidden="true">✦</i>
+      </div>
+      <!-- hero.js busca estos elementos; esta portada no los usa -->
+      <div hidden><span data-hero-title></span><img data-hero-logo alt=""><span data-hero-tagline></span></div>
+    </section>
 
     <!-- ============ MARQUEE ============ -->
     <div class="marquee" data-marquee data-cursor="Arrastra" aria-hidden="true">
       <div class="marquee__track">
-        <span>Envíos a todo el país</span><i>✦</i><span>✧ Feliz Navidad ✧</span><i>✦</i><span>Hecho cerca de casa</span><i>✦</i><span>Rompiendo esquemas</span><i>✦</i>
-        <span>Envíos a todo el país</span><i>✦</i><span>✧ Feliz Navidad ✧</span><i>✦</i><span>Hecho cerca de casa</span><i>✦</i><span>Rompiendo esquemas</span><i>✦</i>
+        <span>Envíos a todo el país</span><i>✦</i><span data-xmas-text="Colecciones y drops">✧ Feliz Navidad ✧</span><i>✦</i><span>Hecho cerca de casa</span><i>✦</i><span>Rompiendo esquemas</span><i>✦</i>
+        <span>Envíos a todo el país</span><i>✦</i><span data-xmas-text="Colecciones y drops">✧ Feliz Navidad ✧</span><i>✦</i><span>Hecho cerca de casa</span><i>✦</i><span>Rompiendo esquemas</span><i>✦</i>
       </div>
     </div>
 
@@ -495,6 +393,14 @@ if(Date.now()>=Date.parse('2026-12-19T00:00:00-05:00')){
     </div>
   </div>
 
+  <!-- ============ ARMA TU PACK ============ -->
+  <div class="modal" id="pack-builder" hidden>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="pack-title">
+      <button type="button" class="icon-btn modal__close" data-pack-close aria-label="Cerrar">✕</button>
+      <div class="pack" data-pack-content></div>
+    </div>
+  </div>
+
   <!-- ============ VISTA RÁPIDA ============ -->
   <div class="modal" id="quick-view" hidden>
     <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="qv-title">
@@ -502,24 +408,5 @@ if(Date.now()>=Date.parse('2026-12-19T00:00:00-05:00')){
       <div class="qv" data-qv-content></div>
     </div>
   </div>
-<script>
-for(const host of document.querySelectorAll('#loader,.noel,main .section,.lookbook__sticky,.footer')){
- const wall=document.createElement('div');
- wall.className='xwall';
- wall.setAttribute('aria-hidden','true');
- host.prepend(wall);
- const draw=()=>{
-  const css=getComputedStyle(wall);
-  if(css.display!=='grid')return;
-  const cols=css.gridTemplateColumns.split(' ').length;
-  const rows=Math.ceil(wall.clientHeight/parseFloat(css.gridAutoRows));
-  if(!Number.isFinite(rows)||wall.dataset.dim===cols+'x'+rows)return;
-  wall.dataset.dim=cols+'x'+rows;
-  wall.innerHTML=Array.from({length:Math.min(360,cols*rows)},(_,i)=>
-   (i%cols+Math.floor(i/cols))%2?'<span class="pine"></span>':'<span></span>').join('');
- };
- draw();
- new ResizeObserver(draw).observe(wall);
-}
-</script></body>
+</body>
 </html>

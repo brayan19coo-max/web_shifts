@@ -27,6 +27,8 @@ En VS Code también sirve la extensión **Live Server** (clic derecho en `index.
 |-----------------------------------------------------|----------------------------------|
 | Nombre, eslogan, moneda, WhatsApp, redes            | `js/config.js` → `BRAND`         |
 | Drop bloqueado: nombre, fecha, clave                | `js/config.js` → `DROP`          |
+| Navidad: hasta cuándo, logo con gorro, pack destacado | `js/config.js` → `XMAS`        |
+| Packs (precio, prendas, fecha de cierre)            | `js/data/packs.js`               |
 | Link y beneficios del Crew (WhatsApp)               | `js/config.js` → `BRAND.crew`    |
 | Logo (vectorial)                                    | `assets/images/logo.svg` y `logo-sticker.svg` (tu archivo de Inkscape queda en `logo-original.svg`) |
 | Sonidos y volúmenes                                 | `js/config.js` → `SOUNDS`, `AUDIO` |
@@ -74,6 +76,14 @@ Para agregar una categoría nueva, añádela en `CATEGORIES` (el mismo archivo).
 
 **Agotados:** agrega `soldOut: true,` a un producto para mostrarlo con el sello "Sold out" (se ve, pero no se puede comprar), o `soldOutSizes: ['S', 'M'],` para agotar solo algunas tallas.
 
+## Navidad y packs
+
+- **Temporada:** todo lo navideño (fondo rojo, mural de grafitis, esferas de SHIFT'S y Swaggy, logo con gorro y Swaggy con gorro en El parche) se ve hasta `XMAS.until` en `js/config.js`. Después (desde el 1 de enero) la web vuelve sola al blanco y negro, con el logo normal.
+- Los estilos están en `css/xmas.css` (paleta de 5 colores al inicio del archivo) y la decoración en `js/components/xmas.js`. Las imágenes están en `assets/images/navidad/`.
+- **Packs:** se definen en `js/data/packs.js` (prendas, precio y `endsAt`). En la portada, el botón *Arma tu pack* abre una ventana donde se elige color y talla de cada prenda; el pack entra al carrito como una sola línea y sale detallado en el pedido de WhatsApp. Cualquier botón con `data-pack-open="id-del-pack"` abre esa ventana.
+- La portada (`js/components/pack-hero.js`) muestra el precio, el descuento y un contador hasta `endsAt`. Cuando el pack se acaba (incluso con la página abierta) pasa a *Ver colección* y los packs guardados en los carritos desaparecen solos.
+- **Quitar la Navidad del todo:** borra `XMAS` de `config.js`, `css/xmas.css`, `js/components/xmas.js` (y su línea en `main.js`) y la clase `xmas` del `<html>` en `index.html`.
+
 ## Lookbook
 
 Se edita en **`js/data/lookbook.js`**: título, temporada, la **portada** (`cover`, la carta de arriba del mazo; al tocarla salen los looks como cartas) y la lista de looks (nombre, frase, foto y colores de la tarjeta). Las fotos van en `assets/images/lookbook/` (verticales, .jpg o .webp, < 400 KB). Las del Drop 01 (Saint Mode) son de @crisstian._s y se optimizaron de 35 MB a 1.5 MB (1000×1500 px).
@@ -96,7 +106,7 @@ Drop actual: **Drop 02 — Bonnie & Clyde** · *FUERA DE LA LEY. DENTRO DEL DROP
 Nutria con lentes deportivos oscuros. En la página se ve el **Swaggy 3D** (el modelo de la escena `Swaggy de Shift's`, grabado cuadro por cuadro en `assets/images/swaggy/3d/`, reproducido por `js/components/swaggy/sw3d.js`). Botón flotante (abajo a la izquierda) que abre **El parche de Swaggy**:
 - **La calle 3D:** si el navegador tiene WebGL, el parche abre `swaggy3d.html` (la calle de Swaggy en 3D, cel shading, con el gato, las palomas, el Viejo Chigüi y la vitrina) dentro de un iframe. Ahí lo tocas, le pasas cosas, se enoja, come, duerme y se acuerda de ti. En la calle hay una **máquina de arcade**: si la tocas, Swaggy camina hasta ella, se pone a jugar y se abre el arcade de la web (también con el botón **▶ Arcade** de arriba). Mientras juegas, la calle se pausa para no gastar batería, y al volver Swaggy reacciona a tu puntaje. Usa Three.js guardado en `assets/vendor/three/`. Sin WebGL queda el Swaggy de siempre.
   - `swaggy3d.html` se genera desde el proyecto de la calle 3D (no se edita a mano).
-  - La web y la calle se hablan con mensajes (`postMessage`, solo del mismo sitio): `swaggy:arcade` (la calle pide abrir el arcade), `swaggy:result` (la web le cuenta el puntaje), `swaggy:pause` y `swaggy:say` (que diga una frase).
+  - La web y la calle se hablan con mensajes (`postMessage`, solo del mismo sitio): `swaggy:arcade` (la calle pide abrir el arcade), `swaggy:result` (la web le cuenta el puntaje), `swaggy:pause`, `swaggy:say` (que diga una frase) y `swaggy:season` (en Navidad sale con gorro 🎅 y aparece el botón *Gorro* para pasárselo).
 - **Arcade pixel art:** todos los juegos se ven como máquina de arcade: el lienzo se dibuja a baja resolución (cada pixel del juego mide 2 o 3 de pantalla), con una paleta fija de 40 colores y tramado, letra *Press Start 2P*, marco de máquina y líneas de pantalla CRT. Está en `games/pixel.js`; con `PIXEL.enabled = false` vuelve al dibujo normal.
 - **Por toda la página:** se asoma por un borde al llegar a cada sección (una vez por visita), celebra cuando agregas algo al carrito, se pone triste si lo quitas, baila cuando haces el pedido y sale en la bóveda cuando se abre el drop. Además está **escondido** en algún lugar (solo asoman las orejas y los lentes): si lo encuentras y lo tocas, te dice algo o te da una pista y se esconde en otro lado. Código en `js/components/swaggy/roam.js`.
 - **Arcade** con 8 mini juegos (el récord de cada uno se guarda en el navegador de cada persona):
@@ -126,16 +136,20 @@ css/
   components.css           Botones, cursor, tarjetas, modal, carrito, toasts
   sections.css             Loader, hero, marquee, lookbook, manifiesto, crew
   drop.css / vault.css     Drop bloqueado y animación de la bóveda
+  pack.css                 Ventana "Arma tu pack" y su línea en el carrito
+  xmas.css                 Todo lo navideño (tema, mural, esferas, portada del pack)
   animations.css           Keyframes y revelados al hacer scroll
 js/
   main.js                  Punto de entrada: inicializa cada módulo
   config.js                ⭐ Configuración de marca y sonidos
   data/products.js         ⭐ Catálogo
   data/lookbook.js         ⭐ Looks del lookbook
+  data/packs.js            ⭐ Packs (varias prendas a precio especial)
   core/
     bus.js                 Bus de eventos entre módulos
     store.js               Store reactivo mínimo
-    cart-store.js          Estado del carrito (se guarda en el navegador)
+    cart-store.js          Estado del carrito: prendas y packs (se guarda en el navegador)
+    season.js              ¿Es temporada navideña?
   audio/
     sound-manager.js       Carga, reproduce y controla sonidos/música
     synth.js               Sonidos sintetizados (respaldo sin archivos)
@@ -144,6 +158,10 @@ js/
     drop-lock.js           Drop bloqueado: contador, clave, desbloqueo
     logo3d.js              Logo girando en 3D (se puede arrastrar)
     vault.js               Animación de caja fuerte al abrir un drop
+    xmas.js                Decoración navideña y logo con gorro
+    pack-hero.js           Portada del pack: precio, contador y fin del pack
+    pack-builder.js        Ventana "Arma tu pack" (color y talla de cada prenda)
+    modal.js               Abrir/cerrar ventanas (foco, Esc, scroll)
     swaggy/                Swaggy: 3D en la página (sw3d.js), el parche (spot.js) y juegos (games/, pixel.js = modo arcade)
     cursor.js              Cursor personalizado
     header.js              Cabecera, controles de sonido, menú móvil

@@ -1,0 +1,300 @@
+/* =========================================================
+   NAVIDAD — tema rojo, mural de grafitis, esferas de SHIFT'S
+   y portada del Xmas Pack.
+   Todo lo navideño cuelga de la clase "xmas" del <html>: cuando
+   pasa XMAS.until (config.js), js/components/xmas.js la quita y
+   la web vuelve sola al blanco y negro.
+   ========================================================= */
+
+/* ---------- Paleta (solo 5 colores) ---------- */
+html.xmas {
+  --x-deep: #3d0410;   /* vino oscuro: fondos */
+  --x-red: #6a0a1b;    /* rojo: secciones */
+  --x-bright: #c4202f; /* rojo vivo: brillos y detalles */
+  --x-gold: #ffdf96;   /* dorado: destacados */
+  --x-cream: #fff3dc;  /* crema: textos y botones */
+
+  --bg: var(--x-deep);
+  --bg-2: color-mix(in srgb, var(--x-red) 65%, var(--x-deep));
+  --bg-3: var(--x-red);
+  --accent: var(--x-cream);
+  --accent-ink: var(--x-deep);
+}
+
+.xmas body,
+.xmas main { background: var(--x-red); }
+.xmas .header.is-scrolled { background: color-mix(in srgb, var(--x-deep) 92%, transparent); }
+.xmas .header [data-xmas] { color: var(--x-gold); }
+/* el logo con gorro es más alto que el normal */
+.xmas .header .header__logo img { height: clamp(45px, 5vw, 57px); }
+.xmas .marquee i { color: var(--x-bright); }
+.xmas .crew__inner {
+  background: linear-gradient(125deg, var(--x-red), var(--x-deep));
+  border-color: color-mix(in srgb, var(--x-gold) 45%, transparent);
+}
+
+/* Secciones con fondo rojo y el mural detrás */
+.xmas main .section,
+.xmas .lookbook__sticky,
+.xmas .footer {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse at 80% 25%, color-mix(in srgb, var(--x-bright) 45%, var(--x-red)), transparent 65%),
+    linear-gradient(var(--x-red), var(--x-deep));
+}
+.xmas .lookbook__sticky { position: sticky; overflow: hidden; }
+/* en celular el lookbook no es pegajoso: igual tiene que recortar el mural */
+.xmas .lookbook.is-static .lookbook__sticky { position: relative; }
+.xmas main .shop,
+.xmas .footer { background: linear-gradient(var(--x-red), var(--x-deep)); }
+.xmas main .shop { padding-top: calc(90px + 3vw); }
+
+/* ---------- Mural de grafitis (Merry Christmas + pino) ----------
+   Una sola imagen que se repite como baldosa (assets/images/navidad/mural.webp).
+   La agrega xmas.js como primer hijo de cada sección. */
+.xwall {
+  --cell-w: clamp(108px, 13vw, 220px);
+  --cell-h: clamp(126px, 14vw, 235px);
+  position: absolute;
+  inset: -24px;
+  z-index: -2;
+  pointer-events: none;
+  background: url('../assets/images/navidad/mural.webp') 0 0 / calc(var(--cell-w) * 2) calc(var(--cell-h) * 2) repeat;
+  mix-blend-mode: screen;
+  opacity: 0.12;
+}
+.xmas #loader .xwall { opacity: 0.5; }
+.xmas .noel .xwall { opacity: 0.34; }
+html:not(.xmas) .xwall { display: none; }
+
+/* ---------- Esferas colgantes S-H-I-F-T-'S + Swaggy ----------
+   xmas.js pone una <i> por esfera; cada una muestra su pedazo de
+   assets/images/navidad/esferas-shifts.webp. */
+.shift-garland {
+  --size: min(11.35vw, 10.6svh, 96px);
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(96vw, 104svh, 940px);
+  height: calc(var(--size) * 1.9);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+}
+.shift-garland i {
+  flex: none;
+  width: var(--size);
+  aspect-ratio: 360 / 682;
+  background: url('../assets/images/navidad/esferas-shifts.webp') var(--pos) top / 568.888889% 100% no-repeat;
+  transform-origin: 50% 0;
+  clip-path: polygon(23% 0, 77% 0, 77% 50%, 99% 76%, 99% 100%, 1% 100%, 1% 76%, 23% 50%);
+}
+.shift-garland i:nth-child(even) {
+  clip-path: polygon(1% 0, 99% 0, 99% 47%, 78% 73%, 78% 78%, 22% 78%, 22% 73%, 1% 47%);
+}
+html:not(.xmas) .shift-garland { display: none; }
+
+/* En la portada se abren a los lados para no tapar el texto */
+.noel .shift-garland {
+  --size: min(8.2vw, 7.5svh, 72px);
+  top: var(--header-h, 72px);
+  width: 94%;
+  justify-content: start;
+  gap: clamp(8px, 2.4vw, 52px);
+}
+.noel .shift-garland i:nth-child(2) { scale: 1.1; }
+.noel .shift-garland i:nth-child(3n) { scale: 0.88; transform-origin: top; }
+.noel .shift-garland i:nth-child(4) { margin-left: auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .shift-garland i { animation: x-rock var(--speed) ease-in-out var(--delay) infinite alternate; }
+  .xwall { animation: x-float 10s ease-in-out infinite alternate; }
+  .gifts i { animation: x-glint 2.8s ease-in-out infinite alternate; }
+  .gifts i:last-child { animation-delay: -2s; }
+  .xmas #loader .loader__count::before,
+  .xmas #loader .loader__count::after { animation: x-glint 1.5s ease-in-out infinite alternate; }
+}
+@keyframes x-rock { from { transform: rotate(-2.3deg); } to { transform: rotate(2.3deg); } }
+@keyframes x-float { to { translate: 12px -9px; } }
+@keyframes x-glint {
+  from { opacity: 0.68; scale: 0.92; rotate: -4deg; }
+  to { opacity: 1; scale: 1.04; rotate: 4deg; }
+}
+
+/* ---------- Pantalla de entrada ---------- */
+.xmas #loader {
+  isolation: isolate;
+  overflow: hidden auto;
+  padding-top: calc(min(21.6vw, 20.2svh, 183px) + 10px);
+  background: radial-gradient(ellipse at 50% 40%, var(--x-bright), var(--x-red) 58%, var(--x-deep));
+}
+.xmas #loader .loader__inner { position: relative; isolation: isolate; align-self: safe center; }
+.xmas #loader .loader__inner::before {
+  content: '';
+  position: absolute;
+  inset: -16%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--x-deep) 95%, transparent) 12%, color-mix(in srgb, var(--x-deep) 70%, transparent) 48%, transparent 71%);
+}
+.xmas #loader .loader__logo { width: min(350px, 68vw, 45svh); filter: drop-shadow(0 10px 8px color-mix(in srgb, var(--x-deep) 50%, transparent)); }
+.xmas #loader .loader__hint,
+.xmas #loader .loader__count { color: var(--x-cream); text-shadow: 0 1px 4px var(--x-deep); }
+.xmas #loader .loader__bar { height: 4px; background: color-mix(in srgb, var(--x-cream) 20%, transparent); }
+.xmas #loader .loader__bar span { background: repeating-linear-gradient(-45deg, var(--x-cream) 0 9px, var(--x-bright) 9px 18px); }
+.xmas #loader .loader__count::before,
+.xmas #loader .loader__count::after { content: '✦'; display: inline-block; margin: 0 14px; color: var(--x-gold); }
+@media (max-height: 540px) {
+  .xmas #loader .loader__inner { gap: 6px; }
+  .xmas #loader .loader__logo { width: 26svh; }
+  .xmas #loader .loader__actions { margin: 0; gap: 5px; }
+}
+
+/* ---------- Portada: Xmas Pack ---------- */
+.noel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 44% 56%;
+  align-items: center;
+  min-height: 92svh;
+  margin-bottom: calc(-52px - 2vw);
+  padding: calc(var(--header-h, 72px) + min(15.6vw, 14.3svh, 137px) + 10px) 6vw calc(60px + 2vw);
+  color: var(--x-cream, var(--fg));
+  background: var(--bg-2);
+}
+.xmas .noel { background: radial-gradient(ellipse at 74% 45%, var(--x-bright), var(--x-red) 45%, var(--x-deep) 95%); }
+.xmas .noel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at 21% 54%, color-mix(in srgb, var(--x-deep) 65%, transparent), transparent 53%);
+}
+.noel small { font: 700 13px var(--font-body); letter-spacing: 0.16em; }
+.noel h1 {
+  margin: 18px 0;
+  font: 400 clamp(64px, 8.3vw, 160px) / 1 var(--font-display);
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: inherit;
+}
+.noel h1 em { font-family: Georgia, serif; font-size: 0.8em; }
+.noel p { margin: 0; font: 500 clamp(17px, 1.5vw, 26px) / 1.35 var(--font-body); }
+
+.noel .price-x {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 22px 0 10px;
+  font: 700 clamp(31px, 3.6vw, 65px) / 1 var(--font-body);
+  letter-spacing: -0.05em;
+}
+.price-x s { font-size: 0.46em; letter-spacing: 0; opacity: 0.8; }
+.price-x b {
+  padding: 6px;
+  font: 700 14px var(--font-body);
+  letter-spacing: 0;
+  color: var(--x-deep, var(--accent-ink));
+  background: var(--x-gold, var(--accent));
+  transform: rotate(-5deg);
+}
+
+/* Contador hasta que se acaba el pack */
+.noel .pack-clock {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 22px;
+  font: 700 13px var(--font-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.pack-clock[hidden] { display: none; }
+.pack-clock > span { align-self: center; margin-right: 4px; opacity: 0.85; }
+.pack-clock b {
+  min-width: 46px;
+  padding: 6px 4px;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 8px;
+  font: 400 22px / 1 var(--font-display);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.pack-clock b em { display: block; font-style: normal; }
+.pack-clock b small { display: block; margin-top: 3px; font: 500 9px var(--font-body); letter-spacing: 0.1em; opacity: 0.75; }
+
+.noel [data-pack-cta] {
+  display: inline-block;
+  padding: 17px 25px;
+  border-radius: 40px;
+  font: 700 16px var(--font-body);
+  text-decoration: none;
+  color: var(--accent-ink);
+  background: var(--accent);
+  transition: background 0.2s;
+}
+/* cuando se acaba el pack, el botón queda justo debajo de la frase */
+.noel p + [data-pack-cta] { margin-top: 28px; }
+.noel [data-pack-cta]:hover { background: var(--x-gold, var(--fg)); }
+.noel .terms-x { max-width: 400px; margin-top: 14px; font: 14px / 1.5 var(--font-body); }
+
+.gifts { position: relative; width: 100%; aspect-ratio: 1.15; }
+.gifts img {
+  position: absolute;
+  top: 6%;
+  left: -3%;
+  width: 69%;
+  filter: drop-shadow(0 19px 13px color-mix(in srgb, var(--x-deep, #000) 50%, transparent));
+  transform: rotate(-12deg);
+}
+.gifts img + img { top: 29%; left: 35%; transform: rotate(12deg); }
+.gifts i {
+  position: absolute;
+  top: -12%;
+  right: 10%;
+  font: clamp(65px, 9vw, 150px) Georgia, serif;
+  color: var(--x-gold, var(--fg));
+  text-shadow: 0 0 26px var(--x-gold, transparent);
+}
+.gifts i::before {
+  content: '';
+  position: absolute;
+  bottom: 89%;
+  left: 50%;
+  width: 1px;
+  height: 60vh;
+  background: currentColor;
+}
+.gifts i:last-child { top: 71%; left: 10%; width: 1em; font-size: 5vw; }
+.gifts i:last-child::before { display: none; }
+
+.xmas main .marquee { position: relative; z-index: 2; margin: 0; box-shadow: 0 5px 18px color-mix(in srgb, var(--x-deep) 35%, transparent); }
+
+@media (max-width: 760px) {
+  .noel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-bottom: -37px;
+    padding: calc(var(--header-h, 72px) + 19vw + 8px) 4vw 77px;
+    text-align: center;
+  }
+  .xmas .noel { background: radial-gradient(ellipse at center, var(--x-bright), var(--x-red) 70%, var(--x-deep)); }
+  .xmas .noel::before { background: linear-gradient(color-mix(in srgb, var(--x-deep) 40%, transparent), transparent, color-mix(in srgb, var(--x-deep) 53%, transparent)); }
+  .noel .shift-garland { --size: 9.6vw; gap: 2vw; width: 95%; }
+  .noel article { display: contents; }
+  .noel h1 { margin: 12px 0; font-size: 10.8vw; }
+  .noel h1 br { display: none; }
+  .gifts { order: 1; width: min(85vw, 390px); margin: 12px auto 0; }
+  .gifts i { top: -4%; right: 4%; font-size: 14vw; }
+  .gifts i::before { height: 23px; }
+  .noel .price-x { order: 2; margin: 12px auto 8px; font-size: 39px; }
+  .noel .pack-clock { order: 3; justify-content: center; margin: 0 auto 18px; }
+  .noel [data-pack-cta] { order: 4; }
+  .noel .terms-x { order: 5; margin-inline: auto; font-size: 13px; }
+}

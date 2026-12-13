@@ -242,6 +242,7 @@ body.embed .topbar{top:calc(10px + env(safe-area-inset-top,0px))}
     <div class="give" id="give">
       <button id="g-pescado" data-item="pescado"><b>🐟</b>Pescado</button>
       <button id="g-gorra" data-item="gorra"><b>🧢</b>Gorra</button>
+      <button id="g-gorro" data-item="gorro" hidden><b>🎅</b>Gorro</button>
       <button id="g-pelota" data-item="pelota"><b>⚽</b>Pelota</button>
       <button id="g-audifonos" data-item="audifonos"><b>🎧</b>Música</button>
       <button id="g-patineta" data-item="patineta"><b>🛹</b>Patineta</button>
@@ -1870,6 +1871,20 @@ function makeCap(){
   const outer = new THREE.Group(); g.scale.setScalar(0.65); g.position.set(0, 0.11, -0.01); outer.add(g);
   return outer;
 }
+function makeSantaHat(){
+  // gorro de Navidad: cono rojo doblado hacia atrás, borde y pompón blancos
+  const g = new THREE.Group();
+  const red = new THREE.MeshLambertMaterial({color:0xc4202f}), fluff = new THREE.MeshLambertMaterial({color:0xf4f3ef});
+  const brim = new THREE.Mesh(new THREE.TorusGeometry(1, 0.16, 12, 48), fluff); brim.rotation.x = Math.PI/2; brim.scale.set(0.6, 0.57, 1); brim.position.y = 0.16; g.add(brim);
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.58, 0.42, 32, 1, true), red); base.position.y = 0.36; g.add(base);
+  // la punta se cae hacia un lado, como el gorro del logo
+  const tip = new THREE.Group(); tip.position.set(0, 0.56, 0); tip.rotation.set(-0.25, 0, -1.05); g.add(tip);
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(0.42, 1.05, 32, 1, true), red); cone.position.y = 0.5; tip.add(cone);
+  const pom = new THREE.Mesh(new THREE.SphereGeometry(0.17, 16, 12), fluff); pom.position.y = 1.04; tip.add(pom);
+  // misma medida que la gorra, ajustada a la cabeza del modelo final
+  const outer = new THREE.Group(); g.scale.setScalar(0.65); g.position.set(0, 0.11, -0.01); outer.add(g);
+  return outer;
+}
 function makePhones(){
   const g = new THREE.Group();
   const bandG = new THREE.TorusGeometry(0.47, 0.028, 8, 40, Math.PI); const bandM = new THREE.Mesh(bandG, black); bandM.position.y = 0.0; g.add(bandM);
@@ -1920,6 +1935,7 @@ const ball = new THREE.Mesh(new THREE.SphereGeometry(BALL_R, 24, 16), new THREE.
 const IT = {
   pescado:  {mesh:makeFish(),   hand:[[0,-0.02,0.02],[0.3,0,Math.PI/2]], ground:0.05, after:'eat',      say:['¡pescado! dame, dame','¿es pa mí? ¡gracias!']},
   gorra:    {mesh:makeCap(),    hand:[[0,-0.3,0.06],[0.5,0,0]],         ground:0,    after:'capOn',    say:['¿la gorra? de una','gracias, mi rey']},
+  gorro:    {mesh:makeSantaHat(), hand:[[0,-0.3,0.06],[0.5,0,0]],       ground:0,    after:'gorroOn',  say:['¡el gorro navideño! jo, jo, jo','¿Navidad? de una']},
   pelota:   {mesh:ball,         hand:[[0,-0.12,0.06],[0,0,0]],           ground:BALL_R, after:'juggle', say:['¡pelota! mira esto','dámela, dámela']},
   audifonos:{mesh:makePhones(), hand:[[0,-0.12,0.05],[0,0,1.2]],         ground:0.1,  after:'phonesOn', say:['música, por fin','súbele, súbele']},
   patineta: {mesh:makeBoard(),  hand:[[0,-0.5,0.22],[Math.PI/2,0,0]],    ground:0.17, after:'boardOn',  say:['¡la patineta!','ahora sí, a rodar']},
@@ -1928,16 +1944,17 @@ const IT = {
 };
 Object.keys(IT).forEach(k => {
   const it = IT[k]; it.where = 'hidden'; it.mesh.visible = false; scene.add(it.mesh);
-  if(k === 'gorra') it.mesh.traverse(o => { if(o.isMesh) tag(o, 'gorra', 0, k); });
+  if(k === 'gorra' || k === 'gorro') it.mesh.traverse(o => { if(o.isMesh) tag(o, k, 0, k); });
   if(k === 'audifonos') it.mesh.traverse(o => { if(o.isMesh) tag(o, 'audifonos', 0, k); });
 });
+const HATS = ['gorra', 'gorro']; // en la cabeza va uno solo
 function place(type, where){
   const it = IT[type], m = it.mesh;
   it.where = where; m.visible = where !== 'hidden';
   m.scale.setScalar(1);
   if(where === 'world' || where === 'hidden'){ scene.attach(m); m.scale.setScalar(1); if(where === 'hidden'){ m.position.set(0, -10, 0); m.rotation.set(0,0,0); } }
   else if(where === 'hand'){ hand.add(m); m.position.set(...it.hand[0]); m.rotation.set(...it.hand[1]); m.scale.setScalar(1); }
-  else if(where === 'head'){ head.add(m); m.position.set(0, 0, 0); m.rotation.set(0, 0, 0); m.scale.setScalar(1); }
+  else if(where === 'head'){ HATS.forEach(h => { if(h !== type && IT[h].where === 'head') place(h, 'hidden'); }); head.add(m); m.position.set(0, 0, 0); m.rotation.set(0, 0, 0); m.scale.setScalar(1); }
   else if(where === 'feet'){ root.add(m); m.position.set(0, 0.17, 0); m.rotation.set(0, 0, 0); }
   updateGiveButtons();
 }
@@ -2846,6 +2863,9 @@ const L = {
   lleno:['ya no más, estoy lleno','voy a explotar','no, gracias, ya comí'],
   huele:['¿huele a pescado?','¿alguien dijo comida?'],
   gorraOff:['mejor sin gorra','hoy no, gracias','se me calienta la cabeza'],
+  gorroOff:['¿ya se acabó la Navidad?','sin gorro también me veo bien','guárdamelo pa’l 24'],
+  gorroTouch:['jo, jo, jo','¿te gusta mi gorro?','este año me porté bien… más o menos'],
+  navidad:['¡feliz Navidad, parce! 🎄','ya tengo el gorro, ¿y tú el regalo?','esta Navidad se estrena Shift’s'],
   phonesOff:['bueno, se acabó la canción','silencio total'],
   pelota:['¡pelota!','pásala, pásala','mira esta jugada','¡GOL!','¿un partidito?'],
   jugFail:['uy, se me cayó','casi, casi'],
@@ -2931,7 +2951,7 @@ let needT = 0, cartCD = 25, pendingSleep = false, tiredSleep = false, cartJob = 
 let expr = null, exprT = 0, exprK = 0, exprGY = 0;
 function setExpr(n, d){ if(sleeping) return; expr = n; exprT = d || 1.4; }
 function saveMem(){ mem.last = Date.now(); mem.hunger = hunger; mem.sleepy = sleepy; mem.madLast = madCount; try{ localStorage.setItem(MEM_KEY, JSON.stringify(mem)); }catch(e){} }
-const ITEM_NAME = {pescado:'un pescado', gorra:'la gorra', pelota:'la pelota', audifonos:'los audífonos', patineta:'la patineta', celular:'el celular', spray:'el spray'};
+const ITEM_NAME = {pescado:'un pescado', gorra:'la gorra', gorro:'el gorro', pelota:'la pelota', audifonos:'los audífonos', patineta:'la patineta', celular:'el celular', spray:'el spray'};
 const lastVariant = {};
 const elT = document.getElementById('sTouch'), elM = document.getElementById('sMad'), elG = document.getElementById('sGift'), elTg = document.getElementById('sTags');
 const holdTip = document.getElementById('holdtip');
@@ -3056,11 +3076,17 @@ function arcadeTick(dt, t){
   }
 }
 // mensajes con la web (mismo sitio)
+let xmasDone = false; // el gorro se lo pone solo una vez por visita
 window.addEventListener('message', e => {
   if(e.origin !== location.origin) return;
   const d = e.data || {};
   if(d.type === 'swaggy:pause'){ worldPaused = !!d.paused; if(!worldPaused){ clock.getDelta(); saveMem(); } }
   if(d.type === 'swaggy:say' && typeof d.text === 'string'){ if(!sleeping) say(d.text.slice(0, 80)); }
+  if(d.type === 'swaggy:season'){
+    const btn = document.getElementById('g-gorro'); if(btn) btn.hidden = !d.xmas;
+    if(d.xmas && !xmasDone){ xmasDone = true; if(IT.gorra.where !== 'head') place('gorro', 'head'); if(!sleeping) say(pick(L.navidad)); }
+    if(!d.xmas && IT.gorro.where === 'head') place('gorro', 'hidden');
+  }
   if(d.type === 'swaggy:dress' && typeof d.look === 'string'){ try { window.__dressLook(d.look); } catch(err){ console.warn('[swaggy] ropa', err); } }
   if(d.type === 'swaggy:result'){
     activity(); if(sleeping) wake(true);
@@ -3106,6 +3132,7 @@ const ACTS = {
   pullPants:{dur:1.4, say:L.jean, sfx:'pop', fn:(p,k,t) => { const e = env(k,0.15); p.ax[0] = -0.3*e; p.ax[1] = -0.3*e; p.aout[0] = -0.45*e; p.aout[1] = -0.45*e; p.by += Math.max(0, Math.sin(clamp((k - 0.3)/0.3, 0, 1)*Math.PI))*0.07; p.hx += 0.2*e; p.mouth = 'smug'; }},
   showChain:{dur:2.1, say:L.chain, fn:(p,k,t) => { const e = env(k,0.18); p.ax[1] = -0.7*e; p.aout[1] = -0.7*e; p.el[1] = 1.0*e; p.hx += (k < 0.45 ? 0.3 : 0)*e; p.hy += (k >= 0.45 ? -0.2 : 0)*e; p.mouth = 'smug'; p.gleam = k > 0.45 ? env((k - 0.45)/0.55, 0.3) : 0; p.browUp = 0.3*e; }},
   capTouch:{dur:1.2, say:L.capTouch, sfx:'cap', fn:(p,k,t) => { const e = env(k,0.25); p.ax[1] = -2.8*e; p.aout[1] = -0.3*e; p.hx -= 0.1*e; p.mouth = 'smug'; p.capTilt = Math.sin(k*Math.PI)*0.15; }},
+  gorroTouch:{dur:1.2, say:L.gorroTouch, sfx:'pop', fn:(p,k,t) => { const e = env(k,0.25); p.ax[1] = -2.8*e; p.aout[1] = -0.3*e; p.hz += 0.12*Math.sin(t*10)*e; p.mouth = 'open'; }},
   phonesTouch:{dur:1.4, say:L.phonesTouch, sfx:'pop', fn:(p,k,t) => { const e = env(k,0.2); p.ax[1] = -2.5*e; p.aout[1] = 0.3*e; p.hz += 0.2*e; p.mouth = 'smug'; if(Math.random() < 0.08) fx('note', headTop(), {size:0.16}); }},
   dance:{dur:7, say:L.dance, fn:(p,k,t,a) => {
     const e = env(k,0.08), b = t*8;
@@ -3221,6 +3248,8 @@ const ACTS = {
     if(k >= 0.99 && !a.done){ a.done = true; nextAfter = a.type; } }},
   capOn:{dur:1.4, sfx:'cap', fn:(p,k,t,a) => { const e = env(k,0.3); p.ax[1] = -2.8*e; p.aout[1] = -0.3*e; p.mouth = 'smug'; p.browUp = 0.4*e;
     if(k > 0.5 && !a.fired){ a.fired = true; place('gorra', 'head'); capDrop = 0.35; SFX.cap(); } }},
+  gorroOn:{dur:1.4, sfx:'cap', fn:(p,k,t,a) => { const e = env(k,0.3); p.ax[1] = -2.8*e; p.aout[1] = -0.3*e; p.mouth = 'smug'; p.browUp = 0.4*e;
+    if(k > 0.5 && !a.fired){ a.fired = true; place('gorro', 'head'); SFX.cap(); } }},
   phonesOn:{dur:1.4, sfx:'pop', fn:(p,k,t,a) => { const e = env(k,0.3); p.ax[1] = -2.6*e; p.aout[1] = 0.1*e; p.ax[0] = -2.6*e; p.aout[0] = 0.1*e; p.mouth = 'smug';
     if(k > 0.5 && !a.fired){ a.fired = true; place('audifonos', 'head'); SFX.pop(); } }},
   takeOff:{dur:1.1, sfx:'whoosh', fn:(p,k,t,a) => { const e = env(k,0.3); p.ax[1] = -2.9*e; p.aout[1] = -0.2*e; p.mouth = 'smug';
@@ -3296,7 +3325,7 @@ function variant(zone, list){ let v = pick(list); if(list.length > 1 && v === la
 const ZONES = {
   cabeza:['giggle','rubHead'], cara:['cheek'], nariz:['sneeze'], gafas:['glassesPeek'], oreja:['earTwitch'],
   barriga:['bellyLaugh'], espalda:['backScratch'], cola:['tailSpin','tailLook'], pie:['footHop'],
-  brazo:['highFive','flex'], jean:['pullPants'], cadena:['showChain'], gorra:['capTouch'], audifonos:['phonesTouch']
+  brazo:['highFive','flex'], jean:['pullPants'], cadena:['showChain'], gorra:['capTouch'], gorro:['gorroTouch'], audifonos:['phonesTouch']
 };
 function activity(){ ignoredT = 0; sadDone = false; idleT = Math.max(idleT, 5); }
 function busy(){ return grabbed || sleeping || riding; }
@@ -3424,6 +3453,7 @@ function tossItem(type){
   place(type, 'world');
   tossed.push({type, vel:new V3(rnd(-0.6,0.6), 3.2, -1.2), life:1.1, spin:rnd(-6,6)});
   if(type === 'gorra') say(pick(L.gorraOff));
+  if(type === 'gorro') say(pick(L.gorroOff));
   if(type === 'audifonos') say(pick(L.phonesOff));
 }
 
@@ -4265,7 +4295,7 @@ function tick(now){
 
   if(bubbleT > 0){
     bubbleT -= dt;
-    const extra = IT.gorra.where === 'head' || phonesOn ? 0.75 : 0.62;
+    const extra = IT.gorra.where === 'head' || IT.gorro.where === 'head' || phonesOn ? 0.75 : 0.62;
     const bp = head.localToWorld(new V3(0, extra, 0)).project(camera);
     const x = (bp.x*0.5 + 0.5)*window.innerWidth, y = (-bp.y*0.5 + 0.5)*window.innerHeight;
     bubble.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`;

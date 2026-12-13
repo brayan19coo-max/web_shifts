@@ -11,6 +11,7 @@ import { createMusic } from './games/music.js';
 import { merged, seasonal, rare } from './phrases.js';
 import { openCloset, countVisitDay } from './closet.js';
 import { currentLook } from './sw3d.js';
+import { isXmas } from '../../core/season.js';
 
 /**
  * El parche de Swaggy
@@ -416,6 +417,8 @@ export function initSwaggy() {
       overlay?.querySelector('[data-parche-loading]')?.classList.add('is-done');
       // la calle 3D se viste igual que el resto de la web
       tell3d({ type: 'swaggy:dress', look: currentLook() });
+      // en Navidad sale con gorro (y aparece el botón 🎅 para quitárselo y ponérselo)
+      tell3d({ type: 'swaggy:season', xmas: isXmas() });
       // Esc también funciona cuando el foco está dentro del 3D
       try {
         world.contentWindow.document.addEventListener('keydown', (event) => onKey?.(event));

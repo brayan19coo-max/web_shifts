@@ -1,8 +1,7 @@
 import { $, escapeHtml, lockScroll, trapFocus } from '../utils/dom.js';
 import { formatPrice } from '../utils/format.js';
 import { BRAND } from '../config.js';
-import { cartStore, changeQty, removeItem, clearCart, getLines, getTotals } from '../core/cart-store.js';
-import { priceOf } from '../data/products.js';
+import { cartStore, changeQty, removeItem, clearCart, getLines, getTotals, unitPrice } from '../core/cart-store.js';
 import { productVisual } from './product-art.js';
 import { sound } from '../audio/sound-manager.js';
 import { bus } from '../core/bus.js';
@@ -46,26 +45,23 @@ export function initCart() {
     }
 
     list.innerHTML = lines
-      .map(({ key, product, size, color, qty }) => {
-        const colorIndex = Math.max(0, product.colors.findIndex((c) => c.name === color));
-        return `
-        <li class="line" data-key="${escapeHtml(key)}">
-          <div class="line__media">${productVisual(product, colorIndex)}</div>
+      .map((line) => `
+        <li class="line${line.pack ? ' line--pack' : ''}" data-key="${escapeHtml(line.key)}">
+          <div class="line__media">${lineMedia(line)}</div>
           <div class="line__info">
-            <p class="line__name">${escapeHtml(product.name)}</p>
-            <p class="line__meta">${escapeHtml(color)} · Talla ${escapeHtml(size)}</p>
+            <p class="line__name">${escapeHtml(lineName(line))}</p>
+            ${lineMeta(line)}
             <div class="qty qty--sm">
               <button type="button" data-line-qty="-1" aria-label="Menos">−</button>
-              <span>${qty}</span>
+              <span>${line.qty}</span>
               <button type="button" data-line-qty="1" aria-label="Más">+</button>
             </div>
           </div>
           <div class="line__side">
-            <p class="line__price">${formatPrice(priceOf(product) * qty)}</p>
+            <p class="line__price">${formatPrice(unitPrice(line) * line.qty)}</p>
             <button type="button" class="line__remove" data-line-remove>Quitar</button>
           </div>
-        </li>`;
-      })
+        </li>`)
       .join('');
   };
 
@@ -115,7 +111,7 @@ export function initCart() {
     if (BRAND.whatsapp) {
       const text = [
         `Hola ${BRAND.name}, quiero hacer este pedido:`,
-        ...lines.map((l) => `• ${l.qty} x ${l.product.name} (${l.color}, ${l.size}) — ${formatPrice(l.qty * priceOf(l.product))}`),
+        ...lines.map(orderText),
         `Total: ${formatPrice(total)}`,
         '',
         // el cliente los llena en WhatsApp antes de enviar
@@ -147,6 +143,31 @@ export function initCart() {
 
   render(cartStore.get().items);
   cartStore.subscribe((state) => render(state.items));
+}
+
+// ---------- Cómo se ve y se escribe cada línea (prenda o pack) ----------
+
+const colorIndexOf = (product, color) => Math.max(0, product.colors.findIndex((c) => c.name === color));
+const lineName = (line) => (line.pack ? line.pack.name : line.product.name);
+
+function lineMedia(line) {
+  if (!line.pack) return productVisual(line.product, colorIndexOf(line.product, line.color));
+  return line.parts.map((part) => `<span>${productVisual(part.product, colorIndexOf(part.product, part.color))}</span>`).join('');
+}
+
+function lineMeta(line) {
+  if (!line.pack) return `<p class="line__meta">${escapeHtml(line.color)} · Talla ${escapeHtml(line.size)}</p>`;
+  return `<ul class="line__parts">${line.parts
+    .map((part) => `<li>${escapeHtml(part.product.name)} · ${escapeHtml(part.color)} · ${escapeHtml(part.size)}</li>`)
+    .join('')}</ul>`;
+}
+
+/** Línea del pedido para WhatsApp. */
+function orderText(line) {
+  const head = `• ${line.qty} x ${lineName(line)}`;
+  const total = formatPrice(line.qty * unitPrice(line));
+  if (!line.pack) return `${head} (${line.color}, ${line.size}) — ${total}`;
+  return [`${head} — ${total}`, ...line.parts.map((part) => `   – ${part.product.name} (${part.color}, ${part.size})`)].join('\n');
 }
 
 /** Anima una "bolita" desde el producto hasta el ícono del carrito. */

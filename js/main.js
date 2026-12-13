@@ -9,6 +9,9 @@ import { initLoader } from './components/loader.js';
 import { initCursor } from './components/cursor.js';
 import { initHeader } from './components/header.js';
 import { initHero } from './components/hero.js';
+import { initXmas } from './components/xmas.js';
+import { initPackHero } from './components/pack-hero.js';
+import { initPackBuilder } from './components/pack-builder.js';
 import { initMagnetic } from './components/magnetic.js';
 import { initProductGrid } from './components/product-grid.js';
 import { initQuickView } from './components/quick-view.js';
@@ -52,17 +55,20 @@ safe('marca', () => {
   document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
 });
 
+safe('navidad', initXmas); // primero: cuelga las esferas de la pantalla de entrada
 safe('rendimiento', () => pauseOffscreenSections());
 safe('sonido', () => sound.bindDeclarative());
 safe('toasts', initToasts);
 safe('cursor', initCursor);
 safe('header', initHeader);
 safe('hero', initHero);
+safe('pack portada', initPackHero);
 safe('magnetic', initMagnetic);
 safe('marquee', initMarquee);
 safe('tienda', initProductGrid);
 safe('vista rápida', initQuickView);
 safe('carrito', initCart);
+safe('arma tu pack', initPackBuilder);
 safe('ayuda', initHelp);
 safe('drop', initDropLock);
 safe('lookbook', initLookbook);

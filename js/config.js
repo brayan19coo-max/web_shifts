@@ -9,8 +9,8 @@ export const BRAND = {
   name: "Shift's",
   tagline: 'Rompiendo esquemas',
   description: 'Ropa urbana con alma de graffiti. Colecciones para tus días de base y drops para tus días de impulso.',
-  logo: 'assets/images/shifts-4x.svg',
-  logoSticker: 'assets/images/shifts-4x.svg',
+  logo: 'assets/images/logo.svg', // logo vectorial (letras blancas, contorno negro)
+  logoSticker: 'assets/images/logo-sticker.svg', // con borde blanco tipo sticker (para fondos oscuros)
   locale: 'es-CO',
   currency: 'COP',
   // Envío gratis a partir de este valor (0 para desactivar la barra)
@@ -81,6 +81,28 @@ export const DROP = {
       '#9b4dff', // morado (camiseta negra)
     ],
   },
+};
+
+/**
+ * NAVIDAD
+ * -------------------------------------------------------------
+ * - until: hasta cuándo se ve la web navideña (fondo rojo, mural de
+ *   grafitis, esferas de SHIFT'S y Swaggy con gorro en El parche).
+ *   Después de esa fecha la web vuelve sola al blanco y negro.
+ * - logo: el logo con gorro. El index.html ya lo trae puesto; fuera de
+ *   temporada se cambia solo por BRAND.logoSticker.
+ * - packId: el pack que se destaca en la portada (ver js/data/packs.js).
+ *   Cuando el pack se acaba, la portada pasa a "Ver colección".
+ *
+ * Para quitar la Navidad del todo: borra este bloque, css/xmas.css,
+ * js/components/xmas.js (y su línea en main.js) y la clase "xmas" del
+ * <html> en index.html.
+ */
+export const XMAS = {
+  until: '2027-01-01T00:00:00-05:00', // el 1 de enero vuelve el blanco y negro
+  logo: 'assets/images/shifts-4x.svg', // logo con gorro (reemplaza a BRAND.logoSticker en temporada)
+  packId: 'xmas-bonnie-clyde',
+  timeZone: 'America/Bogota',
 };
 
 /**
