@@ -242,6 +242,7 @@ body.embed .topbar{top:calc(10px + env(safe-area-inset-top,0px))}
     <div class="give" id="give">
       <button id="g-pescado" data-item="pescado"><b>🐟</b>Pescado</button>
       <button id="g-gorra" data-item="gorra"><b>🧢</b>Gorra</button>
+      <button id="g-gorro" data-item="gorro" hidden><b>🎅</b>Gorro</button>
       <button id="g-pelota" data-item="pelota"><b>⚽</b>Pelota</button>
       <button id="g-audifonos" data-item="audifonos"><b>🎧</b>Música</button>
       <button id="g-patineta" data-item="patineta"><b>🛹</b>Patineta</button>
@@ -704,6 +705,29 @@ function runBeat(on, loud){
     beatNext += 0.21; beatStep++;
   }
 }
+// villancico (Jingle Bells, dominio público) con cascabeles: suena cuando Swaggy baila en Navidad
+const JINGLE = [[64,1],[64,1],[64,2],[64,1],[64,1],[64,2],[64,1],[67,1],[60,1.5],[62,0.5],[64,4],
+  [65,1],[65,1],[65,1.5],[65,0.5],[65,1],[64,1],[64,1],[64,0.5],[64,0.5],[64,1],[62,1],[62,1],[64,1],[62,2],[67,2],
+  [64,1],[64,1],[64,2],[64,1],[64,1],[64,2],[64,1],[67,1],[60,1.5],[62,0.5],[64,4],
+  [65,1],[65,1],[65,1.5],[65,0.5],[65,1],[64,1],[64,1],[64,0.5],[64,0.5],[67,1],[67,1],[65,1],[62,1],[60,4]];
+let carolNext = 0, carolI = 0, bellNext = 0, bellStep = 0;
+function runCarol(on){
+  if(!AC || muted || !on){ carolNext = bellNext = AC ? AC.currentTime + 0.05 : 0; return; }
+  const now = AC.currentTime, Q = 0.42; // negra = dos pasos del beat (0.21 s)
+  if(carolNext < now) carolNext = now + 0.05;
+  if(bellNext < now) bellNext = now + 0.05;
+  while(carolNext < now + 0.15){
+    const [m, b] = JINGLE[carolI%JINGLE.length], d = carolNext - now, f = 440*Math.pow(2, (m + 12 - 69)/12);
+    tone(f, Math.min(b*Q, 1.1), 'triangle', 0.1, null, d);
+    tone(f*2, 0.3, 'sine', 0.035, null, d); // brillo de campanita
+    carolI++; carolNext += b*Q;
+  }
+  while(bellNext < now + 0.15){
+    const d = bellNext - now, v = bellStep%2 ? 0.035 : 0.06;
+    noise(0.07, v, 'highpass', 7200, d); tone(rnd(2600, 3200), 0.05, 'sine', v*0.5, null, d);
+    bellNext += 0.21; bellStep++;
+  }
+}
 
 // ================= Escena =================
 const canvas = document.getElementById('stage');
@@ -982,6 +1006,7 @@ for(let i=-7;i<=7;i++){ const d = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.
 winTex.wrapS = winTex.wrapT = THREE.RepeatWrapping;
 function winMat(rx, ry, col){ const t = winTex.clone(); t.needsUpdate = true; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); winTexes.push(t); const m = new THREE.MeshLambertMaterial({map:t, color:col}); m.userData.glow = 1; return m; }
 const darkMetal = new THREE.MeshLambertMaterial({color:0x2a2c3a});
+const BLDG = []; // medidas de los edificios (para ponerles nieve en Navidad)
 [[-12.5,-7.5,5,4,6.2,0x18d4e6],[-8,-7,4,3.5,7.6,0xffd23a],[-3.8,-8.5,4.6,4,5.6,0xff3fa4],[0.6,-7.6,4.2,4,7.0,0xff8a1f],
  [5.2,-8.8,4.8,4,8.4,0x2a5cff],[9.8,-7.2,4,3.5,6.4,0xb6f03c],[14,-8,5,4,7.6,0xf4f0e6],
  [-14,-15,6,4,13,0x7b4dff],[-6,-16,6,4,15,0x18d4e6],[2.5,-15.5,6,4,12,0xff3b3b],[10.5,-16,6,4,16,0x7b4dff],[18,-14,6,4,11,0xff3fa4],
@@ -992,7 +1017,7 @@ const darkMetal = new THREE.MeshLambertMaterial({color:0x2a2c3a});
  [-28,-18,8,8,14,0xff3fa4],[28,-18,8,8,15,0x2fd6b0]].forEach(([bx, bz, w, d, h, col]) => {
   const side = winMat(d/4, h/4, col), front = winMat(w/4, h/4, col), roof = new THREE.MeshLambertMaterial({color:new THREE.Color(col).multiplyScalar(0.8)});
   const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [side, side, roof, roof, front, front]);
-  b.position.set(bx, h/2 - 0.14, bz); scene.add(b);
+  b.position.set(bx, h/2 - 0.14, bz); scene.add(b); BLDG.push({bx, bz, w, d, h});
   const ledge = new THREE.Mesh(new THREE.BoxGeometry(w + 0.3, 0.25, d + 0.3), roof); ledge.position.set(bx, h - 0.1, bz); scene.add(ledge);
   if((bx*7|0)%3 === 0){ const tank = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 1.1, 18), new THREE.MeshLambertMaterial({color:0xe6e1d6})); tank.position.set(bx - w*0.2, h + 0.55, bz); scene.add(tank); }
   else { const ant = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.6, 0.08), darkMetal); ant.position.set(bx + w*0.25, h + 0.8, bz); scene.add(ant); }
@@ -1870,6 +1895,25 @@ function makeCap(){
   const outer = new THREE.Group(); g.scale.setScalar(0.65); g.position.set(0, 0.11, -0.01); outer.add(g);
   return outer;
 }
+function makeSantaHat(){
+  // gorro de Navidad de una sola pieza: un tubo que se angosta y se dobla hacia un lado
+  // (sin uniones), con borde y pompón blancos
+  const g = new THREE.Group();
+  const red = new THREE.MeshLambertMaterial({color:0xc4202f}), fluff = new THREE.MeshLambertMaterial({color:0xf4f3ef});
+  const path = new THREE.CatmullRomCurve3([new V3(0, 0.16, 0), new V3(0, 0.5, -0.02), new V3(0.08, 0.8, -0.05), new V3(0.34, 0.98, -0.08), new V3(0.62, 0.86, -0.08), new V3(0.74, 0.62, -0.06)]);
+  const TS = 40, RS = 24, body = new THREE.TubeGeometry(path, TS, 1, RS, false), P = body.attributes.position.array;
+  for(let i=0;i<=TS;i++){
+    const t = i/TS, c = path.getPointAt(t), r = 0.05 + 0.53*Math.pow(1 - t, 1.25); // ancho abajo, fino en la punta
+    for(let j=0;j<=RS;j++){ const o = (i*(RS + 1) + j)*3; P[o] = c.x + (P[o] - c.x)*r; P[o+1] = c.y + (P[o+1] - c.y)*r; P[o+2] = c.z + (P[o+2] - c.z)*r; }
+  }
+  body.computeVertexNormals();
+  g.add(new THREE.Mesh(body, red));
+  const brim = new THREE.Mesh(new THREE.TorusGeometry(1, 0.16, 12, 48), fluff); brim.rotation.x = Math.PI/2; brim.scale.set(0.6, 0.57, 1); brim.position.y = 0.16; g.add(brim);
+  const pom = new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 12), fluff); pom.position.copy(path.getPointAt(1)); g.add(pom);
+  // misma medida que la gorra, ajustada a la cabeza del modelo final
+  const outer = new THREE.Group(); g.scale.setScalar(0.65); g.position.set(0, 0.11, -0.01); outer.add(g);
+  return outer;
+}
 function makePhones(){
   const g = new THREE.Group();
   const bandG = new THREE.TorusGeometry(0.47, 0.028, 8, 40, Math.PI); const bandM = new THREE.Mesh(bandG, black); bandM.position.y = 0.0; g.add(bandM);
@@ -1920,6 +1964,7 @@ const ball = new THREE.Mesh(new THREE.SphereGeometry(BALL_R, 24, 16), new THREE.
 const IT = {
   pescado:  {mesh:makeFish(),   hand:[[0,-0.02,0.02],[0.3,0,Math.PI/2]], ground:0.05, after:'eat',      say:['¡pescado! dame, dame','¿es pa mí? ¡gracias!']},
   gorra:    {mesh:makeCap(),    hand:[[0,-0.3,0.06],[0.5,0,0]],         ground:0,    after:'capOn',    say:['¿la gorra? de una','gracias, mi rey']},
+  gorro:    {mesh:makeSantaHat(), hand:[[0,-0.3,0.06],[0.5,0,0]],       ground:0,    after:'gorroOn',  say:['¡el gorro navideño! jo, jo, jo','¿Navidad? de una']},
   pelota:   {mesh:ball,         hand:[[0,-0.12,0.06],[0,0,0]],           ground:BALL_R, after:'juggle', say:['¡pelota! mira esto','dámela, dámela']},
   audifonos:{mesh:makePhones(), hand:[[0,-0.12,0.05],[0,0,1.2]],         ground:0.1,  after:'phonesOn', say:['música, por fin','súbele, súbele']},
   patineta: {mesh:makeBoard(),  hand:[[0,-0.5,0.22],[Math.PI/2,0,0]],    ground:0.17, after:'boardOn',  say:['¡la patineta!','ahora sí, a rodar']},
@@ -1928,16 +1973,17 @@ const IT = {
 };
 Object.keys(IT).forEach(k => {
   const it = IT[k]; it.where = 'hidden'; it.mesh.visible = false; scene.add(it.mesh);
-  if(k === 'gorra') it.mesh.traverse(o => { if(o.isMesh) tag(o, 'gorra', 0, k); });
+  if(k === 'gorra' || k === 'gorro') it.mesh.traverse(o => { if(o.isMesh) tag(o, k, 0, k); });
   if(k === 'audifonos') it.mesh.traverse(o => { if(o.isMesh) tag(o, 'audifonos', 0, k); });
 });
+const HATS = ['gorra', 'gorro']; // en la cabeza va uno solo
 function place(type, where){
   const it = IT[type], m = it.mesh;
   it.where = where; m.visible = where !== 'hidden';
   m.scale.setScalar(1);
   if(where === 'world' || where === 'hidden'){ scene.attach(m); m.scale.setScalar(1); if(where === 'hidden'){ m.position.set(0, -10, 0); m.rotation.set(0,0,0); } }
   else if(where === 'hand'){ hand.add(m); m.position.set(...it.hand[0]); m.rotation.set(...it.hand[1]); m.scale.setScalar(1); }
-  else if(where === 'head'){ head.add(m); m.position.set(0, 0, 0); m.rotation.set(0, 0, 0); m.scale.setScalar(1); }
+  else if(where === 'head'){ HATS.forEach(h => { if(h !== type && IT[h].where === 'head') place(h, 'hidden'); }); head.add(m); m.position.set(0, 0, 0); m.rotation.set(0, 0, 0); m.scale.setScalar(1); }
   else if(where === 'feet'){ root.add(m); m.position.set(0, 0.17, 0); m.rotation.set(0, 0, 0); }
   updateGiveButtons();
 }
@@ -2846,6 +2892,9 @@ const L = {
   lleno:['ya no más, estoy lleno','voy a explotar','no, gracias, ya comí'],
   huele:['¿huele a pescado?','¿alguien dijo comida?'],
   gorraOff:['mejor sin gorra','hoy no, gracias','se me calienta la cabeza'],
+  gorroOff:['¿ya se acabó la Navidad?','sin gorro también me veo bien','guárdamelo pa’l 24'],
+  gorroTouch:['jo, jo, jo','¿te gusta mi gorro?','este año me porté bien… más o menos'],
+  navidad:['¡feliz Navidad, parce! 🎄','ya tengo el gorro, ¿y tú el regalo?','esta Navidad se estrena Shift’s'],
   phonesOff:['bueno, se acabó la canción','silencio total'],
   pelota:['¡pelota!','pásala, pásala','mira esta jugada','¡GOL!','¿un partidito?'],
   jugFail:['uy, se me cayó','casi, casi'],
@@ -2931,7 +2980,7 @@ let needT = 0, cartCD = 25, pendingSleep = false, tiredSleep = false, cartJob = 
 let expr = null, exprT = 0, exprK = 0, exprGY = 0;
 function setExpr(n, d){ if(sleeping) return; expr = n; exprT = d || 1.4; }
 function saveMem(){ mem.last = Date.now(); mem.hunger = hunger; mem.sleepy = sleepy; mem.madLast = madCount; try{ localStorage.setItem(MEM_KEY, JSON.stringify(mem)); }catch(e){} }
-const ITEM_NAME = {pescado:'un pescado', gorra:'la gorra', pelota:'la pelota', audifonos:'los audífonos', patineta:'la patineta', celular:'el celular', spray:'el spray'};
+const ITEM_NAME = {pescado:'un pescado', gorra:'la gorra', gorro:'el gorro', pelota:'la pelota', audifonos:'los audífonos', patineta:'la patineta', celular:'el celular', spray:'el spray'};
 const lastVariant = {};
 const elT = document.getElementById('sTouch'), elM = document.getElementById('sMad'), elG = document.getElementById('sGift'), elTg = document.getElementById('sTags');
 const holdTip = document.getElementById('holdtip');
@@ -3056,11 +3105,18 @@ function arcadeTick(dt, t){
   }
 }
 // mensajes con la web (mismo sitio)
+let xmasDone = false; // el gorro se lo pone solo una vez por visita
 window.addEventListener('message', e => {
   if(e.origin !== location.origin) return;
   const d = e.data || {};
   if(d.type === 'swaggy:pause'){ worldPaused = !!d.paused; if(!worldPaused){ clock.getDelta(); saveMem(); } }
   if(d.type === 'swaggy:say' && typeof d.text === 'string'){ if(!sleeping) say(d.text.slice(0, 80)); }
+  if(d.type === 'swaggy:season'){
+    const btn = document.getElementById('g-gorro'); if(btn) btn.hidden = !d.xmas;
+    setXmas(!!d.xmas);
+    if(d.xmas && !xmasDone){ xmasDone = true; if(IT.gorra.where !== 'head') place('gorro', 'head'); if(!sleeping) say(pick(L.navidad)); }
+    if(!d.xmas && IT.gorro.where === 'head') place('gorro', 'hidden');
+  }
   if(d.type === 'swaggy:dress' && typeof d.look === 'string'){ try { window.__dressLook(d.look); } catch(err){ console.warn('[swaggy] ropa', err); } }
   if(d.type === 'swaggy:result'){
     activity(); if(sleeping) wake(true);
@@ -3106,6 +3162,7 @@ const ACTS = {
   pullPants:{dur:1.4, say:L.jean, sfx:'pop', fn:(p,k,t) => { const e = env(k,0.15); p.ax[0] = -0.3*e; p.ax[1] = -0.3*e; p.aout[0] = -0.45*e; p.aout[1] = -0.45*e; p.by += Math.max(0, Math.sin(clamp((k - 0.3)/0.3, 0, 1)*Math.PI))*0.07; p.hx += 0.2*e; p.mouth = 'smug'; }},
   showChain:{dur:2.1, say:L.chain, fn:(p,k,t) => { const e = env(k,0.18); p.ax[1] = -0.7*e; p.aout[1] = -0.7*e; p.el[1] = 1.0*e; p.hx += (k < 0.45 ? 0.3 : 0)*e; p.hy += (k >= 0.45 ? -0.2 : 0)*e; p.mouth = 'smug'; p.gleam = k > 0.45 ? env((k - 0.45)/0.55, 0.3) : 0; p.browUp = 0.3*e; }},
   capTouch:{dur:1.2, say:L.capTouch, sfx:'cap', fn:(p,k,t) => { const e = env(k,0.25); p.ax[1] = -2.8*e; p.aout[1] = -0.3*e; p.hx -= 0.1*e; p.mouth = 'smug'; p.capTilt = Math.sin(k*Math.PI)*0.15; }},
+  gorroTouch:{dur:1.2, say:L.gorroTouch, sfx:'pop', fn:(p,k,t) => { const e = env(k,0.25); p.ax[1] = -2.8*e; p.aout[1] = -0.3*e; p.hz += 0.12*Math.sin(t*10)*e; p.mouth = 'open'; }},
   phonesTouch:{dur:1.4, say:L.phonesTouch, sfx:'pop', fn:(p,k,t) => { const e = env(k,0.2); p.ax[1] = -2.5*e; p.aout[1] = 0.3*e; p.hz += 0.2*e; p.mouth = 'smug'; if(Math.random() < 0.08) fx('note', headTop(), {size:0.16}); }},
   dance:{dur:7, say:L.dance, fn:(p,k,t,a) => {
     const e = env(k,0.08), b = t*8;
@@ -3221,6 +3278,8 @@ const ACTS = {
     if(k >= 0.99 && !a.done){ a.done = true; nextAfter = a.type; } }},
   capOn:{dur:1.4, sfx:'cap', fn:(p,k,t,a) => { const e = env(k,0.3); p.ax[1] = -2.8*e; p.aout[1] = -0.3*e; p.mouth = 'smug'; p.browUp = 0.4*e;
     if(k > 0.5 && !a.fired){ a.fired = true; place('gorra', 'head'); capDrop = 0.35; SFX.cap(); } }},
+  gorroOn:{dur:1.4, sfx:'cap', fn:(p,k,t,a) => { const e = env(k,0.3); p.ax[1] = -2.8*e; p.aout[1] = -0.3*e; p.mouth = 'smug'; p.browUp = 0.4*e;
+    if(k > 0.5 && !a.fired){ a.fired = true; place('gorro', 'head'); SFX.cap(); } }},
   phonesOn:{dur:1.4, sfx:'pop', fn:(p,k,t,a) => { const e = env(k,0.3); p.ax[1] = -2.6*e; p.aout[1] = 0.1*e; p.ax[0] = -2.6*e; p.aout[0] = 0.1*e; p.mouth = 'smug';
     if(k > 0.5 && !a.fired){ a.fired = true; place('audifonos', 'head'); SFX.pop(); } }},
   takeOff:{dur:1.1, sfx:'whoosh', fn:(p,k,t,a) => { const e = env(k,0.3); p.ax[1] = -2.9*e; p.aout[1] = -0.2*e; p.mouth = 'smug';
@@ -3296,7 +3355,7 @@ function variant(zone, list){ let v = pick(list); if(list.length > 1 && v === la
 const ZONES = {
   cabeza:['giggle','rubHead'], cara:['cheek'], nariz:['sneeze'], gafas:['glassesPeek'], oreja:['earTwitch'],
   barriga:['bellyLaugh'], espalda:['backScratch'], cola:['tailSpin','tailLook'], pie:['footHop'],
-  brazo:['highFive','flex'], jean:['pullPants'], cadena:['showChain'], gorra:['capTouch'], audifonos:['phonesTouch']
+  brazo:['highFive','flex'], jean:['pullPants'], cadena:['showChain'], gorra:['capTouch'], gorro:['gorroTouch'], audifonos:['phonesTouch']
 };
 function activity(){ ignoredT = 0; sadDone = false; idleT = Math.max(idleT, 5); }
 function busy(){ return grabbed || sleeping || riding; }
@@ -3424,6 +3483,7 @@ function tossItem(type){
   place(type, 'world');
   tossed.push({type, vel:new V3(rnd(-0.6,0.6), 3.2, -1.2), life:1.1, spin:rnd(-6,6)});
   if(type === 'gorra') say(pick(L.gorraOff));
+  if(type === 'gorro') say(pick(L.gorroOff));
   if(type === 'audifonos') say(pick(L.phonesOff));
 }
 
@@ -3848,6 +3908,7 @@ function tick(now){
   const phonesOn = IT.audifonos.where === 'head';
   const loud = act && (act.name === 'rap' || act.name === 'dance');
   runBeat(phonesOn || loud || timeMode === 2, loud);
+  runCarol(xmasOn && act && act.name === 'dance');
 
   const p = {by:0, bx:0, bz:0, byaw:0, hx:0, hy:0, hz:0, ax:[0,0], aout:[0,0], lx:[0,0], el:[0.18,0.18], eb:[0,0],
     ty:Math.sin(t*2.2)*0.25, tx:0, gy:0, ez:[Math.sin(t*1.3)*0.04, -Math.sin(t*1.1)*0.04],
@@ -4265,7 +4326,7 @@ function tick(now){
 
   if(bubbleT > 0){
     bubbleT -= dt;
-    const extra = IT.gorra.where === 'head' || phonesOn ? 0.75 : 0.62;
+    const extra = IT.gorra.where === 'head' || IT.gorro.where === 'head' || phonesOn ? 0.75 : 0.62;
     const bp = head.localToWorld(new V3(0, extra, 0)).project(camera);
     const x = (bp.x*0.5 + 0.5)*window.innerWidth, y = (-bp.y*0.5 + 0.5)*window.innerHeight;
     bubble.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`;
@@ -4319,7 +4380,7 @@ function updateWorld(dt, t, walking){
   }
   // lluvia automática
   if(rainOn){ rainLeft -= dt; if(rainLeft <= 0) setRain(false); }
-  else { rainTimer -= dt; if(rainTimer <= 0 && !standMode) setRain(true); }
+  else { rainTimer -= dt; if(rainTimer <= 0 && !standMode && !xmasOn) setRain(true); }
   rainK = ease(rainK, rainOn ? 1 : 0, 1.2, dt);
   puddleK = ease(puddleK, rainOn ? 1 : 0, rainOn ? 0.6 : 0.15, dt);
   puddles.forEach(pd => pd.m.material.opacity = puddleK*0.95);
@@ -4335,6 +4396,7 @@ function updateWorld(dt, t, walking){
   }
   ringPool.forEach(rg => { if(rg.life <= 0) return; rg.life -= dt; const k = 1 - rg.life/0.5; rg.r.scale.setScalar(1 + k*3); rg.r.material.opacity = (1 - k)*0.8; if(rg.life <= 0) rg.r.visible = false; });
   rainSound(rainK);
+  updateXmas(dt, t);
   // pisar charcos caminando o corriendo
   if(walking && root.position.y < 0.01) puddleSplash(root.position, runK > 0.5);
   if(puddleJob && !walkTarget && !act && root.position.y < 0.01){ if(Math.hypot(root.position.x - puddleJob.x, root.position.z - puddleJob.z) < 0.45) jump(); puddleJob = null; }
@@ -4575,6 +4637,175 @@ const CREW = (function(){
 })();
 window.__crew = {group:crewG, ...CREW, setTimeMode:(m) => setTimeMode(m, true)};
 // ---------- fin guardia y perro ----------
+// ================= Navidad (la web manda 'swaggy:season') =================
+// Nieve en el piso, los techos y las cosas del andén, nevada, arbolito con regalos
+// (en el lugar del cono), luces que titilan y villancico cuando Swaggy baila.
+// Todo se arma aquí escondido (antes de toonify, para que quede con el mismo dibujo)
+// y se prende con setXmas(true).
+let xmasOn = false;
+const xmasG = new THREE.Group(); xmasG.visible = false; scene.add(xmasG);
+const XMAS_TREE = new V3(-3.15, 0, -1.2);
+const XMAS_HITS = [
+  {t:'c', x:XMAS_TREE.x, z:XMAS_TREE.z, r:0.45, h:2.2},              // arbolito
+  {t:'c', x:XMAS_TREE.x + 0.05, z:XMAS_TREE.z + 0.45, r:0.36, h:0.45} // regalos
+];
+const XMAS_COLORS = [0xe2453a, 0xffd23a, 0x18d4e6, 0xb6f03c, 0xff3fa4]; // rojo, amarillo, cian, verde, rosa
+const xmasBulbs = []; // {p: posición, c: color, ph: fase}
+(function(){
+  const snowM = new THREE.MeshLambertMaterial({color:0xf2f5ff});
+  const add = (geo, mat, x, y, z, par) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); (par || xmasG).add(m); return m; };
+  const slab = (w, d, x, y, z, h) => add(new THREE.BoxGeometry(w, h || 0.1, d), snowM, x, y, z);
+  const mound = (r, sy, x, y, z, sx, sz) => { const m = add(new THREE.SphereGeometry(r, 18, 10, 0, TAU, 0, Math.PI/2), snowM, x, y, z); m.scale.set(sx || 1, sy, sz || 1); return m; };
+
+  // ---- nieve en techos, cornisas y cosas del andén ----
+  BLDG.forEach(({bx, bz, w, d, h}) => slab(w + 0.36, d + 0.36, bx, h + 0.075, bz));
+  slab(14.3, 0.5, 0, 3.76, -3.15, 0.09);                         // borde de la pared
+  [-7.6, 7.6].forEach(cx => slab(1.26, 0.42, cx, 3.65, -3.15));   // esquinas
+  slab(0.96, 0.62, ARC.x, 2.24, ARC.z - 0.08, 0.08);              // máquina de arcade
+  slab(VIT.w + 0.34, VIT.d + 0.16, VIT.x, VIT.y0 + VIT.h + 0.09, -3.0 + VIT.d/2, 0.08); // vitrina
+  slab(3.08, 0.16, bill.position.x, bill.position.y + 1.84, bill.position.z, 0.08);     // valla
+  mound(0.27, 0.35, bin.position.x, 0.815, bin.position.z);       // caneca
+  mound(0.13, 0.55, hydrant.position.x, 0.69, hydrant.position.z); // hidrante
+  { const k = new THREE.Group(); k.position.copy(keyG.position); k.rotation.y = keyG.rotation.y; xmasG.add(k);
+    add(new THREE.BoxGeometry(1.6, 0.07, 0.82), snowM, 0, 0.475, 0, k); }  // tecla Shift
+  // montoncitos contra la pared y en las esquinas del andén
+  [[-6.6, 0.5, 1.2], [-4.9, 0.32, 0.8], [-0.9, 0.22, 0.7], [1.0, 0.26, 0.9], [5.6, 0.36, 1.1], [6.8, 0.48, 1.3]].forEach(([x, r, sx]) =>
+    mound(r, 0.55, x, 0, -2.88, sx, 0.6));
+  [[-7.4, 3.2, 0.7], [7.3, 2.6, 0.8], [-7.2, 5.2, 0.5], [7.4, 5.0, 0.6]].forEach(([x, z, r]) => mound(r, 0.45, x, 0, z, 1.2, 1));
+
+  // ---- capa de nieve en el piso: más en los bordes, poquita donde camina Swaggy ----
+  const [c, x] = cnv(1024, 576), U = 64; // 64 px por metro (el piso mide 16 x 9)
+  const toPx = (wx, wz) => [(wx + 8)*U, (wz - 1.5 + 4.5)*U];
+  const blobs = [];
+  for(let i=0;i<900;i++){
+    const wx = rnd(-8, 8), wz = rnd(-3, 6);
+    const center = Math.max(0, 1 - Math.hypot(wx/2.6, (wz - 0.3)/2.1)); // 1 donde anda Swaggy, 0 lejos
+    const edge = Math.max(wz < -2.2 ? 1 : 0, Math.abs(wx) > 5.4 ? 1 : 0, wz > 4.8 ? 1 : 0);
+    if(Math.random() > 0.62 + edge*0.38 - center*0.4) continue;
+    blobs.push([...toPx(wx, wz), (0.2 + Math.random()*0.5 + edge*0.3)*U*(1 - center*0.6)]);
+  }
+  const paint = (col, grow, dy) => { x.fillStyle = col; blobs.forEach(([px, py, r]) => { x.beginPath(); x.arc(px, py + dy, r + grow, 0, TAU); x.fill(); }); };
+  paint('rgba(20,16,25,0.55)', 3, 2);  // contorno de tinta
+  paint('#c9d4ff', 0, 3);              // sombrita azul (cel shading)
+  paint('#f4f7ff', 0, 0);              // nieve
+  x.fillStyle = '#ffffff'; blobs.forEach(([px, py, r]) => { if(r > 18){ x.beginPath(); x.arc(px - r*0.3, py - r*0.3, r*0.28, 0, TAU); x.fill(); } }); // brillos
+  const snowFloor = new THREE.Mesh(new THREE.PlaneGeometry(16, 9), new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c), transparent:true, depthWrite:false}));
+  snowFloor.rotation.x = -Math.PI/2; snowFloor.position.set(0, 0.005, 1.5); xmasG.add(snowFloor);
+  xmasG.userData.floorMat = snowFloor.material;
+
+  // ---- arbolito (en el lugar del cono) ----
+  const tree = new THREE.Group(); tree.position.copy(XMAS_TREE); xmasG.add(tree);
+  add(new THREE.CylinderGeometry(0.08, 0.1, 0.3, 12), new THREE.MeshLambertMaterial({color:0x7a4a2a}), 0, 0.15, 0, tree);
+  const pine = [new THREE.MeshLambertMaterial({color:0x1f9e5a}), new THREE.MeshLambertMaterial({color:0x17884c})];
+  const tiers = [[0.48, 0.9, 0.25], [0.4, 0.8, 0.8], [0.3, 0.7, 1.3]]; // radio, alto, desde
+  tiers.forEach(([r, h, y0], i) => {
+    add(new THREE.ConeGeometry(r, h, 18), pine[i%2], 0, y0 + h/2, 0, tree);
+    add(new THREE.ConeGeometry(r*0.55, h*0.3, 18), snowM, 0, y0 + h*0.86, 0, tree); // nieve en la punta de cada piso
+    // bolas de colores sobre el piso del árbol
+    const n = 6 - i;
+    for(let k=0;k<n;k++){
+      const a = k/n*TAU + i*0.7, f = 0.22 + (k%2)*0.18, rr = r*(1 - f) + 0.03;
+      add(new THREE.SphereGeometry(0.05, 10, 8), new THREE.MeshLambertMaterial({color:XMAS_COLORS[(k + i)%XMAS_COLORS.length]}), Math.sin(a)*rr, y0 + h*f, Math.cos(a)*rr, tree);
+    }
+  });
+  // estrella mirando a la cámara
+  const star = new THREE.Shape();
+  for(let k=0;k<10;k++){ const a = k/10*TAU, r = k%2 ? 0.07 : 0.17; k ? star.lineTo(Math.sin(a)*r, Math.cos(a)*r) : star.moveTo(0, r); }
+  const st = add(new THREE.ExtrudeGeometry(star, {depth:0.05, bevelEnabled:false}), new THREE.MeshLambertMaterial({color:0xffd23a}), 0, 2.08, -0.025, tree);
+  st.rotation.y = 0.6;
+  // luces en espiral alrededor del árbol
+  for(let k=0;k<34;k++){
+    const f = k/34, y = 0.32 + f*1.6, rr = 0.47*(1 - f*0.82) + 0.02, a = f*TAU*4.2;
+    xmasBulbs.push({p:new V3(XMAS_TREE.x + Math.sin(a)*rr, y, XMAS_TREE.z + Math.cos(a)*rr), c:XMAS_COLORS[k%XMAS_COLORS.length], ph:k*0.9});
+  }
+
+  // ---- regalos debajo del árbol ----
+  [[0.3, 0.26, 0.3, 0.18, 0.42, 0.3, 0xff3fa4, 0xffd23a], [0.36, 0.2, 0.28, -0.24, 0.4, -0.2, 0x18d4e6, 0xe2453a],
+   [0.24, 0.3, 0.24, 0.5, 0.08, 0.5, 0x7b4dff, 0xb6f03c], [0.26, 0.18, 0.34, -0.5, 0.02, 0.4, 0xffd23a, 0xff3fa4],
+   [0.2, 0.16, 0.2, 0.0, 0.7, -0.4, 0xe2453a, 0xf4f7ff]].forEach(([w, h, d, gx, gz, ry, col, rib]) => {
+    const g = new THREE.Group(); g.position.set(XMAS_TREE.x + gx, 0, XMAS_TREE.z + gz); g.rotation.y = ry; xmasG.add(g);
+    const ribM = new THREE.MeshLambertMaterial({color:rib});
+    add(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({color:col}), 0, h/2, 0, g);
+    add(new THREE.BoxGeometry(w + 0.012, h + 0.012, 0.05), ribM, 0, h/2, 0, g);
+    add(new THREE.BoxGeometry(0.05, h + 0.012, d + 0.012), ribM, 0, h/2, 0, g);
+    [-1, 1].forEach(s => { const bow = add(new THREE.TorusGeometry(0.05, 0.016, 6, 14), ribM, s*0.04, h + 0.03, 0, g); bow.rotation.y = Math.PI/2; bow.rotation.z = s*0.6; });
+  });
+
+  // ---- guirnaldas de luces: borde de la pared y marco de la vitrina ----
+  const wire = new THREE.MeshLambertMaterial({color:0x141019});
+  const swag = []; // la pared, colgando en curvas entre ganchos
+  const hooks = 7;
+  for(let s=0;s<hooks - 1;s++) for(let k=0;k<12;k++){
+    const u = (s + k/12)/(hooks - 1);
+    swag.push(new V3(-6.8 + u*13.6, 3.5 - Math.sin(k/12*Math.PI)*0.28, -2.94));
+  }
+  swag.push(new V3(6.8, 3.5, -2.94));
+  const wallCurve = new THREE.CatmullRomCurve3(swag);
+  xmasG.add(new THREE.Mesh(new THREE.TubeGeometry(wallCurve, 120, 0.008, 4, false), wire));
+  for(let k=0;k<64;k++){ const p = wallCurve.getPointAt((k + 0.5)/64); p.y -= 0.045; xmasBulbs.push({p, c:XMAS_COLORS[k%XMAS_COLORS.length], ph:k*1.3}); }
+  const vx0 = VIT.x - VIT.w/2 - 0.08, vx1 = VIT.x + VIT.w/2 + 0.08, vy0 = VIT.y0 + 0.05, vy1 = VIT.y0 + VIT.h + 0.08, vz = -3.0 + VIT.d + 0.07;
+  const frame = new THREE.CatmullRomCurve3([new V3(vx0, vy0, vz), new V3(vx0, vy1, vz), new V3(vx1, vy1, vz), new V3(vx1, vy0, vz)], false, 'catmullrom', 0.02);
+  xmasG.add(new THREE.Mesh(new THREE.TubeGeometry(frame, 60, 0.008, 4, false), wire));
+  for(let k=0;k<30;k++) xmasBulbs.push({p:frame.getPointAt((k + 0.5)/30), c:XMAS_COLORS[(k + 2)%XMAS_COLORS.length], ph:k*0.7});
+})();
+// bombillos: un solo dibujo para todos (cambian de brillo cada cuadro)
+const xmasBulbMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.042, 8, 6), new THREE.MeshBasicMaterial({color:0xffffff}), xmasBulbs.length);
+{ const M = new THREE.Matrix4(), S = new V3(1, 1.35, 1), Q = new THREE.Quaternion();
+  xmasBulbs.forEach((b, i) => { xmasBulbMesh.setMatrixAt(i, M.compose(b.p, Q, S)); xmasBulbMesh.setColorAt(i, new THREE.Color(b.c)); }); }
+xmasBulbMesh.userData.noOutline = true; xmasBulbMesh.frustumCulled = false; xmasG.add(xmasBulbMesh);
+// resplandor de noche (puntos que suman luz)
+function dotTex(soft){
+  const [c, x] = cnv(64, 64), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(soft ? 0.25 : 0.7, soft ? 'rgba(255,255,255,0.5)' : 'rgba(255,255,255,1)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+  x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c);
+}
+const xmasGlowGeo = new THREE.BufferGeometry();
+xmasGlowGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(xmasBulbs.flatMap(b => [b.p.x, b.p.y, b.p.z])), 3));
+xmasGlowGeo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(xmasBulbs.length*3), 3));
+const xmasGlow = new THREE.Points(xmasGlowGeo, new THREE.PointsMaterial({size:0.55, map:dotTex(true), vertexColors:true, transparent:true, opacity:0, depthWrite:false, blending:THREE.AdditiveBlending}));
+xmasGlow.frustumCulled = false; xmasG.add(xmasGlow);
+// nevada
+const SNOW_N = MOBILE ? 320 : 700;
+const snowGeo = new THREE.BufferGeometry(), snowSeed = new Float32Array(SNOW_N);
+{ const P = new Float32Array(SNOW_N*3);
+  for(let i=0;i<SNOW_N;i++){ P.set([rnd(-7.5, 7.5), rnd(0, 9), rnd(-2.8, 6)], i*3); snowSeed[i] = Math.random(); }
+  snowGeo.setAttribute('position', new THREE.BufferAttribute(P, 3)); }
+const snowFall = new THREE.Points(snowGeo, new THREE.PointsMaterial({color:0xffffff, size:0.085, map:dotTex(false), transparent:true, depthWrite:false}));
+snowFall.frustumCulled = false; xmasG.add(snowFall);
+
+function setXmas(on){
+  if(xmasOn === on) return;
+  xmasOn = on; xmasG.visible = on; cone.visible = !on;
+  XMAS_HITS.forEach(h => { const i = STATIC.indexOf(h); if(on && i < 0) STATIC.push(h); if(!on && i >= 0) STATIC.splice(i, 1); });
+  if(on && rainOn) setRain(false); // en Navidad nieva en vez de llover
+}
+const _bc = new THREE.Color();
+function updateXmas(dt, t){
+  if(!xmasOn) return;
+  const N = TOON.night.value;
+  // la nieve del piso se oscurece de noche como lo demás
+  xmasG.userData.floorMat.color.setRGB(1 - N*0.45, 1 - N*0.42, 1 - N*0.12);
+  // luces: cada bombillo titila a su ritmo; de noche brillan más
+  const glowC = xmasGlowGeo.attributes.color.array;
+  xmasBulbs.forEach((b, i) => {
+    const k = 0.35 + 0.65*Math.max(0, Math.sin(t*2.4 + b.ph));
+    _bc.setHex(b.c).multiplyScalar(0.45 + 0.55*k);
+    xmasBulbMesh.setColorAt(i, _bc);
+    glowC[i*3] = _bc.r*k; glowC[i*3 + 1] = _bc.g*k; glowC[i*3 + 2] = _bc.b*k;
+  });
+  xmasBulbMesh.instanceColor.needsUpdate = true; xmasGlowGeo.attributes.color.needsUpdate = true;
+  xmasGlow.material.opacity = 0.25 + 0.7*N;
+  // copos: bajan despacio meciéndose y vuelven a salir arriba
+  const P = snowGeo.attributes.position.array;
+  for(let i=0;i<SNOW_N;i++){
+    const o = i*3, s = snowSeed[i];
+    P[o] += Math.sin(t*(0.8 + s) + s*20)*0.22*dt;
+    P[o + 1] -= (0.45 + s*0.5)*dt;
+    if(P[o + 1] < 0){ P[o + 1] += 9; P[o] = rnd(-7.5, 7.5); P[o + 2] = rnd(-2.8, 6); }
+  }
+  snowGeo.attributes.position.needsUpdate = true;
+}
+// ---------- fin Navidad ----------
 toonify();
 { // las líneas de la cabeza usan su propio grosor (sin contar los objetos que se pone)
   const items = new Set(); Object.keys(IT).forEach(k => IT[k].mesh.traverse(o => items.add(o)));
