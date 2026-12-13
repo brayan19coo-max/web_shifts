@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Shift's">
   <meta property="og:title" content="Shift's — Rompiendo esquemas">
-  <meta property="og:description" content="Drop 03 · X-Cops Division. 30 de noviembre, 7:00 p. m. The system is watching.">
+  <meta property="og:description" content="Xmas Pack · X-Cops Division. 30 de noviembre, 7:00 p. m. The system is watching.">
   <meta property="og:url" content="https://brayan19coo-max.github.io/web_shifts/">
   <meta property="og:image" content="https://brayan19coo-max.github.io/web_shifts/assets/images/compartir-drop03.jpg?v=1">
   <meta property="og:image:width" content="1200">
@@ -161,7 +161,7 @@
 
     <nav class="header__nav" aria-label="Principal">
       <a href="#tienda" data-sfx-hover="hover">Tienda</a>
-      <a href="#drop" data-sfx-hover="hover">Drop 03 🔒</a>
+      <a href="#inicio" data-xmas data-sfx-hover="hover">Xmas Pack</a>
       <a href="#lookbook" data-sfx-hover="hover">Lookbook</a>
       <a href="#nosotros" data-sfx-hover="hover">Nosotros</a>
       <a href="#crew" data-sfx-hover="hover">Crew</a>
@@ -187,7 +187,7 @@
 
   <nav class="mobile-menu" id="mobile-menu" aria-label="Menú móvil">
     <a href="#tienda" data-sfx="click"><sup>01</sup>Tienda</a>
-    <a href="#drop" data-sfx="click"><sup>02</sup>Drop 03</a>
+    <a href="#inicio" data-xmas data-sfx="click"><sup>02</sup>Xmas Pack</a>
     <a href="#lookbook" data-sfx="click"><sup>03</sup>Lookbook</a>
     <a href="#nosotros" data-sfx="click"><sup>04</sup>Nosotros</a>
     <a href="#crew" data-sfx="click"><sup>05</sup>Crew</a>
@@ -195,35 +195,88 @@
 
   <main>
     <!-- ============ HERO ============ -->
-    <section class="hero" id="inicio">
-      <div class="hero__bg" aria-hidden="true">
-        <span class="blob blob--a"></span>
-        <span class="blob blob--b"></span>
-        <span class="blob blob--c"></span>
-        <div class="grain"></div>
-      </div>
+<section id="inicio" class="noel">
+<style>
+.noel{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 74% 45%,#cf3941,#8a081a 45%,#400310 95%);color:#fff6e6;display:grid;grid-template-columns:44% 56%;align-items:center;padding:clamp(105px,15vh,165px) 6vw 60px;min-height:92svh;font-family:Arial,sans-serif}
+.noel:before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#fffc 1px,transparent 1.6px),radial-gradient(#fff6 .8px,transparent 1.4px);background-size:113px 137px,47px 71px;transform:rotate(-10deg) scale(1.3)}
+.noel h1{font:400 clamp(64px,8.3vw,160px)/1 Anton,Impact,sans-serif;letter-spacing:-.035em;margin:18px 0;text-transform:uppercase;color:inherit}
+.noel h1 em{font-family:Georgia;font-size:.8em}
+.noel small{font:bold 13px monospace;letter-spacing:.16em}
+.noel p{font:500 clamp(17px,1.5vw,26px)/1.35 Arial;margin:0}
+.noel .price-x{display:flex;align-items:center;gap:14px;margin:22px 0;font-size:clamp(31px,3.6vw,65px);font-weight:900;letter-spacing:-.05em}
+.price-x s{font-size:.46em;opacity:.8;letter-spacing:0}
+.price-x b{font: bold 14px Arial;background:#ffdf96;color:#5e0614;padding:6px;transform:rotate(-5deg)}
+.noel a{display:inline-block;background:#fff5df;color:#4b0011;padding:17px 25px;border-radius:40px;font:bold 16px Arial;text-decoration:none}
+.noel a:hover{background:#ffdf96}
+.noel .terms-x{font:14px/1.5 Arial;max-width:400px;margin-top:14px}
+.gifts{position:relative;aspect-ratio:1.15;width:100%}
+.gifts img{position:absolute;width:69%;filter:drop-shadow(0 19px 13px #26000a77);transform:rotate(-12deg);top:6%;left:-3%}
+.gifts img+img{left:35%;top:29%;transform:rotate(12deg)}
+.gifts i{position:absolute;top:-12%;right:10%;font:clamp(65px,9vw,150px) Georgia;color:#ffe2a4;text-shadow:0 0 26px #ffbf5b}
+.gifts i:before{content:"";position:absolute;bottom:89%;height:60vh;width:1px;background:currentColor;left:50%}
+.gifts i:last-child{top:71%;left:10%;font-size:5vw}
+.gifts i:last-child:before{display:none}
+@media(max-width:760px){
+.noel{display:flex;flex-direction:column;text-align:center;justify-content:center;padding:100px 4vw 38px;background:radial-gradient(ellipse at center,#c92c37,#700415 70%,#400310)}
+.noel article{display:contents}
+.noel h1{font-size:10.8vw;margin:12px 0}
+.noel h1 br{display:none}
+.gifts{order:1;width:min(85vw,390px);margin:12px auto 0}
+.gifts i{top:-4%;font-size:14vw;right:4%}
+.gifts i:before{height:23px}
+.noel .price-x{order:2;margin:12px auto;font-size:39px}
+.noel a{order:3}.noel .terms-x{order:4;font-size:13px}
+}
+</style>
+<article>
+<small>✦ &nbsp; XMAS PACK &nbsp; ✦</small>
+<h1>Bonnie <br><em>&amp;</em> Clyde</h1>
+<p>Una para ti. Otra para tu cómplice.</p>
+<div class="price-x">$119.900 <s>$150.000</s> <b>20% OFF</b></div>
+<a id="order-x" target="_blank" rel="noopener" href="https://wa.me/573242887471?text=%C2%A1Hola%2C%20SHIFT%E2%80%99S!%20Quiero%20el%20XMAS%20PACK%20Bonnie%20%26%20Clyde%20de%20%24119.900.%20%C2%BFMe%20confirman%20tallas%2C%20colores%20y%20entrega%20antes%20de%20Navidad%3F%20Mi%20ciudad%20es%20">Pedir el pack por WhatsApp ↗</a>
+<p class="terms-x">Hasta el 18 de diciembre · Envío aparte<br>Pide hoy y confirma si llega antes de Navidad según tu ciudad.</p>
+</article>
+<div class="gifts"><i aria-hidden="true">✴</i><img fetchpriority="high" src="assets/images/productos/bonnie-clyde/clyde-negra-roja-frente.webp" alt="Camiseta Clyde negra y roja"><img fetchpriority="high" src="assets/images/productos/bonnie-clyde/bonnie-blanca-rosa-frente.webp" alt="Camiseta Bonnie blanca y rosa"><i aria-hidden="true">✦</i></div>
+<div hidden style="display:none"><span data-hero-title></span><img data-hero-logo alt=""><span data-hero-tagline></span></div></section>
+<script>
+if(Date.now()>=Date.parse('2026-12-19T00:00:00-05:00')){
+ const hero=document.querySelector('.noel');
+ hero.querySelector('small').textContent='✦ SHIFT’S ✦';
+ hero.querySelector('.price-x').remove();
+ hero.querySelector('.terms-x').remove();
+ const link=hero.querySelector('a');
+ link.href='#tienda';link.removeAttribute('target');link.textContent='Ver colección ↓';
+ document.querySelectorAll('[data-xmas]').forEach(a=>a.textContent='Bonnie & Clyde');
+}
+</script>
 
-      <div class="hero__content">
-        <a class="hero__eyebrow" href="#drop" data-hero-eyebrow data-sfx-hover="hover"><span class="dot"></span> <span data-hero-eyebrow-text>Próximo drop</span></a>
-        <h1 class="hero__logo-wrap">
-          <img class="hero__logo" src="assets/images/logo-sticker.svg" alt="Shift's" data-hero-logo data-cursor="Spray">
-        </h1>
-        <p class="hero__title" data-hero-title>Rompiendo esquemas</p>
-        <p class="hero__hint" aria-hidden="true">↑ <span class="only-mouse">pasa el mouse por</span><span class="only-touch">toca o desliza sobre</span> las letras</p>
-        <div class="hero__bottom">
-          <p class="hero__tagline" data-hero-tagline></p>
-          <a href="#tienda" class="btn btn--accent btn--lg" data-hero-cta data-magnetic data-sfx="click" data-sfx-hover="hover">
-            <span data-hero-cta-text>Ver colección</span><span class="btn__arrow">↓</span>
-          </a>
-        </div>
-      </div>
-    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     <!-- ============ MARQUEE ============ -->
     <div class="marquee" data-marquee data-cursor="Arrastra" aria-hidden="true">
       <div class="marquee__track">
-        <span>Envíos a todo el país</span><i>✦</i><span>Colecciones y drops</span><i>✦</i><span>Hecho cerca de casa</span><i>✦</i><span>Rompiendo esquemas</span><i>✦</i>
-        <span>Envíos a todo el país</span><i>✦</i><span>Colecciones y drops</span><i>✦</i><span>Hecho cerca de casa</span><i>✦</i><span>Rompiendo esquemas</span><i>✦</i>
+        <span>Envíos a todo el país</span><i>✦</i><span>✧ Feliz Navidad ✧</span><i>✦</i><span>Hecho cerca de casa</span><i>✦</i><span>Rompiendo esquemas</span><i>✦</i>
+        <span>Envíos a todo el país</span><i>✦</i><span>✧ Feliz Navidad ✧</span><i>✦</i><span>Hecho cerca de casa</span><i>✦</i><span>Rompiendo esquemas</span><i>✦</i>
       </div>
     </div>
 
@@ -237,41 +290,41 @@
       <div class="grid" data-grid></div>
     </section>
 
-    <!-- ============ DROP BLOQUEADO ============ -->
-    <section class="drop section" id="drop">
-      <div class="drop__stage">
-        <div class="drop__logo" data-drop-logo data-cursor="Girar"></div>
 
-        <div class="drop__info" data-reveal>
-          <p class="drop__label"><span class="drop__lock" aria-hidden="true"></span><span class="drop__status-locked">Bloqueado</span><span class="drop__status-open">Desbloqueado</span></p>
-          <h2 class="drop__title"><span data-drop-name>Drop 03</span>
-            <span class="drop__codename" data-drop-codename></span></h2>
-          <p class="drop__subtitle" data-drop-subtitle></p>
-          <p class="drop__tagline" data-drop-tagline hidden><span class="drop__rec" aria-hidden="true"></span><span data-drop-tagline-text></span></p>
 
-          <div class="countdown" aria-label="Tiempo para el lanzamiento">
-            <div><span data-unit="days">00</span><small>días</small></div>
-            <div><span data-unit="hours">00</span><small>horas</small></div>
-            <div><span data-unit="minutes">00</span><small>min</small></div>
-            <div><span data-unit="seconds">00</span><small>seg</small></div>
-          </div>
-          <p class="drop__date">Lanzamiento: <span data-drop-date></span></p>
 
-          <form class="drop__form" data-drop-form novalidate>
-            <label class="sr-only" for="drop-key">Clave del drop</label>
-            <input id="drop-key" type="text" placeholder="Clave de acceso" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go">
-            <button type="submit" class="btn btn--accent" data-sfx-hover="hover"><span>Desbloquear</span><span class="btn__arrow">→</span></button>
-          </form>
-          <p class="drop__msg" data-drop-msg aria-live="polite"></p>
-          <p class="drop__granted" data-drop-granted>✓ Acceso concedido. Eres de los primeros.</p>
-        </div>
-      </div>
-      <div class="grid drop__grid" data-drop-grid hidden></div>
-      <div class="drop__teaser" data-drop-teaser hidden>
-        <p class="drop__teaser-title">Las piezas se revelan pronto 👀</p>
-        <p class="drop__teaser-text">La bóveda ya está abierta, pero el botín todavía no. Entérate primero en el <a href="#crew">Crew</a>.</p>
-      </div>
-    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     <!-- ============ LOOKBOOK ============ -->
     <section class="lookbook" id="lookbook" aria-label="Lookbook">
