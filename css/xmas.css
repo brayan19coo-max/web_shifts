@@ -115,17 +115,16 @@ html:not(.xmas) .shift-garland { display: none; }
 .noel .shift-garland i:nth-child(4) { margin-left: auto; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .shift-garland i { animation: x-rock var(--speed) ease-in-out var(--delay) infinite alternate; }
+  /* se mecen despacio, cada una a su ritmo (--speed lo pone xmas.js) */
+  .shift-garland i { animation: x-rock calc(var(--speed) * 2) ease-in-out var(--delay) infinite alternate; will-change: transform; }
   .xwall { animation: x-float 10s ease-in-out infinite alternate; }
   .gifts i { animation: x-glint 2.8s ease-in-out infinite alternate; }
-  .gifts i:last-child { animation-delay: -2s; }
   .xmas #loader .loader__count::before,
   .xmas #loader .loader__count::after { animation: x-glint 1.5s ease-in-out infinite alternate; }
 }
 /* celulares y equipos lentos: el mural queda quieto (moverlo obliga a repintar mucha pantalla) */
 .perf-lite .xwall { animation: none; }
-.perf-lite .shift-garland i { animation: none; } /* las esferas mecerse cuesta ~4 % de CPU en celular */
-@keyframes x-rock { from { transform: rotate(-2.3deg); } to { transform: rotate(2.3deg); } }
+@keyframes x-rock { from { transform: rotate(-3.5deg); } to { transform: rotate(3.5deg); } }
 @keyframes x-float { to { translate: 12px -9px; } }
 @keyframes x-glint {
   from { opacity: 0.68; scale: 0.92; rotate: -4deg; }
@@ -290,23 +289,12 @@ html:not(.xmas) .shift-garland { display: none; }
 .gifts img + img { top: 29%; left: 35%; transform: rotate(12deg); }
 .gifts i {
   position: absolute;
-  top: -12%;
-  right: 10%;
-  font: clamp(65px, 9vw, 150px) Georgia, serif;
+  top: 71%;
+  left: 10%;
+  font: 5vw Georgia, serif;
   color: var(--x-gold, var(--fg));
   text-shadow: 0 0 26px var(--x-gold, transparent);
 }
-.gifts i::before {
-  content: '';
-  position: absolute;
-  bottom: 89%;
-  left: 50%;
-  width: 1px;
-  height: 60vh;
-  background: currentColor;
-}
-.gifts i:last-child { top: 71%; left: 10%; width: 1em; font-size: 5vw; }
-.gifts i:last-child::before { display: none; }
 
 .xmas main .marquee { position: relative; z-index: 2; margin: 0; box-shadow: 0 5px 18px color-mix(in srgb, var(--x-deep) 35%, transparent); }
 
@@ -326,8 +314,6 @@ html:not(.xmas) .shift-garland { display: none; }
   .noel h1 { margin: 12px 0; font-size: 10.8vw; }
   .noel h1 br { display: none; }
   .gifts { order: 1; width: min(85vw, 390px); margin: 12px auto 0; }
-  .gifts i { top: -4%; right: 4%; font-size: 14vw; }
-  .gifts i::before { height: 23px; }
   .noel .price-x { order: 2; margin: 12px auto 8px; font-size: 39px; }
   .noel .pack-clock { order: 3; justify-content: center; margin: 0 auto 18px; }
   .noel [data-pack-cta] { order: 4; }
