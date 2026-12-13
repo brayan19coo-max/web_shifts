@@ -22,10 +22,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Shift's — Rompiendo esquemas">
   <meta name="twitter:image" content="https://brayan19coo-max.github.io/web_shifts/assets/images/compartir-drop03.jpg?v=1">
-  <link rel="icon" href="assets/images/shift-xmas.svg?v=2a613" type="image/svg+xml">
+  <link rel="icon" href="assets/images/shifts-4x.svg" type="image/svg+xml">
   
-  <link rel="apple-touch-icon" href="assets/images/shift-xmas.svg?v=2a613">
-  <link rel="preload" as="image" href="assets/images/shift-xmas.svg?v=2a613">
+  <link rel="apple-touch-icon" href="assets/images/shifts-4x.svg">
+  <link rel="preload" as="image" href="assets/images/shifts-4x.svg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -116,7 +116,7 @@
       "./js/components/toast.js": "./js/components/toast.js?v=f55399e9",
       "./js/components/vault.js": "./js/components/vault.js?v=6025be6c",
       "./js/components/xray.js": "./js/components/xray.js?v=ec514a82",
-      "./js/config.js": "./js/config.js?v=9a6cc7d3",
+      "./js/config.js": "./js/config.js?v=9bc628eb",
       "./js/core/bus.js": "./js/core/bus.js?v=5e70cdf0",
       "./js/core/cart-store.js": "./js/core/cart-store.js?v=00db101a",
       "./js/core/drop-state.js": "./js/core/drop-state.js?v=7890fa81",
@@ -172,15 +172,33 @@ main .section .xwall .pine{rotate:2deg}
 @media(max-width:760px){#loader .xwall{inset:-22% -38%;opacity:.4}#loader .xtrim b:last-child{left:91%;height:16%}}
 @media(max-height:540px){#loader .loader__inner{gap:6px}#loader .loader__logo{width:26svh}#loader .loader__actions{margin:0;gap:5px}}
 </style><link rel="stylesheet" href="css/shift-garland.css?v=4008a8">
-</head>
+<style>
+#loader .shift-garland,main .noel .shift-garland{
+ --size:min(11.35vw,10.6svh,96px);
+ width:min(96vw,104svh,940px);height:calc(var(--size)*1.9);aspect-ratio:auto;
+ background-size:0 0;display:flex;justify-content:space-between;animation:none;align-items:flex-start}
+.shift-garland i{width:var(--size);flex:none;aspect-ratio:360/682;background-image:inherit;background-size:568.888889% 100%;background-position:var(--pos) top;background-repeat:no-repeat;transform-origin:50% 0;
+clip-path:polygon(23% 0,77% 0,77% 50%,99% 76%,99% 100%,1% 100%,1% 76%,23% 50%)}
+.shift-garland i:nth-child(even){clip-path:polygon(1% 0,99% 0,99% 47%,78% 73%,78% 78%,22% 78%,22% 73%,1% 47%)}
+#loader{padding-top:calc(min(21.6vw,20.2svh,183px) + 10px)}
+main .noel .shift-garland{--size:min(8.2vw,7.5svh,72px);width:94%;justify-content:start;gap:clamp(8px,2.4vw,52px);top:var(--header-h,72px)}
+main .noel .shift-garland i:nth-child(4){margin-left:auto}
+main .noel .shift-garland i:nth-child(3n){scale:.88;transform-origin:top}
+main .noel .shift-garland i:nth-child(2){scale:1.1}
+main .noel{padding-top:calc(var(--header-h,72px) + min(15.6vw,14.3svh,137px) + 10px)}
+@media(prefers-reduced-motion:no-preference){
+.shift-garland i{animation:shiftRock var(--speed) ease-in-out var(--delay) infinite alternate}
+@keyframes shiftRock{from{transform:rotate(-2.3deg)}to{transform:rotate(2.3deg)}}}
+@media(max-width:760px){main .noel .shift-garland{--size:9.6vw;gap:2vw;width:95%}main .noel{padding-top:calc(var(--header-h,72px) + 19vw + 8px)}}
+</style></head>
 <body>
   <a class="skip-link" href="#tienda">Saltar a la tienda</a>
 
   <!-- ============ LOADER / ENTRADA ============ -->
   <div class="loader" id="loader" role="dialog" aria-modal="true" aria-label="Bienvenida">
-    <div class="shift-garland" role="img" aria-label="SHIFT’S y Swaggy en bolas de Navidad"></div>
+    <div class="shift-garland" role="img" aria-label="SHIFT’S y Swaggy en bolas de Navidad"><i style="--pos:-0.7109004739336493%;--speed:3.1s;--delay:-0s"></i><i style="--pos:16.054502369668246%;--speed:4.1s;--delay:-1.35s"></i><i style="--pos:33.175355450236964%;--speed:3.6s;--delay:-2.7s"></i><i style="--pos:49.763033175355446%;--speed:4.5s;--delay:-4.050000000000001s"></i><i style="--pos:65.93601895734598%;--speed:3.3s;--delay:-5.4s"></i><i style="--pos:83.11611374407583%;--speed:3.8s;--delay:-6.75s"></i><i style="--pos:100.53317535545023%;--speed:4.3s;--delay:-8.100000000000001s"></i></div>
     <div class="loader__inner">
-      <img class="loader__logo" src="assets/images/shift-xmas.svg?v=2a613" alt="Shift's">
+      <img class="loader__logo" src="assets/images/shifts-4x.svg" alt="Shift's">
       <p class="loader__count"><span data-loader-count>000</span>%</p>
       <div class="loader__bar"><span data-loader-bar></span></div>
       <div class="loader__actions" data-loader-actions>
@@ -195,7 +213,7 @@ main .section .xwall .pine{rotate:2deg}
 
   <!-- ============ HEADER ============ -->
   <header class="header" id="header">
-    <a href="#inicio" class="header__logo" data-sfx-hover="hover" aria-label="Shift's — inicio"><img src="assets/images/shift-xmas.svg?v=2a613" alt=""></a>
+    <a href="#inicio" class="header__logo" data-sfx-hover="hover" aria-label="Shift's — inicio"><img src="assets/images/shifts-4x.svg" alt=""></a>
 
     <nav class="header__nav" aria-label="Principal">
       <a href="#tienda" data-sfx-hover="hover">Tienda</a>
@@ -265,7 +283,7 @@ main .section .xwall .pine{rotate:2deg}
 .noel a{order:3}.noel .terms-x{order:4;font-size:13px}
 }
 </style>
-<div class="shift-garland" role="img" aria-label="SHIFT’S y Swaggy en bolas de Navidad"></div>
+<div class="shift-garland" role="img" aria-label="SHIFT’S y Swaggy en bolas de Navidad"><i style="--pos:-0.7109004739336493%;--speed:3.1s;--delay:-0s"></i><i style="--pos:16.054502369668246%;--speed:4.1s;--delay:-1.35s"></i><i style="--pos:33.175355450236964%;--speed:3.6s;--delay:-2.7s"></i><i style="--pos:49.763033175355446%;--speed:4.5s;--delay:-4.050000000000001s"></i><i style="--pos:65.93601895734598%;--speed:3.3s;--delay:-5.4s"></i><i style="--pos:83.11611374407583%;--speed:3.8s;--delay:-6.75s"></i><i style="--pos:100.53317535545023%;--speed:4.3s;--delay:-8.100000000000001s"></i></div>
 <article>
 <small>✦ &nbsp; XMAS PACK &nbsp; ✦</small>
 <h1>Bonnie <br><em>&amp;</em> Clyde</h1>
@@ -395,7 +413,7 @@ if(Date.now()>=Date.parse('2026-12-19T00:00:00-05:00')){
       </div>
       <div class="manifesto__sign" data-reveal>
         <span>Con cariño,</span>
-        <img src="assets/images/shift-xmas.svg?v=2a613" alt="Shift's." width="610" height="506" loading="lazy">
+        <img src="assets/images/shifts-4x.svg" alt="Shift's." width="1538" height="1012" loading="lazy">
       </div>
     </section>
 
@@ -443,7 +461,7 @@ if(Date.now()>=Date.parse('2026-12-19T00:00:00-05:00')){
         </ul>
       </div>
     </div>
-    <img class="footer__logo" src="assets/images/shift-xmas.svg?v=2a613" alt="" aria-hidden="true">
+    <img class="footer__logo" src="assets/images/shifts-4x.svg" alt="" aria-hidden="true">
     <div class="footer__bottom">
       <span>© <span data-year></span> <span data-brand-name>Shift's</span>. Todos los derechos reservados.</span>
       <a href="#inicio" data-sfx="whoosh" data-sfx-hover="hover">Volver arriba ↑</a>
