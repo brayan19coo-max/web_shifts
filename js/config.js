@@ -9,8 +9,8 @@ export const BRAND = {
   name: "Shift's",
   tagline: 'Rompiendo esquemas',
   description: 'Ropa urbana con alma de graffiti. Colecciones para tus días de base y drops para tus días de impulso.',
-  logo: 'assets/images/logo.svg', // logo vectorial (letras blancas, contorno negro)
-  logoSticker: 'assets/images/logo-sticker.svg', // con borde blanco tipo sticker (para fondos negros)
+  logo: 'assets/images/shifts-4x.svg',
+  logoSticker: 'assets/images/shifts-4x.svg',
   locale: 'es-CO',
   currency: 'COP',
   // Envío gratis a partir de este valor (0 para desactivar la barra)
