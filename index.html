@@ -135,7 +135,28 @@
   </script>
   <!-- importmap:end -->
   <script type="module" src="js/main.js?v=2fc79bb2"></script>
-</head>
+<link rel="stylesheet" href="css/xmas-wall.css?v=525c43">
+<style>
+html:root{--bg:#390410;--bg-2:#510716;--bg-3:#701122;--accent:#fff1d1;--accent-ink:#480416}
+body,main{background:#650819}
+.header.is-scrolled{background:#400411eb}
+.header [data-xmas]{color:#ffdf95}
+main .noel{padding-bottom:calc(60px + 2vw);margin-bottom:calc(-52px - 2vw)}
+main .marquee{position:relative;z-index:2;margin:0;box-shadow:0 5px 18px #33000c55}
+.marquee i{color:#b30722}
+main .shop{padding-top:calc(90px + 3vw)}
+main .section,.lookbook__sticky,.footer{position:relative;isolation:isolate;background:radial-gradient(ellipse at 80% 25%,#850d20,transparent 65%),linear-gradient(#650819,#420310)}
+main .lookbook__sticky{position:sticky;overflow:hidden}
+main .shop,.footer{background:linear-gradient(#650819,#450410)}
+main .crew__inner{background:linear-gradient(125deg,#7e1021,#380312);border-color:#ffdd9470}
+main .section,.footer{overflow:clip}
+main .section .xwall,.footer .xwall,.lookbook__sticky .xwall{opacity:.12;transform:rotate(-5deg);inset:-9% -24%}
+main .section .xwall{inset:-30px -40px;transform:none}
+main .section .xwall span{rotate:-12deg}
+main .section .xwall .pine{rotate:2deg}
+.xwall span{display:block}
+@media(max-width:760px){main .noel{padding-bottom:77px;margin-bottom:-37px}}
+</style></head>
 <body>
   <a class="skip-link" href="#tienda">Saltar a la tienda</a>
 
@@ -198,7 +219,6 @@
 <section id="inicio" class="noel">
 <style>
 .noel{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 74% 45%,#cf3941,#8a081a 45%,#400310 95%);color:#fff6e6;display:grid;grid-template-columns:44% 56%;align-items:center;padding:clamp(105px,15vh,165px) 6vw 60px;min-height:92svh;font-family:Arial,sans-serif}
-.noel:before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#fffc 1px,transparent 1.6px),radial-gradient(#fff6 .8px,transparent 1.4px);background-size:113px 137px,47px 71px;transform:rotate(-10deg) scale(1.3)}
 .noel h1{font:400 clamp(64px,8.3vw,160px)/1 Anton,Impact,sans-serif;letter-spacing:-.035em;margin:18px 0;text-transform:uppercase;color:inherit}
 .noel h1 em{font-family:Georgia;font-size:.8em}
 .noel small{font:bold 13px monospace;letter-spacing:.16em}
@@ -228,6 +248,7 @@
 .noel a{order:3}.noel .terms-x{order:4;font-size:13px}
 }
 </style>
+<div class="xtrim" aria-hidden="true"><b style="--x:3%;--y:21%;--d:4vw"></b><b style="--x:51%;--y:18%;--d:3.6vw"></b><b style="--x:97%;--y:36%;--d:4.6vw"></b></div>
 <article>
 <small>✦ &nbsp; XMAS PACK &nbsp; ✦</small>
 <h1>Bonnie <br><em>&amp;</em> Clyde</h1>
@@ -446,5 +467,24 @@ if(Date.now()>=Date.parse('2026-12-19T00:00:00-05:00')){
       <div class="qv" data-qv-content></div>
     </div>
   </div>
-</body>
+<script>
+for(const host of document.querySelectorAll('.noel,main .section,.lookbook__sticky,.footer')){
+ const wall=document.createElement('div');
+ wall.className='xwall';
+ wall.setAttribute('aria-hidden','true');
+ host.prepend(wall);
+ const draw=()=>{
+  const css=getComputedStyle(wall);
+  if(css.display!=='grid')return;
+  const cols=css.gridTemplateColumns.split(' ').length;
+  const rows=Math.ceil(wall.clientHeight/parseFloat(css.gridAutoRows));
+  if(!Number.isFinite(rows)||wall.dataset.dim===cols+'x'+rows)return;
+  wall.dataset.dim=cols+'x'+rows;
+  wall.innerHTML=Array.from({length:Math.min(360,cols*rows)},(_,i)=>
+   (i%cols+Math.floor(i/cols))%2?'<span class="pine"></span>':'<span></span>').join('');
+ };
+ draw();
+ new ResizeObserver(draw).observe(wall);
+}
+</script></body>
 </html>
