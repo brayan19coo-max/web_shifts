@@ -1,12 +1,11 @@
 import { html, escapeHtml, lockScroll, trapFocus } from '../../utils/dom.js';
-import { setCovered } from '../../utils/perf.js';
 import { storage } from '../../utils/storage.js';
 import { BRAND, SWAGGY } from '../../config.js';
 import { sound } from '../../audio/sound-manager.js';
 import { talk } from './art.js';
 import { swaggy3d, mountSwaggy3d, preloadSwaggy3d, ACTION_TIME } from './sw3d.js';
-import { LITE } from '../../utils/perf.js';
-import { GAMES } from './games/index.js';
+import { LITE, setCovered, whenSiteIdle } from '../../utils/perf.js';
+import { GAMES, loadGame } from './games/index.js';
 import { createMusic } from './games/music.js';
 import { merged, seasonal, rare } from './phrases.js';
 import { openCloset, countVisitDay } from './closet.js';
@@ -86,7 +85,8 @@ export function initSwaggy() {
   document.body.append(launcher);
   const launcherBubble = launcher.querySelector('.swaggy-launcher__bubble');
   const launcherSvg = mountSwaggy3d(launcher);
-  preloadSwaggy3d(LITE ? ['quieto'] : ['quieto', 'hablar', 'risa', 'saltar', 'gafas']);
+  // las reacciones se bajan después de entrar, cuando el navegador está libre
+  whenSiteIdle(() => preloadSwaggy3d(LITE ? ['quieto'] : ['quieto', 'hablar', 'risa', 'saltar', 'gafas']));
 
   // Te sigue con la mirada por toda la página
   let lookFrame = 0;
@@ -507,7 +507,16 @@ export function initSwaggy() {
       else react('happy', pick(phrases.home), 1600, 'wave');
     };
 
-    const play = () => {
+    const play = async () => {
+      const playing = current;
+      let start;
+      try {
+        start = await loadGame(playing);
+      } catch {
+        sound.play('error');
+        return; // sin conexión: el botón ¡Dale! sigue ahí para intentar otra vez
+      }
+      if (current !== playing || view.hidden) return; // salió del juego mientras cargaba
       intro.hidden = true;
       over.hidden = true;
       game?.stop();
@@ -516,7 +525,7 @@ export function initSwaggy() {
       stopMusic();
       music = current.music ? createMusic(current.music) : null;
       music?.start();
-      game = current.start(el, {
+      game = start(el, {
         music,
         onScore: (s) => (scoreEl.textContent = s),
         onLives: (l) => {
@@ -571,6 +580,7 @@ export function initSwaggy() {
 
     const openGame = (g) => {
       current = g;
+      loadGame(g).catch(() => {}); // se va bajando mientras lee las reglas
       sound.play('whoosh');
       clearTimeout(idleTimer);
       home.hidden = true;

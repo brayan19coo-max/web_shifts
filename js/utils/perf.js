@@ -60,3 +60,21 @@ export function pauseOffscreenSections(selector = 'main > section, footer') {
     whileVisible(section, (on) => section.classList.toggle('is-offscreen', !on), { margin: '200px' });
   });
 }
+
+/**
+ * Corre `fn` cuando la persona ya entró a la web (clase `is-entered`) y el
+ * navegador está desocupado. Para descargas que no hacen falta ya mismo
+ * (animaciones de Swaggy que salen después): así no compiten con lo que se
+ * ve al entrar.
+ */
+export function whenSiteIdle(fn, { delay = 0 } = {}) {
+  const idle = () => setTimeout(() => (window.requestIdleCallback || ((cb) => setTimeout(cb, 200)))(fn, { timeout: 4000 }), delay);
+  const root = document.documentElement;
+  if (root.classList.contains('is-entered')) return idle();
+  const watch = new MutationObserver(() => {
+    if (!root.classList.contains('is-entered')) return;
+    watch.disconnect();
+    idle();
+  });
+  watch.observe(root, { attributes: true, attributeFilter: ['class'] });
+}

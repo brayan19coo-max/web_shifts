@@ -1,4 +1,4 @@
-import { $, escapeHtml, lockScroll, trapFocus } from '../utils/dom.js';
+import { $, escapeHtml } from '../utils/dom.js';
 import { formatPrice } from '../utils/format.js';
 import { getProduct, isSizeSoldOut } from '../data/products.js';
 import { addItem } from '../core/cart-store.js';
@@ -7,6 +7,7 @@ import { priceHTML, pixelatePrices, swatchInner, isPriceLocked, lockedLabel, sal
 import { sound } from '../audio/sound-manager.js';
 import { bus } from '../core/bus.js';
 import { toast } from './toast.js';
+import { createModal } from './modal.js';
 
 /** Modal de vista rápida: color, talla, cantidad y agregar al carrito. */
 export function initQuickView() {
@@ -14,7 +15,11 @@ export function initQuickView() {
   const content = $('[data-qv-content]', modal);
   let product = null;
   let selection = { colorIndex: 0, size: null, qty: 1 };
-  let returnFocus = null;
+  const ui = createModal(modal, {
+    owner: 'quickview',
+    closeSelector: '[data-qv-close]',
+    onClose: () => bus.emit('quickview:close', { id: product?.id }),
+  });
 
   const renderVisual = () => {
     const media = $('[data-qv-visual]', content);
@@ -97,28 +102,13 @@ export function initQuickView() {
     product = getProduct(id);
     if (!product) return;
     selection = { colorIndex, size: null, qty: 1, photo: 0 };
-    returnFocus = document.activeElement;
     render();
-    modal.hidden = false;
-    requestAnimationFrame(() => modal.classList.add('is-open'));
-    lockScroll('quickview', true);
-    sound.play('open');
-    $('[data-qv-close]', modal).focus({ preventScroll: true });
+    ui.open();
   };
-
-  const close = () => {
-    if (modal.hidden) return;
-    bus.emit('quickview:close', { id: product?.id });
-    modal.classList.remove('is-open');
-    lockScroll('quickview', false);
-    sound.play('close');
-    setTimeout(() => (modal.hidden = true), 350);
-    returnFocus?.focus?.({ preventScroll: true });
-  };
+  const close = ui.close;
 
   modal.addEventListener('click', (event) => {
     const t = event.target;
-    if (t.closest('[data-qv-close]') || t === modal) return close();
 
     const thumb = t.closest('[data-qv-photo]');
     if (thumb) {
@@ -178,11 +168,6 @@ export function initQuickView() {
     }
   });
 
-  document.addEventListener('keydown', (event) => {
-    if (modal.hidden) return;
-    if (event.key === 'Escape') close();
-    if (event.key === 'Tab') trapFocus(event, modal);
-  });
 
   bus.on('quickview:open', open);
 }

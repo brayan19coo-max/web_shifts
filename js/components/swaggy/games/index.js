@@ -1,11 +1,3 @@
-import { startCatchGame } from './catch-can.js';
-import { startRunnerGame } from './runner.js';
-import { startFlapGame } from './flap.js';
-import { startTapDropGame } from './tap-drop.js';
-import { startStackGame } from './stack.js';
-import { startComboGame } from './combo.js';
-import { startGuardGame } from './guard.js';
-import { startRhythmGame } from './rhythm.js';
 
 /**
  * ARCADE DE SWAGGY
@@ -14,6 +6,8 @@ import { startRhythmGame } from './rhythm.js';
  * carpeta (que exporte una función start(elemento, { onScore, onLives,
  * onInfo, onEnd }) y devuelva { stop() }) y agrégalo aquí.
  *
+ * - load: trae el código del juego solo cuando alguien lo abre (así la web
+ *   no descarga los 8 juegos al entrar). Devuelve la función start.
  * - kind: 'canvas' (el juego dibuja en un <canvas>) o 'dom' (arma su
  *   propio HTML dentro de un <div>).
  * - controls: texto de cómo se juega (con versión para mouse y para dedo).
@@ -31,7 +25,7 @@ export const GAMES = [
     icon: '🚀',
     kind: 'canvas',
     lives: false,
-    start: startFlapGame,
+    load: () => import('./flap.js').then((m) => m.startFlapGame),
     controls: {
       mouse: 'Clic o espacio = un impulso con la lata. Pasa entre los muros sin tocarlos.',
       touch: 'Cada toque = un impulso con la lata. Pasa entre los muros sin tocarlos.',
@@ -49,7 +43,7 @@ export const GAMES = [
     name: 'Tap the Drop',
     icon: '⏱️',
     kind: 'canvas',
-    start: startTapDropGame,
+    load: () => import('./tap-drop.js').then((m) => m.startTapDropGame),
     controls: {
       mouse: 'Para el contador lo más cerca de 00.000 con clic o espacio.',
       touch: 'Para el contador lo más cerca de 00.000 tocando la pantalla.',
@@ -68,7 +62,7 @@ export const GAMES = [
     icon: '👕',
     kind: 'canvas',
     lives: false,
-    start: startStackGame,
+    load: () => import('./stack.js').then((m) => m.startStackGame),
     controls: {
       mouse: 'Clic o espacio para soltar la prenda sobre la pila.',
       touch: 'Toca para soltar la prenda sobre la pila.',
@@ -87,7 +81,7 @@ export const GAMES = [
     icon: '🌈',
     kind: 'canvas',
     lives: false,
-    start: startComboGame,
+    load: () => import('./combo.js').then((m) => m.startComboGame),
     controls: {
       mouse: 'Arrastra una lata hacia la de al lado (o haz clic en las dos) para cambiarlas.',
       touch: 'Desliza una lata hacia la de al lado (o toca las dos) para cambiarlas.',
@@ -105,7 +99,7 @@ export const GAMES = [
     name: 'Esquiva al guardia',
     icon: '🚨',
     kind: 'canvas',
-    start: startGuardGame,
+    load: () => import('./guard.js').then((m) => m.startGuardGame),
     controls: {
       mouse: 'Mantén presionado el clic (o espacio) para pintar. Cuando el guardia voltee, ¡suelta!',
       touch: 'Mantén el dedo para pintar. Cuando el guardia voltee, ¡suelta!',
@@ -124,7 +118,7 @@ export const GAMES = [
     icon: '🎵',
     kind: 'canvas',
     lives: false,
-    start: startRhythmGame,
+    load: () => import('./rhythm.js').then((m) => m.startRhythmGame),
     controls: {
       mouse: 'Usa ← ↓ → (o A S D, o clic en el carril) cuando la lata toque la línea roja.',
       touch: 'Toca el carril cuando la lata llegue a la línea roja.',
@@ -142,7 +136,7 @@ export const GAMES = [
     name: 'Atrapa la lata',
     icon: '🥫',
     kind: 'canvas',
-    start: startCatchGame,
+    load: () => import('./catch-can.js').then((m) => m.startCatchGame),
     controls: {
       mouse: 'Mueve el mouse (o usa ← →) para mover a Swaggy.',
       touch: 'Arrastra el dedo para mover a Swaggy.',
@@ -159,7 +153,7 @@ export const GAMES = [
     name: 'Escape del muro',
     icon: '🏃',
     kind: 'canvas',
-    start: startRunnerGame,
+    load: () => import('./runner.js').then((m) => m.startRunnerGame),
     controls: {
       mouse: 'Clic, espacio o ↑ para saltar. Mantén para saltar más alto y salta otra vez en el aire para el doble salto.',
       touch: 'Toca para saltar. Mantén para saltar más alto y toca otra vez en el aire para el doble salto.',
@@ -172,3 +166,16 @@ export const GAMES = [
     ],
   },
 ];
+
+/** Trae (una sola vez) la función start de un juego. */
+const loaded = new Map();
+export function loadGame(game) {
+  if (!loaded.has(game.id)) {
+    const promise = game.load().catch((error) => {
+      loaded.delete(game.id); // si falla la red, se puede volver a intentar
+      throw error;
+    });
+    loaded.set(game.id, promise);
+  }
+  return loaded.get(game.id);
+}

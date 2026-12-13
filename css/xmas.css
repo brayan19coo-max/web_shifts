@@ -6,13 +6,17 @@
    la web vuelve sola al blanco y negro.
    ========================================================= */
 
-/* ---------- Paleta (solo 5 colores) ---------- */
+/* ---------- Paleta (solo 6 colores) ---------- */
 html.xmas {
   --x-deep: #3d0410;   /* vino oscuro: fondos */
   --x-red: #6a0a1b;    /* rojo: secciones */
   --x-bright: #c4202f; /* rojo vivo: brillos y detalles */
   --x-gold: #ffdf96;   /* dorado: destacados */
   --x-cream: #fff3dc;  /* crema: textos y botones */
+  --x-pine: #0f6b4e;   /* verde esmeralda: fondo de las fotos de las camisetas */
+
+  --photo-bg: var(--x-pine);
+  --photo-bg-hover: color-mix(in srgb, var(--x-pine) 85%, white);
 
   --bg: var(--x-deep);
   --bg-2: color-mix(in srgb, var(--x-red) 65%, var(--x-deep));
@@ -118,12 +122,43 @@ html:not(.xmas) .shift-garland { display: none; }
   .xmas #loader .loader__count::before,
   .xmas #loader .loader__count::after { animation: x-glint 1.5s ease-in-out infinite alternate; }
 }
+/* celulares y equipos lentos: el mural queda quieto (moverlo obliga a repintar mucha pantalla) */
+.perf-lite .xwall { animation: none; }
+.perf-lite .shift-garland i { animation: none; } /* las esferas mecerse cuesta ~4 % de CPU en celular */
 @keyframes x-rock { from { transform: rotate(-2.3deg); } to { transform: rotate(2.3deg); } }
 @keyframes x-float { to { translate: 12px -9px; } }
 @keyframes x-glint {
   from { opacity: 0.68; scale: 0.92; rotate: -4deg; }
   to { opacity: 1; scale: 1.04; rotate: 4deg; }
 }
+
+/* ---------- Lucecitas alrededor de las fotos de las prendas ----------
+   Guirnalda de cable negro con bombillos rojo, verde, azul y amarillo
+   (assets/images/navidad/luces-a.svg y luces-b.svg). Es un marco con
+   border-image: las esquinas quedan fijas y "round" repite el tramo del
+   medio para que cierre exacto en cada lado, mida lo que mida la foto.
+   En "a" brillan rojo y azul, en "b" verde y amarillo: al alternarlas titilan. */
+.xmas .card__media::before,
+.xmas .card__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border: 34px solid transparent;
+  border-image: url('../assets/images/navidad/luces-a.svg') 52 / 34px round;
+}
+.xmas .card__media::after {
+  border-image-source: url('../assets/images/navidad/luces-b.svg');
+  opacity: 0;
+}
+.xmas .card__tag,
+.xmas .card__quick { z-index: 3; }
+@media (prefers-reduced-motion: no-preference) {
+  .xmas .card__media::before { animation: x-blink 1.2s steps(1) infinite; }
+  .xmas .card__media::after { animation: x-blink 1.2s steps(1) -0.6s infinite; }
+}
+@keyframes x-blink { 0% { opacity: 1; } 50% { opacity: 0; } }
 
 /* ---------- Pantalla de entrada ---------- */
 .xmas #loader {
