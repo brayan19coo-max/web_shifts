@@ -988,6 +988,7 @@ if(document.fonts && document.fonts.load){
 }
 
 // ---------- Calle ----------
+const SCENERY_FROM = scene.children.length; // desde aquí hasta la vitrina: decorado que casi no se mueve
 floorTex.wrapS = floorTex.wrapT = THREE.RepeatWrapping; floorTex.repeat.set(4, 2.25);
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(16, 9), new THREE.MeshLambertMaterial({map:floorTex}));
 floor.rotation.x = -Math.PI/2; floor.position.set(0, 0, 1.5); scene.add(floor);
@@ -1168,6 +1169,7 @@ const coneM = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.5, 20), new THREE.Me
 const coneB = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.04, 0.38), darkMetal); coneB.position.y = 0.02; cone.add(coneB);
 const coneS = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.125, 0.07, 20), new THREE.MeshLambertMaterial({color:0xf4f3ef})); coneS.position.y = 0.3; cone.add(coneS);
 
+const SCENERY_TO = scene.children.length;
 // ---------- Vitrina de Shift's (con reflejo) ----------
 const VIT = {x:3.3, w:1.75, h:2.0, y0:0.42, d:0.42};
 const VSPOT = new V3(3.3, 0, -1.95);
@@ -2009,6 +2011,7 @@ let ballFree = false, ballPlay = 0, juggling = false, juggles = 0;
 const PIG_N = MOBILE ? 5 : 7;
 const PM = {body:new THREE.MeshLambertMaterial({color:0x8f9bc8}), head:new THREE.MeshLambertMaterial({color:0x4d5590}), neck:new THREE.MeshLambertMaterial({color:0x2fd6b0}),
   wing:new THREE.MeshLambertMaterial({color:0xb7c0e6}), tip:new THREE.MeshLambertMaterial({color:0x141019}), beak:new THREE.MeshLambertMaterial({color:0xff8a1f}), leg:new THREE.MeshLambertMaterial({color:0xff5f8f})};
+PM.eye = new THREE.MeshBasicMaterial({color:0xff8a1f}); PM.pupil = new THREE.MeshBasicMaterial({color:0x141019});
 const pigeons = [], pigeonHits = [];
 let foodPoint = null, fishThief = null, nearPigeon = null;
 function makePigeon(){
@@ -2019,8 +2022,8 @@ function makePigeon(){
   const hd = new THREE.Mesh(ell(0.056, 1, 1, 1.1, 0, 0, 0, 14, 10), PM.head); headG.add(hd);
   const beak = new THREE.Mesh(new THREE.ConeGeometry(0.018, 0.06, 8), PM.beak); beak.rotation.x = Math.PI/2; beak.position.set(0, -0.01, 0.075); headG.add(beak);
   [-1, 1].forEach(sx => {
-    const ey = new THREE.Mesh(new THREE.SphereGeometry(0.013, 8, 6), new THREE.MeshBasicMaterial({color:0xff8a1f})); ey.position.set(0.042*sx, 0.016, 0.028); headG.add(ey);
-    const pu = new THREE.Mesh(new THREE.SphereGeometry(0.007, 6, 4), new THREE.MeshBasicMaterial({color:0x141019})); pu.position.set(0.05*sx, 0.017, 0.032); headG.add(pu);
+    const ey = new THREE.Mesh(new THREE.SphereGeometry(0.013, 8, 6), PM.eye); ey.position.set(0.042*sx, 0.016, 0.028); headG.add(ey);
+    const pu = new THREE.Mesh(new THREE.SphereGeometry(0.007, 6, 4), PM.pupil); pu.position.set(0.05*sx, 0.017, 0.032); headG.add(pu);
   });
   const wings = [-1, 1].map(sx => {
     const pv = new THREE.Group(); pv.position.set(0.07*sx, 0.035, 0.02); pv.userData.s = sx; bodyP.add(pv);
@@ -4644,6 +4647,7 @@ window.__crew = {group:crewG, ...CREW, setTimeMode:(m) => setTimeMode(m, true)};
 // y se prende con setXmas(true).
 let xmasOn = false;
 const xmasG = new THREE.Group(); xmasG.visible = false; scene.add(xmasG);
+const xmasStill = new THREE.Group(); xmasG.add(xmasStill); // nieve, árbol, regalos y cables (no se mueven)
 const XMAS_TREE = new V3(-3.15, 0, -1.2);
 const XMAS_HITS = [
   {t:'c', x:XMAS_TREE.x, z:XMAS_TREE.z, r:0.45, h:2.2},              // arbolito
@@ -4653,7 +4657,7 @@ const XMAS_COLORS = [0xe2453a, 0xffd23a, 0x18d4e6, 0xb6f03c, 0xff3fa4]; // rojo,
 const xmasBulbs = []; // {p: posición, c: color, ph: fase}
 (function(){
   const snowM = new THREE.MeshLambertMaterial({color:0xf2f5ff});
-  const add = (geo, mat, x, y, z, par) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); (par || xmasG).add(m); return m; };
+  const add = (geo, mat, x, y, z, par) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); (par || xmasStill).add(m); return m; };
   const slab = (w, d, x, y, z, h) => add(new THREE.BoxGeometry(w, h || 0.1, d), snowM, x, y, z);
   const mound = (r, sy, x, y, z, sx, sz) => { const m = add(new THREE.SphereGeometry(r, 18, 10, 0, TAU, 0, Math.PI/2), snowM, x, y, z); m.scale.set(sx || 1, sy, sz || 1); return m; };
 
@@ -4666,7 +4670,7 @@ const xmasBulbs = []; // {p: posición, c: color, ph: fase}
   slab(3.08, 0.16, bill.position.x, bill.position.y + 1.84, bill.position.z, 0.08);     // valla
   mound(0.27, 0.35, bin.position.x, 0.815, bin.position.z);       // caneca
   mound(0.13, 0.55, hydrant.position.x, 0.69, hydrant.position.z); // hidrante
-  { const k = new THREE.Group(); k.position.copy(keyG.position); k.rotation.y = keyG.rotation.y; xmasG.add(k);
+  { const k = new THREE.Group(); k.position.copy(keyG.position); k.rotation.y = keyG.rotation.y; xmasStill.add(k);
     add(new THREE.BoxGeometry(1.6, 0.07, 0.82), snowM, 0, 0.475, 0, k); }  // tecla Shift
   // montoncitos contra la pared y en las esquinas del andén
   [[-6.6, 0.5, 1.2], [-4.9, 0.32, 0.8], [-0.9, 0.22, 0.7], [1.0, 0.26, 0.9], [5.6, 0.36, 1.1], [6.8, 0.48, 1.3]].forEach(([x, r, sx]) =>
@@ -4690,11 +4694,11 @@ const xmasBulbs = []; // {p: posición, c: color, ph: fase}
   paint('#f4f7ff', 0, 0);              // nieve
   x.fillStyle = '#ffffff'; blobs.forEach(([px, py, r]) => { if(r > 18){ x.beginPath(); x.arc(px - r*0.3, py - r*0.3, r*0.28, 0, TAU); x.fill(); } }); // brillos
   const snowFloor = new THREE.Mesh(new THREE.PlaneGeometry(16, 9), new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c), transparent:true, depthWrite:false}));
-  snowFloor.rotation.x = -Math.PI/2; snowFloor.position.set(0, 0.005, 1.5); xmasG.add(snowFloor);
+  snowFloor.rotation.x = -Math.PI/2; snowFloor.position.set(0, 0.005, 1.5); xmasStill.add(snowFloor);
   xmasG.userData.floorMat = snowFloor.material;
 
   // ---- arbolito (en el lugar del cono) ----
-  const tree = new THREE.Group(); tree.position.copy(XMAS_TREE); xmasG.add(tree);
+  const tree = new THREE.Group(); tree.position.copy(XMAS_TREE); xmasStill.add(tree);
   add(new THREE.CylinderGeometry(0.08, 0.1, 0.3, 12), new THREE.MeshLambertMaterial({color:0x7a4a2a}), 0, 0.15, 0, tree);
   const pine = [new THREE.MeshLambertMaterial({color:0x1f9e5a}), new THREE.MeshLambertMaterial({color:0x17884c})];
   const tiers = [[0.48, 0.9, 0.25], [0.4, 0.8, 0.8], [0.3, 0.7, 1.3]]; // radio, alto, desde
@@ -4723,7 +4727,7 @@ const xmasBulbs = []; // {p: posición, c: color, ph: fase}
   [[0.3, 0.26, 0.3, 0.18, 0.42, 0.3, 0xff3fa4, 0xffd23a], [0.36, 0.2, 0.28, -0.24, 0.4, -0.2, 0x18d4e6, 0xe2453a],
    [0.24, 0.3, 0.24, 0.5, 0.08, 0.5, 0x7b4dff, 0xb6f03c], [0.26, 0.18, 0.34, -0.5, 0.02, 0.4, 0xffd23a, 0xff3fa4],
    [0.2, 0.16, 0.2, 0.0, 0.7, -0.4, 0xe2453a, 0xf4f7ff]].forEach(([w, h, d, gx, gz, ry, col, rib]) => {
-    const g = new THREE.Group(); g.position.set(XMAS_TREE.x + gx, 0, XMAS_TREE.z + gz); g.rotation.y = ry; xmasG.add(g);
+    const g = new THREE.Group(); g.position.set(XMAS_TREE.x + gx, 0, XMAS_TREE.z + gz); g.rotation.y = ry; xmasStill.add(g);
     const ribM = new THREE.MeshLambertMaterial({color:rib});
     add(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({color:col}), 0, h/2, 0, g);
     add(new THREE.BoxGeometry(w + 0.012, h + 0.012, 0.05), ribM, 0, h/2, 0, g);
@@ -4741,11 +4745,11 @@ const xmasBulbs = []; // {p: posición, c: color, ph: fase}
   }
   swag.push(new V3(6.8, 3.5, -2.94));
   const wallCurve = new THREE.CatmullRomCurve3(swag);
-  xmasG.add(new THREE.Mesh(new THREE.TubeGeometry(wallCurve, 120, 0.008, 4, false), wire));
+  xmasStill.add(new THREE.Mesh(new THREE.TubeGeometry(wallCurve, 120, 0.008, 4, false), wire));
   for(let k=0;k<64;k++){ const p = wallCurve.getPointAt((k + 0.5)/64); p.y -= 0.045; xmasBulbs.push({p, c:XMAS_COLORS[k%XMAS_COLORS.length], ph:k*1.3}); }
   const vx0 = VIT.x - VIT.w/2 - 0.08, vx1 = VIT.x + VIT.w/2 + 0.08, vy0 = VIT.y0 + 0.05, vy1 = VIT.y0 + VIT.h + 0.08, vz = -3.0 + VIT.d + 0.07;
   const frame = new THREE.CatmullRomCurve3([new V3(vx0, vy0, vz), new V3(vx0, vy1, vz), new V3(vx1, vy1, vz), new V3(vx1, vy0, vz)], false, 'catmullrom', 0.02);
-  xmasG.add(new THREE.Mesh(new THREE.TubeGeometry(frame, 60, 0.008, 4, false), wire));
+  xmasStill.add(new THREE.Mesh(new THREE.TubeGeometry(frame, 60, 0.008, 4, false), wire));
   for(let k=0;k<30;k++) xmasBulbs.push({p:frame.getPointAt((k + 0.5)/30), c:XMAS_COLORS[(k + 2)%XMAS_COLORS.length], ph:k*0.7});
 })();
 // bombillos: un solo dibujo para todos (cambian de brillo cada cuadro)
@@ -4785,16 +4789,9 @@ function updateXmas(dt, t){
   const N = TOON.night.value;
   // la nieve del piso se oscurece de noche como lo demás
   xmasG.userData.floorMat.color.setRGB(1 - N*0.45, 1 - N*0.42, 1 - N*0.12);
-  // luces: cada bombillo titila a su ritmo; de noche brillan más
-  const glowC = xmasGlowGeo.attributes.color.array;
-  xmasBulbs.forEach((b, i) => {
-    const k = 0.35 + 0.65*Math.max(0, Math.sin(t*2.4 + b.ph));
-    _bc.setHex(b.c).multiplyScalar(0.45 + 0.55*k);
-    xmasBulbMesh.setColorAt(i, _bc);
-    glowC[i*3] = _bc.r*k; glowC[i*3 + 1] = _bc.g*k; glowC[i*3 + 2] = _bc.b*k;
-  });
-  xmasBulbMesh.instanceColor.needsUpdate = true; xmasGlowGeo.attributes.color.needsUpdate = true;
-  xmasGlow.material.opacity = 0.25 + 0.7*N;
+  // luces: cada bombillo titila a su ritmo; de noche brillan más (se recalculan ~20 veces por segundo, sobra)
+  xmasLightT -= dt;
+  if(xmasLightT <= 0){ xmasLightT = 0.05; lightBulbs(t, N); }
   // copos: bajan despacio meciéndose y vuelven a salir arriba
   const P = snowGeo.attributes.position.array;
   for(let i=0;i<SNOW_N;i++){
@@ -4805,8 +4802,125 @@ function updateXmas(dt, t){
   }
   snowGeo.attributes.position.needsUpdate = true;
 }
+let xmasLightT = 0;
+function lightBulbs(t, N){
+  const glowC = xmasGlowGeo.attributes.color.array;
+  xmasBulbs.forEach((b, i) => {
+    const k = 0.35 + 0.65*Math.max(0, Math.sin(t*2.4 + b.ph));
+    _bc.setHex(b.c).multiplyScalar(0.45 + 0.55*k);
+    xmasBulbMesh.setColorAt(i, _bc);
+    glowC[i*3] = _bc.r*k; glowC[i*3 + 1] = _bc.g*k; glowC[i*3 + 2] = _bc.b*k;
+  });
+  xmasBulbMesh.instanceColor.needsUpdate = true; xmasGlowGeo.attributes.color.needsUpdate = true;
+  xmasGlow.material.opacity = 0.25 + 0.7*N;
+}
 // ---------- fin Navidad ----------
 toonify();
+
+// ================= Juntar lo que no se mueve (muchos menos dibujos por cuadro) =================
+// Cada malla cuesta un "dibujo" por material (y otro su contorno). Lo que nunca se mueve
+// se junta en una malla por material y todos sus contornos en una sola. Los materiales
+// son los mismos objetos, así que lo que cambia de color, brillo u opacidad (noche, valla,
+// letrero, charcos, luz de la lámpara) sigue funcionando igual.
+function bakeStatic(roots, parent){
+  parent.updateMatrixWorld(true);
+  const inv = parent.matrixWorld.clone().invert(), buckets = new Map(), olds = [];
+  roots.forEach(r => r.traverse(o => {
+    if(!o.isMesh || o.isInstancedMesh || o.isReflector || !o.visible) return;
+    o.updateMatrixWorld(true);
+    const M = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld), g = o.geometry;
+    const put = (mat, start, count) => { if(!buckets.has(mat)) buckets.set(mat, []); buckets.get(mat).push({g, start, count, M, outline:!!o.userData.isOutline}); };
+    if(Array.isArray(o.material)) g.groups.forEach(gr => put(o.material[gr.materialIndex], gr.start, gr.count));
+    else put(o.material, 0, Infinity);
+    olds.push(o);
+  }));
+  olds.forEach(o => { if(o.parent && !o.userData.isOutline) o.parent.remove(o); });
+  const v = new V3(), N3 = new THREE.Matrix3();
+  buckets.forEach((parts, mat) => {
+    let n = 0;
+    parts.forEach(pt => { const total = pt.g.index ? pt.g.index.count : pt.g.attributes.position.count; pt.count = Math.min(pt.count, total - pt.start); n += pt.count; });
+    const P = new Float32Array(n*3), Nn = new Float32Array(n*3), O = new Float32Array(n*3), U = new Float32Array(n*2);
+    let w = 0;
+    parts.forEach(({g, start, count, M}) => {
+      N3.getNormalMatrix(M);
+      const idx = g.index ? g.index.array : null, a = g.attributes, ap = a.position, an = a.normal, ao = a.oNormal || an, au = a.uv;
+      for(let k=0;k<count;k++, w++){
+        const i = idx ? idx[start + k] : start + k;
+        v.fromBufferAttribute(ap, i).applyMatrix4(M); P[w*3] = v.x; P[w*3+1] = v.y; P[w*3+2] = v.z;
+        if(an){ v.fromBufferAttribute(an, i).applyMatrix3(N3).normalize(); Nn[w*3] = v.x; Nn[w*3+1] = v.y; Nn[w*3+2] = v.z; }
+        if(ao){ v.fromBufferAttribute(ao, i).applyMatrix3(N3).normalize(); O[w*3] = v.x; O[w*3+1] = v.y; O[w*3+2] = v.z; }
+        if(au){ U[w*2] = au.getX(i); U[w*2+1] = au.getY(i); }
+      }
+    });
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(P, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(Nn, 3));
+    geo.setAttribute('oNormal', new THREE.BufferAttribute(O, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(U, 2));
+    geo.computeBoundingSphere();
+    const m = new THREE.Mesh(geo, mat);
+    m.matrixAutoUpdate = false; m.raycast = () => {};
+    if(parts[0].outline){ m.userData.isOutline = true; if(mat === outMatB) outlinesB.push(m); }
+    parent.add(m);
+  });
+}
+{ // el decorado de la calle (menos lo que se mueve o se prende y apaga)
+  const moving = new Set([...flags, ...partyBeams.map(b => b.pv), disco, cone, ...ringPool.map(o => o.r)]);
+  bakeStatic(scene.children.slice(SCENERY_FROM, SCENERY_TO).filter(o => !moving.has(o)), scene);
+  bakeStatic([xmasStill], xmasStill);
+}
+
+// Dentro de lo que sí se mueve (palomas, arcade, vitrina): las piezas hermanas que
+// comparten material y no se mueven solas se juntan en una. Los grupos que se
+// animan (cabeza, alas, patas) siguen igual. Si alguna pieza se podía tocar, la
+// pieza nueva entra en su lista de toques.
+function bakeLocal(root, hits, keep){
+  const nodes = []; root.traverse(o => { if(!o.isMesh) nodes.push(o); });
+  nodes.forEach(node => {
+    const groups = new Map();
+    node.children.forEach(c => {
+      if(!c.isMesh || c.isInstancedMesh || c.isReflector || Array.isArray(c.material) || (keep && keep.has(c))) return;
+      if(c.children.some(k => !k.userData.isOutline)) return;
+      if(!groups.has(c.material)) groups.set(c.material, []);
+      groups.get(c.material).push(c);
+    });
+    groups.forEach((list, mat) => {
+      if(list.length < 2) return;
+      const geo = mergeLocal(list), m = new THREE.Mesh(geo, mat);
+      const ol = list.map(c => c.children.find(k => k.userData.isOutline)).find(Boolean);
+      if(ol){ const o = new THREE.Mesh(geo, ol.material); o.userData.isOutline = true; o.raycast = () => {}; m.add(o); if(ol.material === outMatB) outlinesB.push(o); }
+      if(hits && list.some(c => hits.includes(c))){ list.forEach(c => { const i = hits.indexOf(c); if(i >= 0) hits.splice(i, 1); }); hits.push(m); }
+      list.forEach(c => node.remove(c));
+      node.add(m);
+    });
+  });
+}
+function mergeLocal(list){
+  let n = 0; list.forEach(c => { c.updateMatrix(); n += c.geometry.index ? c.geometry.index.count : c.geometry.attributes.position.count; });
+  const P = new Float32Array(n*3), Nn = new Float32Array(n*3), O = new Float32Array(n*3), U = new Float32Array(n*2), v = new V3(), N3 = new THREE.Matrix3();
+  let w = 0;
+  list.forEach(c => {
+    const g = c.geometry, idx = g.index ? g.index.array : null, a = g.attributes, cnt = idx ? idx.length : a.position.count;
+    if(!a.oNormal) outlineNormals(g);
+    N3.getNormalMatrix(c.matrix);
+    for(let k=0;k<cnt;k++, w++){
+      const i = idx ? idx[k] : k;
+      v.fromBufferAttribute(a.position, i).applyMatrix4(c.matrix); P[w*3] = v.x; P[w*3+1] = v.y; P[w*3+2] = v.z;
+      v.fromBufferAttribute(a.normal, i).applyMatrix3(N3).normalize(); Nn[w*3] = v.x; Nn[w*3+1] = v.y; Nn[w*3+2] = v.z;
+      v.fromBufferAttribute(a.oNormal, i).applyMatrix3(N3).normalize(); O[w*3] = v.x; O[w*3+1] = v.y; O[w*3+2] = v.z;
+      if(a.uv){ U[w*2] = a.uv.getX(i); U[w*2+1] = a.uv.getY(i); }
+    }
+  });
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(P, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(Nn, 3));
+  geo.setAttribute('oNormal', new THREE.BufferAttribute(O, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(U, 2));
+  geo.computeBoundingSphere();
+  return geo;
+}
+{ // palomas (el cuerpo y la cabeza se quedan sueltos: son los que se tocan), arcade y vitrina
+  const keepPigeon = new Set(pigeonHits);
+  [...pigeons, crew].forEach(pg => bakeLocal(pg.g, null, keepPigeon));
+  bakeLocal(arcG, arcHits);
+  bakeLocal(vitG, vitHits);
+}
 { // las líneas de la cabeza usan su propio grosor (sin contar los objetos que se pone)
   const items = new Set(); Object.keys(IT).forEach(k => IT[k].mesh.traverse(o => items.add(o)));
   head.traverse(o => { if(o.userData.isOutline && o.material === outMatA && !items.has(o.parent)) o.material = outMatF; });
@@ -4901,6 +5015,8 @@ window.__dressLook = function(look){
   window.__dress(o);
   if (o.cap) window.__dressCap = true;
 };
+// depuración: swaggy3d.html?debug deja ver la escena y el renderer desde la consola
+if(/[?&]debug\b/.test(location.search)) window.__swgDebug = {scene, renderer, camera, THREE};
 requestAnimationFrame(tick);
 })();
 </script>

@@ -16,7 +16,7 @@ const BACK_CARDS = 3;
 function coverMarkup(cover, season) {
   if (cover.image) {
     return `
-      <img class="deck__photo" src="${escapeHtml(cover.image)}" alt="${escapeHtml(cover.title || season)}">
+      <img class="deck__photo" src="${escapeHtml(cover.image)}" alt="${escapeHtml(cover.title || season)}" loading="lazy" decoding="async">
       <span class="deck__overlay">
         <span class="deck__season">${escapeHtml(cover.kicker || '')}</span>
         <span class="deck__overlay-name">${escapeHtml(cover.title || season)}</span>

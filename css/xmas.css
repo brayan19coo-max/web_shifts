@@ -118,6 +118,9 @@ html:not(.xmas) .shift-garland { display: none; }
   .xmas #loader .loader__count::before,
   .xmas #loader .loader__count::after { animation: x-glint 1.5s ease-in-out infinite alternate; }
 }
+/* celulares y equipos lentos: el mural queda quieto (moverlo obliga a repintar mucha pantalla) */
+.perf-lite .xwall { animation: none; }
+.perf-lite .shift-garland i { animation: none; } /* las esferas mecerse cuesta ~4 % de CPU en celular */
 @keyframes x-rock { from { transform: rotate(-2.3deg); } to { transform: rotate(2.3deg); } }
 @keyframes x-float { to { translate: 12px -9px; } }
 @keyframes x-glint {

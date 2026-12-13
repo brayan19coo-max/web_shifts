@@ -9,7 +9,7 @@ import { sound } from '../audio/sound-manager.js';
  *   const modal = createModal($('#mi-modal'), { owner: 'mi-modal', closeSelector: '[data-mi-close]' });
  *   modal.open();
  */
-export function createModal(element, { owner, closeSelector, onClose } = {}) {
+export function createModal(element, { owner, closeSelector, onOpen, onClose } = {}) {
   let returnFocus = null;
   const isOpen = () => !element.hidden;
 
@@ -19,6 +19,7 @@ export function createModal(element, { owner, closeSelector, onClose } = {}) {
     element.hidden = false;
     requestAnimationFrame(() => element.classList.add('is-open'));
     lockScroll(owner, true);
+    onOpen?.();
     sound.play('open');
     $(closeSelector, element)?.focus({ preventScroll: true });
   };

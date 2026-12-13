@@ -1,6 +1,6 @@
-import { $, $$, escapeHtml, lockScroll, trapFocus } from '../utils/dom.js';
+import { $, $$, escapeHtml } from '../utils/dom.js';
 import { BRAND, HELP } from '../config.js';
-import { sound } from '../audio/sound-manager.js';
+import { createModal } from './modal.js';
 
 /**
  * Páginas de ayuda (Envíos, Cambios y devoluciones, Guía de tallas)
@@ -12,7 +12,13 @@ export function initHelp() {
   const modal = $('#help');
   if (!modal) return;
   const content = $('[data-help-content]', modal);
-  let returnFocus = null;
+  // Swaggy no se asoma encima del texto mientras la ayuda está abierta
+  const ui = createModal(modal, {
+    owner: 'help',
+    closeSelector: '[data-help-close]',
+    onOpen: () => document.documentElement.classList.add('is-help'),
+    onClose: () => document.documentElement.classList.remove('is-help'),
+  });
 
   $$('[data-help]').forEach((link) => {
     if (!HELP[link.dataset.help]) (link.closest('li') || link).hidden = true;
@@ -30,24 +36,8 @@ export function initHelp() {
       <h2 class="help__title" id="help-title">${escapeHtml(page.title)}</h2>
       ${page.blocks.map((b) => `<section class="help__block"><h3>${escapeHtml(b.title)}</h3>${paragraphs(b.text)}</section>`).join('')}
       ${wa}`;
-    returnFocus = document.activeElement;
-    modal.hidden = false;
     $('.modal__panel', modal).scrollTop = 0;
-    requestAnimationFrame(() => modal.classList.add('is-open'));
-    lockScroll('help', true);
-    document.documentElement.classList.add('is-help'); // Swaggy no se asoma encima del texto
-    sound.play('open');
-    $('[data-help-close]', modal).focus({ preventScroll: true });
-  };
-
-  const close = () => {
-    if (modal.hidden) return;
-    modal.classList.remove('is-open');
-    lockScroll('help', false);
-    document.documentElement.classList.remove('is-help');
-    sound.play('close');
-    setTimeout(() => (modal.hidden = true), 350);
-    returnFocus?.focus?.({ preventScroll: true });
+    ui.open();
   };
 
   document.addEventListener('click', (event) => {
@@ -55,14 +45,6 @@ export function initHelp() {
     if (link) {
       event.preventDefault();
       open(link.dataset.help);
-      return;
     }
-    if (event.target === modal || event.target.closest('[data-help-close]')) close();
-  });
-
-  document.addEventListener('keydown', (event) => {
-    if (modal.hidden) return;
-    if (event.key === 'Escape') close();
-    else if (event.key === 'Tab') trapFocus(event, modal);
   });
 }
