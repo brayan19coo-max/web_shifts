@@ -22,10 +22,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Shift's — Rompiendo esquemas">
   <meta name="twitter:image" content="https://brayan19coo-max.github.io/web_shifts/assets/images/compartir-drop03.jpg?v=1">
-  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="assets/images/favicon.png" type="image/png" sizes="256x256">
-  <link rel="apple-touch-icon" href="assets/images/favicon.png">
-  <link rel="preload" as="image" href="assets/images/logo-sticker.svg">
+  <link rel="icon" href="assets/images/shift-xmas.svg" type="image/svg+xml">
+  
+  <link rel="apple-touch-icon" href="assets/images/shift-xmas.svg">
+  <link rel="preload" as="image" href="assets/images/shift-xmas.svg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -156,14 +156,30 @@ main .section .xwall span{rotate:-12deg}
 main .section .xwall .pine{rotate:2deg}
 .xwall span{display:block}
 @media(max-width:760px){main .noel{padding-bottom:77px;margin-bottom:-37px}}
+</style><style>
+#loader{isolation:isolate;overflow:hidden auto;background:radial-gradient(ellipse at 50% 40%,#ba1429,#7c061a 58%,#36000c)}
+#loader .xwall{opacity:.53;inset:-24% -26%}
+#loader .loader__inner{position:relative;isolation:isolate;align-self:safe center}
+#loader .loader__inner:before{content:"";position:absolute;inset:-16%;background:radial-gradient(ellipse,#56000df5 12%,#600012ba 48%,transparent 71%);z-index:-1;pointer-events:none}
+#loader .loader__logo{width:min(350px,68vw,45svh);filter:drop-shadow(0 10px 8px #35000a77)}
+#loader .loader__hint,#loader .loader__count{color:#fff6df;text-shadow:0 1px 4px #480212}
+#loader .loader__bar{background:#ffffff33;height:4px}
+#loader .loader__bar span{background:repeating-linear-gradient(-45deg,#fff6df 0 9px,#ff3d43 9px 18px)}
+#loader .loader__count:before,#loader .loader__count:after{content:"✦";display:inline-block;color:#ffd884;margin:0 14px}
+@media(prefers-reduced-motion:no-preference){#loader .loader__count:before,#loader .loader__count:after{animation:glintX 1.5s ease-in-out infinite alternate}}
+.header .header__logo img{height:clamp(45px,5vw,57px)}
+.manifesto__sign img{height:auto}
+@media(max-width:760px){#loader .xwall{inset:-22% -38%;opacity:.4}#loader .xtrim b:last-child{left:91%;height:16%}}
+@media(max-height:540px){#loader .loader__inner{gap:6px}#loader .loader__logo{width:26svh}#loader .loader__actions{margin:0;gap:5px}}
 </style></head>
 <body>
   <a class="skip-link" href="#tienda">Saltar a la tienda</a>
 
   <!-- ============ LOADER / ENTRADA ============ -->
   <div class="loader" id="loader" role="dialog" aria-modal="true" aria-label="Bienvenida">
+    <div class="xtrim" aria-hidden="true"><b style="--x:12%;--y:18%;--d:clamp(32px,5vw,82px)"></b><b style="--x:78%;--y:10%;--d:clamp(30px,4vw,68px)"></b><b style="--x:91%;--y:30%;--d:clamp(38px,6vw,95px)"></b></div>
     <div class="loader__inner">
-      <img class="loader__logo" src="assets/images/logo-sticker.svg" alt="Shift's">
+      <img class="loader__logo" src="assets/images/shift-xmas.svg" alt="Shift's">
       <p class="loader__count"><span data-loader-count>000</span>%</p>
       <div class="loader__bar"><span data-loader-bar></span></div>
       <div class="loader__actions" data-loader-actions>
@@ -178,7 +194,7 @@ main .section .xwall .pine{rotate:2deg}
 
   <!-- ============ HEADER ============ -->
   <header class="header" id="header">
-    <a href="#inicio" class="header__logo" data-sfx-hover="hover" aria-label="Shift's — inicio"><img src="assets/images/logo-sticker.svg" alt=""></a>
+    <a href="#inicio" class="header__logo" data-sfx-hover="hover" aria-label="Shift's — inicio"><img src="assets/images/shift-xmas.svg" alt=""></a>
 
     <nav class="header__nav" aria-label="Principal">
       <a href="#tienda" data-sfx-hover="hover">Tienda</a>
@@ -378,7 +394,7 @@ if(Date.now()>=Date.parse('2026-12-19T00:00:00-05:00')){
       </div>
       <div class="manifesto__sign" data-reveal>
         <span>Con cariño,</span>
-        <img src="assets/images/logo-sticker.svg" alt="Shift's." width="513" height="303" loading="lazy">
+        <img src="assets/images/shift-xmas.svg" alt="Shift's." width="513" height="380" loading="lazy">
       </div>
     </section>
 
@@ -426,7 +442,7 @@ if(Date.now()>=Date.parse('2026-12-19T00:00:00-05:00')){
         </ul>
       </div>
     </div>
-    <img class="footer__logo" src="assets/images/logo-sticker.svg" alt="" aria-hidden="true">
+    <img class="footer__logo" src="assets/images/shift-xmas.svg" alt="" aria-hidden="true">
     <div class="footer__bottom">
       <span>© <span data-year></span> <span data-brand-name>Shift's</span>. Todos los derechos reservados.</span>
       <a href="#inicio" data-sfx="whoosh" data-sfx-hover="hover">Volver arriba ↑</a>
@@ -468,7 +484,7 @@ if(Date.now()>=Date.parse('2026-12-19T00:00:00-05:00')){
     </div>
   </div>
 <script>
-for(const host of document.querySelectorAll('.noel,main .section,.lookbook__sticky,.footer')){
+for(const host of document.querySelectorAll('#loader,.noel,main .section,.lookbook__sticky,.footer')){
  const wall=document.createElement('div');
  wall.className='xwall';
  wall.setAttribute('aria-hidden','true');
