@@ -6,13 +6,17 @@
    la web vuelve sola al blanco y negro.
    ========================================================= */
 
-/* ---------- Paleta (solo 5 colores) ---------- */
+/* ---------- Paleta (solo 6 colores) ---------- */
 html.xmas {
   --x-deep: #3d0410;   /* vino oscuro: fondos */
   --x-red: #6a0a1b;    /* rojo: secciones */
   --x-bright: #c4202f; /* rojo vivo: brillos y detalles */
   --x-gold: #ffdf96;   /* dorado: destacados */
   --x-cream: #fff3dc;  /* crema: textos y botones */
+  --x-pine: #17533a;   /* verde pino: fondo de las fotos de las camisetas */
+
+  --photo-bg: var(--x-pine);
+  --photo-bg-hover: color-mix(in srgb, var(--x-pine) 85%, white);
 
   --bg: var(--x-deep);
   --bg-2: color-mix(in srgb, var(--x-red) 65%, var(--x-deep));
