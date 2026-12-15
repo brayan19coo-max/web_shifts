@@ -132,11 +132,12 @@ html:not(.xmas) .shift-garland { display: none; }
 }
 
 /* ---------- Lucecitas alrededor de las fotos de las prendas ----------
-   Guirnalda de cable negro con bombillos rojo, verde, azul y amarillo
-   (assets/images/navidad/luces-a.svg y luces-b.svg). Es un marco con
-   border-image: las esquinas quedan fijas y "round" repite el tramo del
-   medio para que cierre exacto en cada lado, mida lo que mida la foto.
-   En "a" brillan rojo y azul, en "b" verde y amarillo: al alternarlas titilan. */
+   Guirnalda de cable negro con bombillos rojo, verde, azul y amarillo.
+   Es una imagen fija del marco 4:5 (luces-a.webp y luces-b.webp) estirada al
+   tamaño de la foto: funciona igual en todos los navegadores, incluido el
+   Safari del iPhone, que no pintaba la versión con border-image + SVG.
+   En "a" brillan rojo y azul, en "b" verde y amarillo: al alternarlas titilan.
+   Se regeneran con tools/luces-navidad.py. */
 .xmas .card__media::before,
 .xmas .card__media::after {
   content: '';
@@ -144,11 +145,10 @@ html:not(.xmas) .shift-garland { display: none; }
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  border: 34px solid transparent;
-  border-image: url('../assets/images/navidad/luces-a.svg') 52 / 34px round;
+  background: url('../assets/images/navidad/luces-a.webp') center / 100% 100% no-repeat;
 }
 .xmas .card__media::after {
-  border-image-source: url('../assets/images/navidad/luces-b.svg');
+  background-image: url('../assets/images/navidad/luces-b.webp');
   opacity: 0;
 }
 .xmas .card__tag,
