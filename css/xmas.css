@@ -132,32 +132,42 @@ html:not(.xmas) .shift-garland { display: none; }
 }
 
 /* ---------- Lucecitas alrededor de las fotos de las prendas ----------
-   Guirnalda de cable negro con bombillos rojo, verde, azul y amarillo.
-   Es una imagen fija del marco 4:5 (luces-a.webp y luces-b.webp) estirada al
-   tamaño de la foto: funciona igual en todos los navegadores, incluido el
-   Safari del iPhone, que no pintaba la versión con border-image + SVG.
-   En "a" brillan rojo y azul, en "b" verde y amarillo: al alternarlas titilan.
+   Guirnalda de cable negro con bombillos rojo, verde, azul y amarillo,
+   siempre prendidos, con un resplandor que va y viene: primero brilla una
+   mitad de los bombillos y luego la otra, como luces de verdad titilando.
+   Tres capas (imágenes fijas del marco 4:5, se ven igual en todos los
+   navegadores, también en el Safari del iPhone):
+   - .card__lights: cable y bombillos (assets/images/navidad/luces-base.webp)
+   - ::before / ::after: resplandor de cada mitad (luces-brillo-a / -b.webp)
    Se regeneran con tools/luces-navidad.py. */
-.xmas .card__media::before,
-.xmas .card__media::after {
-  content: '';
+.card__lights { display: none; }
+.xmas .card__lights,
+.xmas .card__lights::before,
+.xmas .card__lights::after {
   position: absolute;
   inset: 0;
   z-index: 1;
+  display: block;
   pointer-events: none;
-  background: url('../assets/images/navidad/luces-a.webp') center / 100% 100% no-repeat;
+  background: url('../assets/images/navidad/luces-base.webp') center / 100% 100% no-repeat;
 }
-.xmas .card__media::after {
-  background-image: url('../assets/images/navidad/luces-b.webp');
-  opacity: 0;
+.xmas .card__lights::before,
+.xmas .card__lights::after {
+  content: '';
+  background-image: url('../assets/images/navidad/luces-brillo-a.webp');
+  /* el resplandor sube y baja suave, cada mitad a destiempo */
+  animation: x-twinkle 1.6s ease-in-out infinite alternate;
+}
+.xmas .card__lights::after {
+  background-image: url('../assets/images/navidad/luces-brillo-b.webp');
+  animation-delay: -1.6s;
+}
+@keyframes x-twinkle {
+  from { opacity: 0.1; }
+  to { opacity: 1; }
 }
 .xmas .card__tag,
 .xmas .card__quick { z-index: 3; }
-@media (prefers-reduced-motion: no-preference) {
-  .xmas .card__media::before { animation: x-blink 1.2s steps(1) infinite; }
-  .xmas .card__media::after { animation: x-blink 1.2s steps(1) -0.6s infinite; }
-}
-@keyframes x-blink { 0% { opacity: 1; } 50% { opacity: 0; } }
 
 /* ---------- Pantalla de entrada ---------- */
 .xmas #loader {

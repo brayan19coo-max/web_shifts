@@ -26,6 +26,7 @@ export function createProductCard(product, index = 0) {
         aria-label="Vista rápida: ${escapeHtml(product.name)}">
         <span class="card__visual">${productVisual(product, 0)}</span>
         <span class="card__glare" aria-hidden="true"></span>
+        <span class="card__lights" aria-hidden="true"></span>
         ${product.tag ? `<span class="card__tag">${escapeHtml(product.tag)}</span>` : ''}
         ${product.soldOut ? `<img class="card__stamp" src="assets/images/sold-out-sticker.svg" alt="" aria-hidden="true" style="${stickerSpot(product.id, 0)}">` : ''}
         <span class="card__quick" aria-hidden="true">${product.soldOut ? 'Ver detalles' : 'Vista rápida +'}</span>
