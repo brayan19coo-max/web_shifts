@@ -76,6 +76,10 @@ Para agregar una categoría nueva, añádela en `CATEGORIES` (el mismo archivo).
 
 **Agotados:** agrega `soldOut: true,` a un producto para mostrarlo con el sello "Sold out" (se ve, pero no se puede comprar), o `soldOutSizes: ['S', 'M'],` para agotar solo algunas tallas.
 
+## Sonido en el iPhone
+
+Safari del iPhone calla el audio de las páginas cuando el interruptor de silencio está puesto. `js/audio/audio-session.js` le dice a Safari que la web es reproducción (como un video) cuando el usuario activa el sonido, así suenan la música y los efectos igual que en el PC; El parche (`swaggy3d.html`) hace lo mismo. Si iOS pausa el audio (una llamada, bloquear la pantalla), se reactiva solo en el siguiente toque.
+
 ## Navidad y packs
 
 - **Temporada:** todo lo navideño (fondo rojo, mural de grafitis, esferas de SHIFT'S y Swaggy, logo con gorro y Swaggy con gorro en El parche) se ve hasta `XMAS.until` en `js/config.js`. Después (desde el 1 de enero) la web vuelve sola al blanco y negro, con el logo normal.

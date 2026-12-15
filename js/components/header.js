@@ -49,8 +49,8 @@ export function initHeader() {
   bus.on('sound:change', renderSound);
 
   sfxBtn.addEventListener('click', async () => {
+    sound.toggleSfx(); // primero el cambio (dentro del toque), luego se activa el audio
     await sound.unlock();
-    sound.toggleSfx();
     sound.play('click');
   });
   musicBtn.addEventListener('click', () => sound.toggleMusic());

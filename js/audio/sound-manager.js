@@ -3,6 +3,7 @@ import { isXmas } from '../core/season.js';
 import { RECIPES, startAmbientPad } from './synth.js';
 import { storage } from '../utils/storage.js';
 import { bus } from '../core/bus.js';
+import { setAudible } from './audio-session.js';
 
 /**
  * Gestor de sonido
@@ -10,6 +11,8 @@ import { bus } from '../core/bus.js';
  * - Carga los archivos definidos en config.js (o usa el sintetizador).
  * - Dos canales con volumen independiente: efectos (sfx) y música.
  * - Activa el audio tras la primera interacción (requisito del navegador).
+ * - En el iPhone suena aunque esté en silencio (audio-session.js) y se
+ *   reactiva solo si iOS lo pausa (llamada, bloqueo de pantalla, otra app).
  * - Sonidos declarativos en el HTML:
  *     data-sfx="click"          → suena al hacer clic
  *     data-sfx-hover="hover"    → suena al pasar el mouse
@@ -34,6 +37,21 @@ const state = {
 const gameVolume = () => (state.gameMusicOn && state.sfxOn ? AUDIO.gameMusicVolume ?? 0.55 : 0);
 
 const soundSettings = (name) => AUDIO.perSound?.[name] || {};
+const wantsSound = () => state.sfxOn || state.musicOn;
+
+/** iOS deja el audio en "suspended" o "interrupted" tras una llamada o al
+ *  bloquear la pantalla: en el siguiente toque o al volver lo reanudamos. */
+function keepAwake() {
+  const wake = () => {
+    if (ctx && ctx.state !== 'running' && wantsSound()) ctx.resume().catch(() => {});
+  };
+  ['pointerup', 'touchend', 'keydown'].forEach((type) =>
+    window.addEventListener(type, wake, { capture: true, passive: true }),
+  );
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) wake();
+  });
+}
 
 function ensureContext() {
   if (ctx) return ctx;
@@ -53,6 +71,7 @@ function ensureContext() {
   musicBus.connect(compressor);
 
   preload();
+  keepAwake();
   return ctx;
 }
 
@@ -95,8 +114,9 @@ function emitState() {
 export const sound = {
   /** Debe llamarse desde un gesto del usuario (clic/tecla). */
   async unlock() {
+    setAudible(wantsSound()); // antes de cualquier await: sigue dentro del toque
     if (!ensureContext()) return;
-    if (ctx.state === 'suspended') await ctx.resume();
+    if (ctx.state !== 'running') await ctx.resume().catch(() => {});
     if (state.musicOn) this.startMusic();
   },
 
@@ -132,6 +152,7 @@ export const sound = {
   setSfx(on) {
     state.sfxOn = on;
     storage.set('sfxOn', on);
+    setAudible(wantsSound());
     if (sfxBus) sfxBus.gain.setTargetAtTime(on ? AUDIO.sfxVolume : 0, ctx.currentTime, 0.05);
     if (gameBus) gameBus.gain.setTargetAtTime(gameVolume(), ctx.currentTime, 0.05);
     emitState();
@@ -172,6 +193,7 @@ export const sound = {
     if (!ensureContext() || stopAmbient) return;
     state.musicOn = true;
     storage.set('musicOn', true);
+    setAudible(true);
     emitState();
 
     const url = musicUrl();
@@ -200,6 +222,7 @@ export const sound = {
   stopMusic() {
     state.musicOn = false;
     storage.set('musicOn', false);
+    setAudible(wantsSound());
     stopAmbient?.();
     stopAmbient = null;
     emitState();
@@ -207,7 +230,10 @@ export const sound = {
 
   toggleMusic() {
     if (state.musicOn) this.stopMusic();
-    else this.unlock().then(() => this.startMusic());
+    else {
+      setAudible(true); // dentro del toque, antes de esperar al audio
+      this.unlock().then(() => this.startMusic());
+    }
   },
 
   /** Conecta los atributos data-sfx / data-sfx-hover de todo el documento. */
