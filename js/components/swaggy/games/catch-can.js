@@ -11,10 +11,24 @@ import { sound } from '../../../audio/sound-manager.js';
  *   - Lata dorada: +5
  *   - Lata negra con X roja: pierdes una vida (hay 3)
  * Cada vez caen más rápido. Devuelve { stop() }.
+ *
+ * El motor sirve para otras versiones (ver catch-gifts.js): un "tema"
+ * dice qué cae (spawn), cómo se dibuja (draw) y qué hay de fondo
+ * (background). Este archivo trae el tema de las latas.
  */
 const LIVES = 3;
 
-export function startCatchGame(canvas, { onScore, onLives, onEnd, music } = {}) {
+const CANS = {
+  spawn() {
+    const r = Math.random();
+    return r < 0.08 ? 'gold' : r < 0.3 ? 'bad' : 'can';
+  },
+  points: { gold: 5, can: 1 },
+  draw: drawCan,
+};
+
+export function startCatchGame(canvas, callbacks = {}, theme = CANS) {
+  const { onScore, onLives, onEnd, music } = callbacks;
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
 
   let W = 0;
@@ -61,8 +75,7 @@ export function startCatchGame(canvas, { onScore, onLives, onEnd, music } = {}) 
 
   // ---------- Latas ----------
   const spawn = () => {
-    const r = Math.random();
-    const type = r < 0.08 ? 'gold' : r < 0.3 ? 'bad' : 'can';
+    const type = theme.spawn();
     const w = Math.max(22, Math.min(34, W * 0.06));
     items.push({
       type,
@@ -73,48 +86,6 @@ export function startCatchGame(canvas, { onScore, onLives, onEnd, music } = {}) 
       rot: (Math.random() - 0.5) * 0.6,
       spin: (Math.random() - 0.5) * 2,
     });
-  };
-
-  const drawCan = ({ type, x, y, w, h, rot }) => {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(rot);
-    const body = type === 'gold' ? '#f2c14e' : type === 'bad' ? '#141414' : '#f4f4f4';
-    // cuerpo
-    ctx.fillStyle = body;
-    ctx.strokeStyle = type === 'bad' ? '#e3151a' : '#0a0a0a';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.roundRect(-w / 2, -h / 2 + h * 0.18, w, h * 0.82, w * 0.25);
-    ctx.fill();
-    ctx.stroke();
-    // franja
-    ctx.fillStyle = type === 'bad' ? '#e3151a' : type === 'gold' ? '#0a0a0a' : '#e3151a';
-    ctx.fillRect(-w / 2 + 2, -h / 2 + h * 0.45, w - 4, h * 0.14);
-    // tapa y boquilla
-    ctx.fillStyle = '#8a8a8a';
-    ctx.beginPath();
-    ctx.roundRect(-w * 0.35, -h / 2 + h * 0.04, w * 0.7, h * 0.16, 4);
-    ctx.fill();
-    ctx.fillStyle = '#0a0a0a';
-    ctx.fillRect(-w * 0.1, -h / 2 - h * 0.02, w * 0.2, h * 0.08);
-    // X roja en las malas
-    if (type === 'bad') {
-      ctx.strokeStyle = '#e3151a';
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.moveTo(-w * 0.3, h * 0.05);
-      ctx.lineTo(w * 0.3, h * 0.38);
-      ctx.moveTo(w * 0.3, h * 0.05);
-      ctx.lineTo(-w * 0.3, h * 0.38);
-      ctx.stroke();
-    }
-    // brillo en la dorada
-    if (type === 'gold') {
-      ctx.fillStyle = 'rgba(255,255,255,0.6)';
-      ctx.fillRect(-w * 0.3, -h * 0.2, w * 0.12, h * 0.5);
-    }
-    ctx.restore();
   };
 
   const setMood = (mood, ms = 500) => {
@@ -173,7 +144,7 @@ export function startCatchGame(canvas, { onScore, onLives, onEnd, music } = {}) 
           onLives?.(lives);
           if (lives <= 0) return end();
         } else {
-          score += it.type === 'gold' ? 5 : 1;
+          score += theme.points[it.type] ?? 1;
           music?.setLevel(1 + Math.min(2, Math.floor(score / 30)));
           setMood(it.type === 'gold' ? 'party' : 'happy', 400);
           sound.play(it.type === 'gold' ? 'success' : 'tick');
@@ -186,10 +157,11 @@ export function startCatchGame(canvas, { onScore, onLives, onEnd, music } = {}) 
 
     // ---------- Dibujo ----------
     ctx.clearRect(0, 0, W, H);
+    theme.background?.(ctx, W, H, dt, now);
     // piso
     ctx.fillStyle = 'rgba(255,255,255,0.06)';
     ctx.fillRect(0, H - 10, W, 10);
-    items.forEach(drawCan);
+    items.forEach((it) => theme.draw(ctx, it));
     const moving = Math.abs(player.vx || 0) > 40;
     const img =
       player.mood === 'annoyed' ? poseFrame('golpe', now / 1000, 10)
@@ -252,4 +224,47 @@ export function startCatchGame(canvas, { onScore, onLives, onEnd, music } = {}) 
   return {
     stop: cleanup,
   };
+}
+
+// ---------- Latas (tema por defecto) ----------
+function drawCan(ctx, { type, x, y, w, h, rot }) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(rot);
+  const body = type === 'gold' ? '#f2c14e' : type === 'bad' ? '#141414' : '#f4f4f4';
+  // cuerpo
+  ctx.fillStyle = body;
+  ctx.strokeStyle = type === 'bad' ? '#e3151a' : '#0a0a0a';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.roundRect(-w / 2, -h / 2 + h * 0.18, w, h * 0.82, w * 0.25);
+  ctx.fill();
+  ctx.stroke();
+  // franja
+  ctx.fillStyle = type === 'bad' ? '#e3151a' : type === 'gold' ? '#0a0a0a' : '#e3151a';
+  ctx.fillRect(-w / 2 + 2, -h / 2 + h * 0.45, w - 4, h * 0.14);
+  // tapa y boquilla
+  ctx.fillStyle = '#8a8a8a';
+  ctx.beginPath();
+  ctx.roundRect(-w * 0.35, -h / 2 + h * 0.04, w * 0.7, h * 0.16, 4);
+  ctx.fill();
+  ctx.fillStyle = '#0a0a0a';
+  ctx.fillRect(-w * 0.1, -h / 2 - h * 0.02, w * 0.2, h * 0.08);
+  // X roja en las malas
+  if (type === 'bad') {
+    ctx.strokeStyle = '#e3151a';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(-w * 0.3, h * 0.05);
+    ctx.lineTo(w * 0.3, h * 0.38);
+    ctx.moveTo(w * 0.3, h * 0.05);
+    ctx.lineTo(-w * 0.3, h * 0.38);
+    ctx.stroke();
+  }
+  // brillo en la dorada
+  if (type === 'gold') {
+    ctx.fillStyle = 'rgba(255,255,255,0.6)';
+    ctx.fillRect(-w * 0.3, -h * 0.2, w * 0.12, h * 0.5);
+  }
+  ctx.restore();
 }

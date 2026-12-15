@@ -34,11 +34,11 @@
 
   <link rel="stylesheet" href="css/base.css?v=d6955114">
   <link rel="stylesheet" href="css/layout.css?v=6f7146b4">
-  <link rel="stylesheet" href="css/components.css?v=a92227e3">
+  <link rel="stylesheet" href="css/components.css?v=fea98a57">
   <link rel="stylesheet" href="css/sections.css?v=65b5e4e5">
   <link rel="stylesheet" href="css/vault.css?v=2a14a7b3">
   <link rel="stylesheet" href="css/drop.css?v=bf738db8">
-  <link rel="stylesheet" href="css/swaggy.css?v=d2cfb012">
+  <link rel="stylesheet" href="css/swaggy.css?v=9d341d1b">
   <link rel="stylesheet" href="css/animations.css?v=0923005d">
 
   <script>
@@ -72,10 +72,13 @@
     "imports": {
       "./js/audio/sound-manager.js": "./js/audio/sound-manager.js?v=24d49e04",
       "./js/audio/synth.js": "./js/audio/synth.js?v=79dafbf0",
-      "./js/components/cart.js": "./js/components/cart.js?v=0dc920c2",
+      "./js/components/ask-gift.js": "./js/components/ask-gift.js?v=fe81bbd9",
+      "./js/components/cart-extras.js": "./js/components/cart-extras.js?v=61ae7ac8",
+      "./js/components/cart.js": "./js/components/cart.js?v=46e8832a",
       "./js/components/crew.js": "./js/components/crew.js?v=964c9a34",
       "./js/components/cursor.js": "./js/components/cursor.js?v=d15bbcf9",
       "./js/components/drop-lock.js": "./js/components/drop-lock.js?v=5812ef43",
+      "./js/components/fireworks.js": "./js/components/fireworks.js?v=de6240b7",
       "./js/components/header.js": "./js/components/header.js?v=40fb4220",
       "./js/components/help.js": "./js/components/help.js?v=7b7205c8",
       "./js/components/hero.js": "./js/components/hero.js?v=bd91903b",
@@ -87,22 +90,24 @@
       "./js/components/manifesto.js": "./js/components/manifesto.js?v=b0ba1172",
       "./js/components/marquee.js": "./js/components/marquee.js?v=5ca6294c",
       "./js/components/modal.js": "./js/components/modal.js?v=ddd86c30",
-      "./js/components/pack-builder.js": "./js/components/pack-builder.js?v=76a973a5",
-      "./js/components/pack-hero.js": "./js/components/pack-hero.js?v=66940cc7",
+      "./js/components/new-year.js": "./js/components/new-year.js?v=c26a4e35",
+      "./js/components/pack-builder.js": "./js/components/pack-builder.js?v=5e5db839",
+      "./js/components/pack-hero.js": "./js/components/pack-hero.js?v=86c105e5",
       "./js/components/price-tag.js": "./js/components/price-tag.js?v=7a386fa3",
       "./js/components/product-art.js": "./js/components/product-art.js?v=f1c7eda1",
       "./js/components/product-card.js": "./js/components/product-card.js?v=d8bf34ce",
       "./js/components/product-grid.js": "./js/components/product-grid.js?v=92202891",
-      "./js/components/quick-view.js": "./js/components/quick-view.js?v=f666712c",
+      "./js/components/quick-view.js": "./js/components/quick-view.js?v=799b7b63",
       "./js/components/reveal.js": "./js/components/reveal.js?v=1d3f83fc",
       "./js/components/scanner.js": "./js/components/scanner.js?v=6dc08339",
       "./js/components/swaggy/art.js": "./js/components/swaggy/art.js?v=f1ceb202",
       "./js/components/swaggy/closet.js": "./js/components/swaggy/closet.js?v=d0e59b49",
-      "./js/components/swaggy/games/catch-can.js": "./js/components/swaggy/games/catch-can.js?v=cc91ceaf",
+      "./js/components/swaggy/games/catch-can.js": "./js/components/swaggy/games/catch-can.js?v=4494fe29",
+      "./js/components/swaggy/games/catch-gifts.js": "./js/components/swaggy/games/catch-gifts.js?v=08fa6e09",
       "./js/components/swaggy/games/combo.js": "./js/components/swaggy/games/combo.js?v=278a5035",
       "./js/components/swaggy/games/flap.js": "./js/components/swaggy/games/flap.js?v=18fb5d02",
       "./js/components/swaggy/games/guard.js": "./js/components/swaggy/games/guard.js?v=67db2a75",
-      "./js/components/swaggy/games/index.js": "./js/components/swaggy/games/index.js?v=6154c049",
+      "./js/components/swaggy/games/index.js": "./js/components/swaggy/games/index.js?v=2c671205",
       "./js/components/swaggy/games/kit.js": "./js/components/swaggy/games/kit.js?v=07d3d38e",
       "./js/components/swaggy/games/music.js": "./js/components/swaggy/games/music.js?v=1470790a",
       "./js/components/swaggy/games/pixel.js": "./js/components/swaggy/games/pixel.js?v=3ff833e8",
@@ -115,35 +120,39 @@
       "./js/components/swaggy/moves.js": "./js/components/swaggy/moves.js?v=a8622f8e",
       "./js/components/swaggy/phrases.js": "./js/components/swaggy/phrases.js?v=59de8cb3",
       "./js/components/swaggy/roam.js": "./js/components/swaggy/roam.js?v=2a28fc4e",
-      "./js/components/swaggy/spot.js": "./js/components/swaggy/spot.js?v=52fe1eec",
+      "./js/components/swaggy/spot.js": "./js/components/swaggy/spot.js?v=64528b9d",
       "./js/components/swaggy/sw3d.js": "./js/components/swaggy/sw3d.js?v=f1fce1e8",
       "./js/components/toast.js": "./js/components/toast.js?v=f55399e9",
       "./js/components/vault.js": "./js/components/vault.js?v=6025be6c",
       "./js/components/xmas.js": "./js/components/xmas.js?v=29883549",
       "./js/components/xray.js": "./js/components/xray.js?v=ec514a82",
-      "./js/config.js": "./js/config.js?v=c7c4accf",
+      "./js/config.js": "./js/config.js?v=df0d86d8",
       "./js/core/bus.js": "./js/core/bus.js?v=5e70cdf0",
       "./js/core/cart-store.js": "./js/core/cart-store.js?v=2856b6bd",
+      "./js/core/checkout-store.js": "./js/core/checkout-store.js?v=6120160d",
       "./js/core/drop-state.js": "./js/core/drop-state.js?v=7890fa81",
-      "./js/core/season.js": "./js/core/season.js?v=3a1356bf",
+      "./js/core/season.js": "./js/core/season.js?v=c4ade778",
       "./js/core/store.js": "./js/core/store.js?v=3f80d2ec",
+      "./js/data/coupons.js": "./js/data/coupons.js?v=de91f334",
       "./js/data/lookbook.js": "./js/data/lookbook.js?v=6f599063",
       "./js/data/packs.js": "./js/data/packs.js?v=ba986aa8",
       "./js/data/products.js": "./js/data/products.js?v=15e4f152",
       "./js/data/xray-items.js": "./js/data/xray-items.js?v=8337c572",
-      "./js/main.js": "./js/main.js?v=5c8aca76",
+      "./js/main.js": "./js/main.js?v=c8d6a86b",
+      "./js/utils/countdown.js": "./js/utils/countdown.js?v=1c511eca",
       "./js/utils/dom.js": "./js/utils/dom.js?v=9f430828",
       "./js/utils/format.js": "./js/utils/format.js?v=1576479a",
       "./js/utils/perf.js": "./js/utils/perf.js?v=efbe3769",
       "./js/utils/sha256.js": "./js/utils/sha256.js?v=eef59daa",
+      "./js/utils/share.js": "./js/utils/share.js?v=fa63f9e9",
       "./js/utils/storage.js": "./js/utils/storage.js?v=d7949e69"
     }
   }
   </script>
   <!-- importmap:end -->
-  <script type="module" src="js/main.js?v=5c8aca76"></script>
+  <script type="module" src="js/main.js?v=c8d6a86b"></script>
   <link rel="stylesheet" href="css/pack.css?v=dc50298c">
-  <link rel="stylesheet" href="css/xmas.css?v=be5f042f">
+  <link rel="stylesheet" href="css/xmas.css?v=ce41361f">
 </head>
 <body>
   <a class="skip-link" href="#tienda">Saltar a la tienda</a>
@@ -213,6 +222,7 @@
         <div class="price-x" data-pack-price></div>
         <p class="pack-clock" data-pack-clock aria-label="Tiempo para que se acabe el pack" hidden></p>
         <a href="#tienda" data-pack-cta data-sfx="click" data-sfx-hover="hover">Ver colección ↓</a>
+        <button type="button" class="noel__ask" data-ask-gift data-sfx="click" hidden>🎁 Pídeselo a alguien</button>
         <p class="terms-x" data-pack-terms><span data-pack-ends></span><br>Pide hoy y confirma si llega antes de Navidad según tu ciudad.</p>
       </article>
       <div class="gifts">
@@ -374,7 +384,10 @@
       <div class="shipping" data-cart-shipping></div>
       <ul class="drawer__lines" data-cart-lines></ul>
       <div class="drawer__foot">
+        <div class="cart-extras" data-cart-extras></div>
         <div class="drawer__total"><span>Subtotal</span><strong data-cart-subtotal>$0</strong></div>
+        <div class="drawer__total drawer__total--discount" data-cart-discount-row hidden><span data-cart-discount-label>Descuento</span><strong data-cart-discount>−$0</strong></div>
+        <div class="drawer__total drawer__total--grand" data-cart-total-row hidden><span>Total</span><strong data-cart-total>$0</strong></div>
         <p class="drawer__note">Impuestos incluidos. Envío calculado al confirmar.</p>
         <button type="button" class="btn btn--accent btn--block" data-cart-checkout data-sfx-hover="hover">
           <span>Finalizar compra</span><span class="btn__arrow">→</span>

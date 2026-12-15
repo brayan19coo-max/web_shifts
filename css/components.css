@@ -969,6 +969,60 @@ html.cursor-visible .cursor-ring {
   font-size: 18px;
 }
 
+/* "Pídeselo a alguien" (ask-gift.js): botón de texto debajo del principal */
+.qv__ask,
+.pack__ask,
+.noel__ask {
+  justify-self: center;
+  padding: 8px 4px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: inherit;
+}
+.noel__ask[hidden] { display: none; }
+.qv__ask { display: block; margin: 10px auto 0; }
+
+/* Regalo y código de descuento (cart-extras.js) */
+.cart-extras {
+  display: grid;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--line);
+}
+.gift-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.gift-check input { width: 18px; height: 18px; accent-color: var(--accent); }
+.gift-note { display: grid; gap: 4px; }
+.gift-note[hidden], .coupon[hidden], .coupon__on[hidden] { display: none; }
+.gift-note textarea,
+.coupon input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--fg);
+  background: var(--bg-3);
+  resize: vertical;
+}
+.gift-note small { justify-self: end; font-size: 11px; color: var(--muted); }
+.coupon { display: flex; gap: 8px; }
+.coupon input { text-transform: uppercase; }
+.coupon .btn { flex: none; padding: 10px 16px; }
+.coupon__on { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 13px; }
+.coupon__on small { flex-basis: 100%; color: var(--muted); }
+.coupon__remove { margin-left: auto; font-size: 12px; text-decoration: underline; color: var(--muted); }
+.drawer__total--discount { font-size: 15px; color: var(--muted); }
+.drawer__total--grand { font-size: 20px; }
+
 .drawer__note {
   color: var(--muted);
   font-size: 12px;

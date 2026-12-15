@@ -91,7 +91,8 @@ export function initQuickView() {
           </div>
           <button type="button" class="btn btn--accent btn--block" data-qv-add data-sfx-hover="hover">
             <span>Agregar al carrito</span><span class="btn__arrow">→</span>
-          </button>`}
+          </button>
+          <button type="button" class="qv__ask" data-ask-gift data-product-id="${escapeHtml(product.id)}" data-sfx="click">🎁 Pídesela a alguien</button>`}
         </div>
       </div>`;
     renderVisual();
