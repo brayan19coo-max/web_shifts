@@ -136,13 +136,12 @@ html:not(.xmas) .shift-garland { display: none; }
 }
 
 /* ---------- Lucecitas alrededor de las fotos de las prendas ----------
-   Guirnalda de cable negro con bombillos rojo, verde, azul y amarillo,
-   siempre prendidos, con un resplandor que va y viene: primero brilla una
-   mitad de los bombillos y luego la otra, como luces de verdad titilando.
-   Tres capas (imágenes fijas del marco 4:5, se ven igual en todos los
-   navegadores, también en el Safari del iPhone):
-   - .card__lights: cable y bombillos (assets/images/navidad/luces-base.webp)
-   - ::before / ::after: resplandor de cada mitad (luces-brillo-a / -b.webp)
+   Guirnalda de cable negro con bombillos rojo, verde, azul y amarillo que
+   se prenden y se apagan: una mitad prende mientras la otra apaga, como
+   las luces de verdad. Tres capas (imágenes fijas del marco 4:5, se ven
+   igual en todos los navegadores, también en el Safari del iPhone):
+   - .card__lights: cable y bombillos apagados (assets/images/navidad/luces-base.webp)
+   - ::before / ::after: cada mitad prendida con su resplandor (luces-brillo-a / -b.webp)
    Se regeneran con tools/luces-navidad.py. */
 .card__lights { display: none; }
 .xmas .card__lights,
@@ -159,16 +158,22 @@ html:not(.xmas) .shift-garland { display: none; }
 .xmas .card__lights::after {
   content: '';
   background-image: url('../assets/images/navidad/luces-brillo-a.webp');
-  /* el resplandor sube y baja suave, cada mitad a destiempo */
-  animation: x-twinkle 1.6s ease-in-out infinite alternate;
+  animation: x-blink 1.4s linear infinite;
 }
 .xmas .card__lights::after {
   background-image: url('../assets/images/navidad/luces-brillo-b.webp');
-  animation-delay: -1.6s;
+  animation-delay: -0.7s; /* a destiempo: prende cuando la otra mitad apaga */
 }
-@keyframes x-twinkle {
-  from { opacity: 0.1; }
-  to { opacity: 1; }
+/* prendida un rato, apagado rápido, apagada un rato, prendido rápido */
+@keyframes x-blink {
+  0%, 42% { opacity: 1; }
+  50%, 92% { opacity: 0; }
+  100% { opacity: 1; }
+}
+/* quien pide menos movimiento las ve prendidas, sin parpadear */
+@media (prefers-reduced-motion: reduce) {
+  .xmas .card__lights::before,
+  .xmas .card__lights::after { animation: none; }
 }
 .xmas .card__tag,
 .xmas .card__quick { z-index: 3; }
