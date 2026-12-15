@@ -93,6 +93,8 @@ export const DROP = {
  *   de dominio público, compuesto con tools/musica-navidad.py).
  * - logo: el logo con gorro. El index.html ya lo trae puesto; fuera de
  *   temporada se cambia solo por BRAND.logoSticker.
+ * - newYearFrom: desde cuándo la portada cambia a la cuenta regresiva de
+ *   Año Nuevo (con fuegos artificiales) hasta XMAS.until.
  * - packId: el pack que se destaca en la portada (ver js/data/packs.js).
  *   Cuando el pack se acaba, la portada pasa a "Ver colección".
  *
@@ -102,6 +104,7 @@ export const DROP = {
  */
 export const XMAS = {
   until: '2027-01-01T00:00:00-05:00', // el 1 de enero vuelve el blanco y negro
+  newYearFrom: '2026-12-26T00:00:00-05:00', // desde aquí la portada es la cuenta regresiva al año nuevo con fuegos artificiales
   logo: 'assets/images/shifts-4x.svg', // logo con gorro (reemplaza a BRAND.logoSticker en temporada)
   music: 'assets/sounds/navidad.mp3?v=932fa3fa', // villancico del botón Música (tools/musica-navidad.py)
   packId: 'xmas-bonnie-clyde',

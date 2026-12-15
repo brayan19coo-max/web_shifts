@@ -16,8 +16,35 @@
  * - music: estilo de la música ('calle' | 'rapido' | 'tension' | 'manual'),
  *   ver music.js. El juego recibe `music` y puede subirle el nivel.
  * - soon: true para mostrarlo como "Próximamente".
+ * - season: 'xmas' si el juego solo sale en temporada navideña.
+ * - prize: { minScore, coupon } premio por puntaje: al llegar a minScore se
+ *   muestra el código (de js/data/coupons.js) y se puede aplicar al carrito.
  */
+import { isXmas } from '../../../core/season.js';
+
+const SEASONS = { xmas: isXmas };
+
 export const GAMES = [
+  {
+    id: 'regalos',
+    season: 'xmas',
+    music: 'calle',
+    name: 'Atrapa los regalos',
+    icon: '🎁',
+    kind: 'canvas',
+    prize: { minScore: 40, coupon: 'SWAGGY10' },
+    load: () => import('./catch-gifts.js').then((m) => m.startGiftsGame),
+    controls: {
+      mouse: 'Mueve el mouse (o usa ← →) para mover a Swaggy.',
+      touch: 'Arrastra el dedo para mover a Swaggy.',
+    },
+    rules: [
+      ['rule-icon', '🎁 Regalo: +1'],
+      ['rule-icon', '✨ Regalo dorado: +5'],
+      ['rule-icon', '🪨 Carbón: pierdes una vida'],
+      ['rule-icon', '🏆 Llega a 40 y ganas 10 % de descuento'],
+    ],
+  },
   {
     id: 'flap',
     music: 'rapido',
@@ -166,6 +193,9 @@ export const GAMES = [
     ],
   },
 ];
+
+/** Los juegos que se pueden jugar hoy (los de temporada solo en su fecha). */
+export const availableGames = () => GAMES.filter((g) => !g.season || SEASONS[g.season]?.());
 
 /** Trae (una sola vez) la función start de un juego. */
 const loaded = new Map();

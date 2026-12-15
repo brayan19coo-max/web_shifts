@@ -1,7 +1,8 @@
 import { $, escapeHtml, lockScroll, trapFocus } from '../utils/dom.js';
 import { formatPrice } from '../utils/format.js';
 import { BRAND } from '../config.js';
-import { cartStore, changeQty, removeItem, clearCart, getLines, getTotals, unitPrice } from '../core/cart-store.js';
+import { cartStore, changeQty, removeItem, clearCart, getLines, unitPrice } from '../core/cart-store.js';
+import { checkoutStore, orderSummary, resetGift } from '../core/checkout-store.js';
 import { productVisual } from './product-art.js';
 import { sound } from '../audio/sound-manager.js';
 import { bus } from '../core/bus.js';
@@ -15,13 +16,22 @@ export function initCart() {
   const shipping = $('[data-cart-shipping]', drawer);
   const checkout = $('[data-cart-checkout]', drawer);
   const title = $('[data-cart-title]', drawer);
+  const discountRow = $('[data-cart-discount-row]', drawer);
+  const totalRow = $('[data-cart-total-row]', drawer);
   let returnFocus = null;
 
-  const render = (items) => {
+  const render = (items = cartStore.get().items) => {
     const lines = getLines(items);
-    const totals = getTotals(items);
+    const totals = orderSummary(items);
     title.textContent = `Carrito (${totals.count})`;
     subtotal.textContent = formatPrice(totals.subtotal);
+    // con cupón: se ve el descuento y el total final
+    discountRow.hidden = totalRow.hidden = !totals.discount;
+    if (totals.discount) {
+      $('[data-cart-discount-label]', drawer).textContent = `Descuento ${totals.coupon.code} (${totals.coupon.percent} %)`;
+      $('[data-cart-discount]', drawer).textContent = `−${formatPrice(totals.discount)}`;
+      $('[data-cart-total]', drawer).textContent = formatPrice(totals.total);
+    }
     checkout.disabled = lines.length === 0;
 
     if (BRAND.freeShippingFrom > 0) {
@@ -106,13 +116,12 @@ export function initCart() {
   checkout.addEventListener('click', () => {
     const lines = getLines();
     if (!lines.length) return;
-    const { subtotal: total } = getTotals();
-
     if (BRAND.whatsapp) {
       const text = [
         `Hola ${BRAND.name}, quiero hacer este pedido:`,
         ...lines.map(orderText),
-        `Total: ${formatPrice(total)}`,
+        ...totalsText(orderSummary()),
+        ...giftText(checkoutStore.get()),
         '',
         // el cliente los llena en WhatsApp antes de enviar
         'Mis datos para el envío:',
@@ -128,6 +137,7 @@ export function initCart() {
     celebrate();
     bus.emit('cart:checkout');
     clearCart();
+    resetGift();
     close();
   });
 
@@ -141,8 +151,9 @@ export function initCart() {
   bus.on('cart:close', close);
   bus.on('cart:fly', flyToCart);
 
-  render(cartStore.get().items);
+  render();
   cartStore.subscribe((state) => render(state.items));
+  checkoutStore.subscribe(() => render()); // el cupón cambia el total
 }
 
 // ---------- Cómo se ve y se escribe cada línea (prenda o pack) ----------
@@ -160,6 +171,18 @@ function lineMeta(line) {
   return `<ul class="line__parts">${line.parts
     .map((part) => `<li>${escapeHtml(part.product.name)} · ${escapeHtml(part.color)} · ${escapeHtml(part.size)}</li>`)
     .join('')}</ul>`;
+}
+
+/** Totales del pedido para WhatsApp (con el cupón, si hay). */
+function totalsText({ subtotal, coupon, discount, total }) {
+  if (!discount) return [`Total: ${formatPrice(total)}`];
+  return [`Subtotal: ${formatPrice(subtotal)}`, `Descuento ${coupon.code} (${coupon.percent} %): −${formatPrice(discount)}`, `Total: ${formatPrice(total)}`];
+}
+
+/** Si es un regalo, va avisado con el mensaje para la tarjeta. */
+function giftText({ gift, note }) {
+  if (!gift) return [];
+  return ['', '🎁 Es un regalo', ...(note.trim() ? [`Mensaje para la tarjeta: "${note.trim()}"`] : [])];
 }
 
 /** Línea del pedido para WhatsApp. */

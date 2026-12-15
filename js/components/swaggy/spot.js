@@ -5,7 +5,9 @@ import { sound } from '../../audio/sound-manager.js';
 import { talk } from './art.js';
 import { swaggy3d, mountSwaggy3d, preloadSwaggy3d, ACTION_TIME } from './sw3d.js';
 import { LITE, setCovered, whenSiteIdle } from '../../utils/perf.js';
-import { GAMES, loadGame } from './games/index.js';
+import { availableGames, loadGame } from './games/index.js';
+import { findCoupon } from '../../data/coupons.js';
+import { bus } from '../../core/bus.js';
 import { createMusic } from './games/music.js';
 import { merged, seasonal, rare } from './phrases.js';
 import { openCloset, countVisitDay } from './closet.js';
@@ -175,7 +177,7 @@ export function initSwaggy() {
             ${use3d ? '<button type="button" class="icon-btn arcade__close" data-arcade-close aria-label="Cerrar el arcade">✕</button>' : ''}
             <p class="arcade__title">Arcade</p>
             <ul class="arcade__list">
-              ${GAMES.map(
+              ${availableGames().map(
                 (g) => g.soon
                   ? `<li class="arcade__game is-soon"><span class="arcade__icon" aria-hidden="true">${g.icon}</span><span class="arcade__info"><strong>${escapeHtml(g.name)}</strong><small>Próximamente</small></span></li>`
                   : `<li>
@@ -499,7 +501,7 @@ export function initSwaggy() {
       view.hidden = true;
       home.hidden = false;
       overlay.classList.remove('is-playing');
-      GAMES.forEach((g) => {
+      availableGames().forEach((g) => {
         const best = overlay.querySelector(`[data-best="${g.id}"]`);
         if (best) best.textContent = data.best?.[g.id] || 0;
       });
@@ -555,9 +557,10 @@ export function initSwaggy() {
       // Swaggy reacciona en la calle 3D (lo ves al volver)
       tell3d({ type: 'swaggy:result', game: id, score, record });
       sound.play(record ? 'unlock' : 'close');
-      const p = SWAGGY.prize;
+      const p = current.prize || SWAGGY.prize;
       const prize = p && (!p.game || p.game === id) && score >= p.minScore ? p : null;
-      const claim = prize && BRAND.whatsapp
+      const coupon = prize?.coupon ? findCoupon(prize.coupon) : null;
+      const claim = prize && !coupon && BRAND.whatsapp
         ? `https://wa.me/${BRAND.whatsapp}?text=${encodeURIComponent(
             `¡Hola ${BRAND.name}! Swaggy me dio un premio en "${current.name}": hice ${score} puntos 🦦`,
           )}`
@@ -567,7 +570,10 @@ export function initSwaggy() {
         <p class="game__name">${score} puntos</p>
         <p class="game__msg">${escapeHtml(pick(record ? phrases.record : phrases.gameOver))}</p>
         <p class="game__best">Tu récord: <b>${Math.max(score, prev)}</b></p>
-        ${prize ? `<div class="game__prize"><p>🎁 Ganaste: <strong>${escapeHtml(prize.text)}</strong></p>
+        ${coupon ? `<div class="game__prize"><p>🎁 ¡Ganaste ${coupon.percent} % de descuento!</p>
+          <p class="game__code">${escapeHtml(coupon.code)}</p>
+          <button type="button" class="btn btn--crew" data-game-coupon="${escapeHtml(coupon.code)}"><span>Usarlo en mi carrito</span><span class="btn__arrow">→</span></button></div>` : ''}
+        ${prize && !coupon ? `<div class="game__prize"><p>🎁 Ganaste: <strong>${escapeHtml(prize.text)}</strong></p>
           ${claim ? `<a class="btn btn--crew" href="${claim}" target="_blank" rel="noopener"><span>Reclamar por WhatsApp</span><span class="btn__arrow">→</span></a>` : ''}</div>` : ''}
         <div class="game__actions">
           <button type="button" class="btn btn--accent" data-game-again><span>Jugar de nuevo</span></button>
@@ -605,7 +611,7 @@ export function initSwaggy() {
 
     overlay.querySelector('.arcade').addEventListener('click', (event) => {
       const btn = event.target.closest('[data-game]');
-      const g = btn && GAMES.find((x) => x.id === btn.dataset.game);
+      const g = btn && availableGames().find((x) => x.id === btn.dataset.game);
       if (g) openGame(g);
     });
     intro.addEventListener('click', (event) => {
@@ -614,6 +620,14 @@ export function initSwaggy() {
     over.addEventListener('click', (event) => {
       if (event.target.closest('[data-game-again]')) play();
       if (event.target.closest('[data-game-home]')) showHome();
+      const prize = event.target.closest('[data-game-coupon]');
+      if (prize) {
+        bus.emit('coupon:apply', { code: prize.dataset.gameCoupon });
+        prize.disabled = true;
+        prize.querySelector('span').textContent = 'Listo, ya está en tu carrito ✓';
+        prize.querySelector('.btn__arrow')?.remove();
+        sound.play('success');
+      }
     });
     overlay.querySelector('[data-game-exit]').addEventListener('click', showHome);
     const musicBtn = overlay.querySelector('[data-game-music]');

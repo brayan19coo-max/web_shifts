@@ -474,6 +474,15 @@ html.is-entered .swaggy-launcher.is-hidden {
   border-radius: 14px;
 }
 
+.game__code {
+  padding: 6px 14px;
+  border: 2px solid currentColor;
+  border-radius: 10px;
+  font: 400 clamp(26px, 5vw, 34px) / 1 var(--font-display);
+  letter-spacing: 0.08em;
+  user-select: all;
+}
+
 .game__actions {
   display: flex;
   flex-wrap: wrap;

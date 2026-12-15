@@ -120,6 +120,21 @@ html:not(.xmas) .shift-garland { display: none; }
   to { opacity: 1; scale: 1.04; rotate: 4deg; }
 }
 
+/* ---------- Año Nuevo (new-year.js) ---------- */
+.fireworks {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.noel.is-newyear h1 em {
+  font-family: var(--font-display);
+  font-size: 1em;
+  color: var(--x-gold, var(--accent));
+}
+
 /* ---------- Lucecitas alrededor de las fotos de las prendas ----------
    Guirnalda de cable negro con bombillos rojo, verde, azul y amarillo,
    siempre prendidos, con un resplandor que va y viene: primero brilla una
@@ -275,6 +290,7 @@ html:not(.xmas) .shift-garland { display: none; }
 .noel p + [data-pack-cta] { margin-top: 28px; }
 .noel [data-pack-cta]:hover { background: var(--x-gold, var(--fg)); }
 .noel .terms-x { max-width: 400px; margin-top: 14px; font: 14px / 1.5 var(--font-body); }
+.noel .noel__ask { margin-left: 14px; }
 
 .gifts { position: relative; width: 100%; aspect-ratio: 1.15; }
 .gifts img {
@@ -316,4 +332,5 @@ html:not(.xmas) .shift-garland { display: none; }
   .noel .pack-clock { order: 3; justify-content: center; margin: 0 auto 18px; }
   .noel [data-pack-cta] { order: 4; }
   .noel .terms-x { order: 5; margin-inline: auto; font-size: 13px; }
+  .noel .noel__ask { order: 4; margin: 4px auto 0; }
 }

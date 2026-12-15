@@ -83,6 +83,7 @@ export function initPackBuilder() {
         <button type="button" class="btn btn--accent btn--block" data-pack-add data-sfx-hover="hover">
           <span>Agregar pack al carrito</span><span class="btn__arrow">→</span>
         </button>
+        <button type="button" class="pack__ask" data-ask-gift data-pack-id="${escapeHtml(pack.id)}" data-sfx="click">🎁 Pídeselo a alguien</button>
       </footer>`;
     products.forEach((_, i) => renderPart(i));
   };
