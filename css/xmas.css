@@ -102,17 +102,6 @@ html:not(.xmas) .xwall { display: none; }
 }
 html:not(.xmas) .shift-garland { display: none; }
 
-/* En la portada se abren a los lados para no tapar el texto */
-.noel .shift-garland {
-  --size: min(8.2vw, 7.5svh, 72px);
-  top: var(--header-h, 72px);
-  width: 94%;
-  justify-content: start;
-  gap: clamp(8px, 2.4vw, 52px);
-}
-.noel .shift-garland i:nth-child(2) { scale: 1.1; }
-.noel .shift-garland i:nth-child(3n) { scale: 0.88; transform-origin: top; }
-.noel .shift-garland i:nth-child(4) { margin-left: auto; }
 
 @media (prefers-reduced-motion: no-preference) {
   /* se mecen despacio, cada una a su ritmo (--speed lo pone xmas.js) */
@@ -208,7 +197,7 @@ html:not(.xmas) .shift-garland { display: none; }
   align-items: center;
   min-height: 92svh;
   margin-bottom: calc(-52px - 2vw);
-  padding: calc(var(--header-h, 72px) + min(15.6vw, 14.3svh, 137px) + 10px) 6vw calc(60px + 2vw);
+  padding: calc(var(--header-h, 72px) + 40px) 6vw calc(60px + 2vw);
   color: var(--x-cream, var(--fg));
   background: var(--bg-2);
 }
@@ -314,12 +303,11 @@ html:not(.xmas) .shift-garland { display: none; }
     flex-direction: column;
     justify-content: center;
     margin-bottom: -37px;
-    padding: calc(var(--header-h, 72px) + 19vw + 8px) 4vw 77px;
+    padding: calc(var(--header-h, 72px) + 28px) 4vw 77px;
     text-align: center;
   }
   .xmas .noel { background: radial-gradient(ellipse at center, var(--x-bright), var(--x-red) 70%, var(--x-deep)); }
   .xmas .noel::before { background: linear-gradient(color-mix(in srgb, var(--x-deep) 40%, transparent), transparent, color-mix(in srgb, var(--x-deep) 53%, transparent)); }
-  .noel .shift-garland { --size: 9.6vw; gap: 2vw; width: 95%; }
   .noel article { display: contents; }
   .noel h1 { margin: 12px 0; font-size: 10.8vw; }
   .noel h1 br { display: none; }
