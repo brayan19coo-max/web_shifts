@@ -1,6 +1,6 @@
 # Uso: python3 tools/luces-navidad.py assets/images/navidad
-# Genera luces-base.svg (cable y bombillos prendidos) y luces-brillo-a.svg / luces-brillo-b.svg
-# (solo el resplandor de cada mitad de los bombillos). La web usa los .webp del mismo nombre:
+# Genera luces-base.svg (cable y bombillos apagados) y luces-brillo-a.svg / luces-brillo-b.svg
+# (cada mitad de los bombillos prendida, con su resplandor). La web usa los .webp del mismo nombre:
 # el marco 4:5 ya armado (400x500 a 2x, con un borde de 34 px), sacado de estos SVG
 # con el navegador, porque el Safari del iPhone no pintaba el SVG como border-image.
 # Genera las guirnaldas de luces (estilo de la guía: cable negro ondulado y bombillos
@@ -16,16 +16,18 @@ EDGE = [('r','a'),('g','b'),('b','a'),('y','b')]   # bombillos de cada tramo: co
 CORNER = ('y','a')
 def wire_y(x): return W0 + A*math.sin(2*math.pi*(x - C)/104)
 def bulb(x, y, ang, col, mode, gid):
-    # mode: 'base' = bombillo prendido sin resplandor; 'halo' = solo el resplandor (y un centro
-    # más claro) de los bombillos de ese grupo; los demás no se dibujan
+    # mode: 'base' = socket y bombillo APAGADO (vidrio oscuro); 'a' / 'b' = el mismo bombillo
+    # PRENDIDO con su resplandor, solo para los de ese grupo. La web alterna 'a' y 'b' encima
+    # de la base: se prende una mitad mientras la otra se apaga, como luces de verdad.
     g = f'<g transform="translate({x:.1f} {y:.1f}) rotate({ang:.1f})">'
     if mode == 'base':
         g += '<rect x="-3" y="-1" width="6" height="6" rx="1.2" fill="#141414"/>'
-        g += f'<circle cy="13" r="8" fill="url(#{col}L)"/>'
-        g += '<ellipse cx="-2.6" cy="10" rx="2.2" ry="1.6" fill="#fff" opacity="0.85"/>'
+        g += f'<circle cy="13" r="8" fill="url(#{col}D)"/>'
+        g += '<ellipse cx="-2.6" cy="10" rx="2" ry="1.4" fill="#fff" opacity="0.35"/>'
     elif mode == gid:
         g += f'<circle cy="13" r="13" fill="url(#{col}H)"/>'  # r 13: cabe en su franja sin cortarse
-        g += f'<circle cy="13" r="6.5" fill="url(#{col}C)"/>'
+        g += f'<circle cy="13" r="8" fill="url(#{col}L)"/>'
+        g += '<ellipse cx="-2.6" cy="10" rx="2.2" ry="1.6" fill="#fff" opacity="0.9"/>'
     return g + '</g>'
 def strip(mode):
     # tramo de arriba: esquina izquierda + medio; las otras 3 orillas son el mismo dibujo rotado
