@@ -627,8 +627,12 @@ function audio(){
       const d = noiseBuf.getChannelData(0); for(let i=0;i<d.length;i++) d[i] = Math.random()*2 - 1;
     }catch(e){ AC = null; }
   }
-  if(AC && AC.state === 'suspended') AC.resume().catch(() => {});
+  // iPhone: que suene aunque tenga el interruptor de silencio (si no, Safari lo calla)
+  if(!muted && navigator.audioSession){ try{ navigator.audioSession.type = 'playback'; }catch(e){} }
+  if(AC && AC.state !== 'running') AC.resume().catch(() => {});
 }
+// En el iPhone tocar la pantalla no activa el audio en el pointerdown, sí al soltar
+['pointerup','touchend'].forEach(t => addEventListener(t, () => { if(AC) audio(); }, {capture:true, passive:true}));
 function tone(f, dur, type, vol, to, delay){
   if(muted || !AC) return;
   const t0 = AC.currentTime + Math.max(0, delay || 0);
