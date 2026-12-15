@@ -89,6 +89,8 @@ export const DROP = {
  * - until: hasta cuándo se ve la web navideña (fondo rojo, mural de
  *   grafitis, esferas de SHIFT'S y Swaggy con gorro en El parche).
  *   Después de esa fecha la web vuelve sola al blanco y negro.
+ * - music: la música del botón Música en temporada (un loop de Jingle Bells,
+ *   de dominio público, compuesto con tools/musica-navidad.py).
  * - logo: el logo con gorro. El index.html ya lo trae puesto; fuera de
  *   temporada se cambia solo por BRAND.logoSticker.
  * - packId: el pack que se destaca en la portada (ver js/data/packs.js).
@@ -101,6 +103,7 @@ export const DROP = {
 export const XMAS = {
   until: '2027-01-01T00:00:00-05:00', // el 1 de enero vuelve el blanco y negro
   logo: 'assets/images/shifts-4x.svg', // logo con gorro (reemplaza a BRAND.logoSticker en temporada)
+  music: 'assets/sounds/navidad.mp3?v=932fa3fa', // villancico del botón Música (tools/musica-navidad.py)
   packId: 'xmas-bonnie-clyde',
   timeZone: 'America/Bogota',
 };

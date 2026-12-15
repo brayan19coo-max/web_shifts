@@ -1,4 +1,5 @@
-import { SOUNDS, AUDIO } from '../config.js';
+import { SOUNDS, AUDIO, XMAS } from '../config.js';
+import { isXmas } from '../core/season.js';
 import { RECIPES, startAmbientPad } from './synth.js';
 import { storage } from '../utils/storage.js';
 import { bus } from '../core/bus.js';
@@ -54,6 +55,9 @@ function ensureContext() {
   preload();
   return ctx;
 }
+
+/** Música de fondo: en Navidad el villancico (XMAS.music), el resto del año SOUNDS.ambient. */
+const musicUrl = () => (isXmas() && XMAS.music) || SOUNDS.ambient;
 
 async function loadBuffer(name, url) {
   try {
@@ -170,9 +174,10 @@ export const sound = {
     storage.set('musicOn', true);
     emitState();
 
-    if (SOUNDS.ambient) {
-      if (!buffers.has('ambient')) await loadBuffer('ambient', SOUNDS.ambient);
-      const buffer = buffers.get('ambient');
+    const url = musicUrl();
+    if (url) {
+      if (!buffers.has(url)) await loadBuffer(url, url);
+      const buffer = buffers.get(url);
       if (buffer && state.musicOn && !stopAmbient) {
         const fade = ctx.createGain();
         fade.gain.setValueAtTime(0.0001, ctx.currentTime);

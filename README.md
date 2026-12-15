@@ -82,6 +82,7 @@ Para agregar una categoría nueva, añádela en `CATEGORIES` (el mismo archivo).
 - Los estilos están en `css/xmas.css` (paleta de 5 colores al inicio del archivo) y la decoración en `js/components/xmas.js`. Las imágenes están en `assets/images/navidad/`.
 - **Packs:** se definen en `js/data/packs.js` (prendas, precio y `endsAt`). En la portada, el botón *Arma tu pack* abre una ventana donde se elige color y talla de cada prenda; el pack entra al carrito como una sola línea y sale detallado en el pedido de WhatsApp. Cualquier botón con `data-pack-open="id-del-pack"` abre esa ventana.
 - La portada (`js/components/pack-hero.js`) muestra el precio, el descuento y un contador hasta `endsAt`. Cuando el pack se acaba (incluso con la página abierta) pasa a *Ver colección* y los packs guardados en los carritos desaparecen solos.
+- **Música navideña:** en temporada el botón *Música* pone `assets/sounds/navidad.mp3`, un loop de villancico clásico sobre *Jingle Bells* (dominio público) compuesto con código en `tools/musica-navidad.py` (celesta, campanitas, cuerdas, bajo, cascabeles y campanas). Desde el 1 de enero vuelve sola `ambient.mp3`.
 - **Quitar la Navidad del todo:** borra `XMAS` de `config.js`, `css/xmas.css`, `js/components/xmas.js` (y su línea en `main.js`) y la clase `xmas` del `<html>` en `index.html`.
 
 ## Lookbook
