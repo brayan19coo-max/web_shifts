@@ -1,4 +1,7 @@
 # Uso: python3 tools/luces-navidad.py assets/images/navidad
+# Genera luces-a.svg y luces-b.svg (el dibujo). La web usa luces-a.webp y luces-b.webp:
+# el marco 4:5 ya armado (400x500 a 2x, con un borde de 34 px), sacado de estos SVG
+# con el navegador, porque el Safari del iPhone no pintaba el SVG como border-image.
 # Genera las guirnaldas de luces (estilo de la guía: cable negro ondulado y bombillos
 # rojo, verde, azul y amarillo con socket y brillo) como marco para border-image.
 # Dos versiones: en "a" brillan rojo y azul, en "b" verde y amarillo; al alternarlas, titilan.
